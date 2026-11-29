@@ -505,17 +505,17 @@ def dashboard(request):
     # the core, NeuroSync and Team Science surveys) sees who received it, but not who finished or opted
     # out, since that would tie names to those surveys (decisions.md, 2026-10-22 and 2026-10-24).
     who = {}
-    for a in (
+    for fid, status, first, last in (
         qs.exclude(status=AssignmentStatus.EXEMPT)
         .order_by("person__last_name", "person__first_name")
-        .only("form_definition_id", "status", "person__first_name", "person__last_name")
+        .values_list("form_definition_id", "status", "person__first_name", "person__last_name")
     ):
-        lists = who.setdefault(a.form_definition_id, {"assigned": [], "done": [], "optout": []})
-        name = str(a.person)
+        lists = who.setdefault(fid, {"assigned": [], "done": [], "optout": []})
+        name = f"{first} {last}"
         lists["assigned"].append(name)
-        if a.status in COMPLETE_STATUSES:
+        if status in COMPLETE_STATUSES:
             lists["done"].append(name)
-        if a.status == AssignmentStatus.COMPLETED_OPT_OUT:
+        if status == AssignmentStatus.COMPLETED_OPT_OUT:
             lists["optout"].append(name)
     for r in form_rows:
         lists = who.get(r["fd"].pk, {"assigned": [], "done": [], "optout": []})
