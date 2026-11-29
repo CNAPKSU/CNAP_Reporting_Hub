@@ -2402,3 +2402,35 @@ body.proto .hdr ~ .app .side .brand { display: none; }
 @media (min-width: 861px) {
   body.proto .hdr ~ .app > .side { top: 65px !important; height: calc(100vh - 65px) !important; max-height: calc(100vh - 65px); }
 }
+
+/* ===== "On this page" works exactly like the homepage menu (MW 2026-11-29: "mirror the method we use on the
+   homepage exactly. None of this box business.") =====
+   Wide windows: a column of dots on a line, floating in the margin to the left of the page. Hover it (or tab to
+   it) and it opens into a card with "On this page" and the section names. No column of its own, no Hide.
+   Narrower windows: an "On this page" button at the bottom left opens the same menu. */
+@media (min-width: 1181px) {
+  html body.proto .px-onpage-layout, html body.proto .px-onpage-layout.navclosed { display: block !important; }
+  html body.proto .px-onpage-layout::before { display: none !important; }
+  html body.proto nav.px-onpage { --rail-x: 14px; --rail-pad: 30px; position: fixed !important; z-index: 30; top: 150px !important; left: var(--rail-left, 262px) !important; width: 28px; max-height: calc(100vh - 180px);
+    margin: 0 !important; padding: 10px 0 !important; box-sizing: border-box; border-radius: 10px; background: transparent !important; border: 1px solid transparent !important; box-shadow: none !important;
+    overflow: hidden; transition: width .25s cubic-bezier(.2, .7, .2, 1), background .2s, box-shadow .2s, padding .25s; }
+  html body.proto nav.px-onpage .p21-navtop, html body.proto nav.px-onpage .p21-collapse { display: none !important; }
+  html body.proto nav.px-onpage > ol { display: block !important; }
+  html body.proto nav.px-onpage ol ol { display: none !important; }
+  html body.proto nav.px-onpage > ol > li > a, html body.proto nav.px-onpage > ol > li > a.on, html body.proto nav.px-onpage > ol > li > a:hover {
+    height: 26px; padding: 3px 0 3px var(--rail-pad) !important; overflow: hidden; white-space: nowrap; color: transparent !important; font: 400 14px/20px var(--px-sans) !important; }
+  html body.proto nav.px-onpage > ol > li > a::before, html body.proto nav.px-onpage > ol > li > a.on::before { top: 9px !important; }
+  /* open on hover or keyboard focus */
+  html body.proto nav.px-onpage:is(:hover, :focus-within) { --rail-x: 5px; --rail-pad: 23px; width: 260px; overflow: auto; padding: 18px 20px 14px !important; background: var(--px-surface) !important;
+    border-color: rgba(29, 27, 33, .07) !important; box-shadow: 0 1px 1px rgba(29,27,33,.04), 0 4px 10px -2px rgba(29,27,33,.06), 0 24px 48px -20px rgba(60,29,102,.22) !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) .p21-navtop { display: flex !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) ol ol { display: block !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) > ol > li > a { height: auto; white-space: normal; padding: 6px 0 6px var(--rail-pad) !important; color: var(--px-ink-2) !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) > ol > li > a:hover { color: var(--px-brand) !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) > ol > li > a.on { font: 500 17px/22px var(--px-serif) !important; color: var(--px-brand-ink) !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) > ol > li > a::before { top: 11px !important; }
+  html body.proto nav.px-onpage:is(:hover, :focus-within) > ol > li > a.on::before { top: 12px !important; }
+}
+@media (min-width: 1181px) and (prefers-reduced-motion: reduce) { html body.proto nav.px-onpage { transition: none; } }
+/* room for that menu: on pages with "On this page", the page moves over to leave a clear margin for the dots */
+@media (min-width: 1181px) { html body.proto .app > main:has(nav.px-onpage) { padding-left: 84px !important; } }
