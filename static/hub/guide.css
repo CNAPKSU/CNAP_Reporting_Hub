@@ -3076,7 +3076,7 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* Member profiles (MW 2026-11-28): the name lines up with the section titles below it, not the photo circle.
    The body stays centred under the header at every width. On wide windows the circle hangs to the left of
    the text edge; with no room for that, it sits above the name. */
-.wrap.mb-body{max-width:1480px}
+.wrap.mb-body{max-width:var(--wrap-max,1360px)}
 .mb-top{grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:16px}
 .mb-top>.cm-av{grid-column:1;grid-row:1;justify-self:start}
 .mb-top>div:not(.cm-acts){grid-column:1;grid-row:2;min-width:0}
