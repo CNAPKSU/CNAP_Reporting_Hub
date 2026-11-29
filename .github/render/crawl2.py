@@ -19,6 +19,7 @@ from apps.accounts.models import User  # noqa: E402
 
 call_command("migrate", verbosity=0)
 call_command("seed", "--fictional", verbosity=0)
+call_command("import_aggregates", verbosity=0)  # the Year 6-9 averages, as the mockup had them
 try:
     call_command("seed_funding", verbosity=0)
 except Exception as e:
@@ -27,7 +28,7 @@ except Exception as e:
 from apps.forms_engine.models import FormDefinition  # noqa: E402
 from apps.reporting.models import Assignment, ReportingPeriod  # noqa: E402
 
-OUT = Path("rendered2")
+OUT = Path("rendered3")
 
 
 def slim(html):
@@ -66,6 +67,8 @@ for who in ("chen", "adeyemi", "natarajan", "okafor", "brandt", "bell", "santos"
     urls.setdefault(who, [])
     for a in Assignment.objects.filter(person__user__username=who):
         urls[who] += [f"/tasks/{a.pk}/", f"/tasks/{a.pk}/preview/"]
+urls["okafor"] += ["/results/", "/results/?view=products"] + [f"/results/?period={quote(p.short_label)}" for p in ReportingPeriod.objects.all()]
+urls["mwills"] += ["/manage/results/", "/results/"]
 urls["hbailey"] += ["/manage/", "/manage/people/1/", "/manage/dashboard/", "/manage/results/"]
 
 with override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True, DEBUG=False):

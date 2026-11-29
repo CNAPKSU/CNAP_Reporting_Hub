@@ -25,4 +25,4 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e ".[dev]"
       - run: python .github/render/crawl2.py
-      - run: tar czf - rendered2 | base64 -w 76 | sed 's/^/RENDERED:/'
+      - run: tar czf - rendered3 | base64 -w 76 | sed 's/^/RENDERED:/'
