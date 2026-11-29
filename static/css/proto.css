@@ -2329,3 +2329,5 @@ html body.proto nav.px-onpage ol ol a, html body.proto nav.px-onpage ol ol a:hov
 html body.proto nav.px-onpage ol ol a.on { color: var(--px-brand-ink) !important; font-weight: 600; }
 @media (max-width: 1180px) { html body.proto nav.px-onpage { position: static; } }
 @media (prefers-reduced-motion: reduce) { html body.proto nav.px-onpage .px-rail-fill, html body.proto nav.px-onpage a::before { transition: none; } }
+/* MW 2026-11-27: on the dashboard, an open section's first line sat right on the edge of its heading row. */
+body.proto details.px-roll:is([id^="d53-"], #list) > .px-roll-body { padding-top: var(--px-3) !important; }

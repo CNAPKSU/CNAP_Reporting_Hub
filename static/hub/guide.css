@@ -3072,3 +3072,9 @@ dialog.fbk .fbk-proto{margin:0!important}
 .sv-rsfig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
 .sv-rsfig figcaption{font-size:13.5px;color:var(--muted)}
 .sv-page .foot{margin-top:0}
+
+/* Member directory (MW 2026-11-28): "Email Julio or ask for an introduction" stays on one line. When it moves
+   under the interests, it starts at the same edge as the name, role and interests, not under the circle. */
+.cm-dr .cm-dra{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:1100px){.cm-dr .cm-dra{grid-column:2/-1;justify-self:start}}
+@media (max-width:380px){.cm-dr .cm-dra{flex-wrap:wrap;white-space:normal}}
