@@ -663,8 +663,52 @@ document.addEventListener("DOMContentLoaded", function () {
       track.style.setProperty("--tf", (idx > -1 ? mid(tops[idx]) - first : 0) + "px");
     }
     new MutationObserver(function () { requestAnimationFrame(draw); }).observe(ol, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    /* folded down to dots (MW 2026-11-29): each dot names its section on hover; unfolded, the words are back */
+    var lay = nav.closest(".px-onpage-layout");
+    function names() {
+      var closed = lay && lay.classList.contains("navclosed");
+      tops.forEach(function (a) {
+        if (closed) { var n = a.querySelector(".px-onpage-n"); a.setAttribute("title", a.textContent.replace(n ? n.textContent : "", "").trim()); }
+        else { a.removeAttribute("title"); a.removeAttribute("data-bubble"); }
+      });
+      requestAnimationFrame(draw);
+    }
+    if (lay) new MutationObserver(names).observe(lay, { attributes: true, attributeFilter: ["class"] });
+    names();
+    /* narrower windows (MW 2026-11-29): a Sections button opens the dot menu as a panel, as on the homepage */
+    if (!document.querySelector(".px-secbtn")) {
+      if (!nav.id) nav.id = "px-onpage-menu";
+      var sb = document.createElement("button");
+      sb.type = "button"; sb.className = "px-secbtn"; sb.setAttribute("aria-expanded", "false"); sb.setAttribute("aria-controls", nav.id);
+      sb.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>Sections';
+      document.body.appendChild(sb);
+      var setOpen = function (v) { nav.classList.toggle("open", v); sb.setAttribute("aria-expanded", String(v)); if (v) requestAnimationFrame(draw); };
+      sb.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("open")); });
+      nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !nav.contains(e.target) && e.target !== sb) setOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); sb.focus(); } });
+      addEventListener("resize", function () { if (innerWidth > 1180 && nav.classList.contains("open")) setOpen(false); });
+    }
     addEventListener("resize", draw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     draw();
   });
 })();
+
+
+/* Completion numbers on the dashboard and on Results (MW 2026-11-28, 11-29): a number opens the names right
+   under its row; the same number closes them. data-list="all" opens every list for that row at once. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("button.d53-n");
+  if (b) {
+    var row = document.getElementById(b.getAttribute("aria-controls")), list = b.dataset.list;
+    var open = b.getAttribute("aria-expanded") === "true";
+    row.closest("tbody").querySelectorAll("button.d53-n[aria-controls='" + row.id + "']").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+    row.querySelectorAll(".d53-wholist").forEach(function (l) { l.hidden = open || (list !== "all" && l.dataset.list !== list); });
+    row.hidden = open;
+    if (!open) b.setAttribute("aria-expanded", "true");
+    return;
+  }
+  var all = e.target.closest && e.target.closest("button.d53-showall");
+  if (all) { all.parentNode.querySelectorAll(".d53-extra").forEach(function (li) { li.hidden = false; }); all.remove(); }
+});

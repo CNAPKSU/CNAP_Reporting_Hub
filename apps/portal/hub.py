@@ -255,7 +255,11 @@ def calendar(person, today, picked):
     for t in talks:
         row = _talk_row(t)
         # A talk opens its full details on the NeuroSync page (MW 2026-11-27).
-        ev.append([row["day"].isoformat(), row["chip_time"], "ns", t.title, None, ns_url])
+        who = f"{t.speaker.full_name}" + (f", {row['dept']}" if row.get("dept") else "")
+        ev.append(
+            [row["day"].isoformat(), row["chip_time"], "ns", t.title, None, ns_url]
+            + [row["time"], "Leadership Room 127", f"NeuroSync talk by {who}."]
+        )
     for p in ReportingPeriod.objects.filter(status="open"):
         d = timezone.localtime(p.due_at).date()
         if start <= d <= end:
@@ -267,6 +271,11 @@ def calendar(person, today, picked):
                     f"{p.name} reporting due",
                     None,
                     reverse("portal:tasks"),
+                    f"Due by {timezone.localtime(p.due_at):%-I:%M %p}".replace(
+                        "AM", "a.m."
+                    ).replace("PM", "p.m."),
+                    "",
+                    "Your surveys and reports for this reporting session are due. My tasks lists what is left.",
                 ]
             )
     fund_url = reverse("portal:funding")
@@ -276,7 +285,14 @@ def calendar(person, today, picked):
         if o.pk in seen or not o.deadline or not (start <= o.deadline <= end):
             continue
         seen.add(o.pk)
-        ev.append([o.deadline.isoformat(), "All day", "due", f"Deadline: {o.name}", None, fund_url])
+        ev.append(
+            [o.deadline.isoformat(), "All day", "due", f"Deadline: {o.name}", None, fund_url]
+            + [
+                "",
+                "",
+                "A funding opportunity on the Funding page. Its details and how to apply are there.",
+            ]
+        )
     for e in funding.upcoming_events(today):
         if start <= e.starts_on <= end:
             ev.append(
@@ -287,6 +303,13 @@ def calendar(person, today, picked):
                     e.title,
                     e.ends_on.isoformat() if e.ends_on and e.ends_on != e.starts_on else None,
                     e.url or fund_url,
+                    e.time_text,
+                    e.place,
+                    " ".join(
+                        x
+                        for x in [e.summary.strip(), f"Hosted by {e.host}." if e.host else ""]
+                        if x
+                    )[:600],
                 ]
             )
     # Center events from the Calendar page (MW 2026-11-27)
@@ -306,6 +329,13 @@ def calendar(person, today, picked):
                 e.title,
                 e.end_day.isoformat() if e.end_day and e.end_day != e.day else None,
                 e.url or events_url,
+                (
+                    f"{_clock(e.starts)} to {_clock(e.ends)}"
+                    if e.starts and e.ends
+                    else (_clock(e.starts) if e.starts else "")
+                ),
+                e.place,
+                e.details.strip()[:600],
             ]
         )
     ev.sort(key=lambda x: (x[0], x[1]))

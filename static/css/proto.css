@@ -2357,3 +2357,48 @@ body.proto .px-eyebrow::before { flex: none; margin-left: -14px; }
   body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { --co-pad: var(--px-5); padding-left: var(--co-pad); padding-right: var(--co-pad); margin-left: calc(-1 * var(--co-pad)) !important; margin-right: calc(-1 * var(--co-pad)) !important; }
   body.proto .px-callout.px-confirm:not(:has(> svg)) { --co-pad: var(--px-6); }
 }
+
+/* "On this page", hidden (MW 2026-11-29): it folds down to the dot rail, like the homepage menu, instead of a
+   lone Show button. Each dot still jumps to its section; hovering a dot names it. Show brings the words back. */
+@media (min-width: 1181px) {
+  html body.proto .px-onpage-layout.navclosed { grid-template-columns: 64px minmax(0, 1fr); }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage > ol { display: block !important; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage { --rail-x: 10px; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage .p21-navtop { border-bottom: 0; padding-bottom: 6px; margin-bottom: 6px; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage .p21-cw { display: none; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage .p21-collapse { margin-left: calc(var(--rail-x) - 14px); width: 28px; height: 28px; padding: 0; justify-content: center; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage ol ol { display: none; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage > ol > li > a,
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage > ol > li > a.on { width: 24px; height: 32px; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: transparent !important; overflow: visible; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage > ol > li > a .px-onpage-n { font-size: 11px; line-height: 17px; }
+  html body.proto .px-onpage-layout.navclosed > nav.px-onpage > ol > li > a:hover::before { border-color: var(--px-brand); }
+}
+/* Results: "0 of 1" opens three short lists side by side (MW 2026-11-29) */
+body.proto .d53-whocols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 var(--px-6); }
+body.proto .d53-whocols .d53-names { grid-template-columns: 1fr; }
+
+/* "On this page" mirrors the larger site exactly (MW 2026-11-29): plain dots on the line, no numbers, and on
+   narrower windows a Sections button (bottom left) opens the same dot menu as a panel, as on the homepage. */
+html body.proto nav.px-onpage > ol > li > a:has(.px-onpage-n)::before { display: block; }
+html body.proto nav.px-onpage > ol > li > a .px-onpage-n { display: none !important; }
+html body.proto nav.px-onpage { --rail-x: 5px; --rail-pad: 23px; }
+.px-secbtn { display: none; }
+@media (max-width: 1180px) {
+  html body.proto nav.px-onpage:not(.open) { display: none !important; }
+  html body.proto nav.px-onpage.open { display: block !important; position: fixed !important; z-index: 46; left: 16px; bottom: 76px; top: auto !important; width: min(300px, calc(100vw - 32px)); max-height: calc(100vh - 160px); overflow: auto;
+    margin: 0 !important; padding: 18px 20px 14px !important; box-sizing: border-box; border-radius: 10px; background: var(--px-surface) !important; border: 1px solid var(--px-line) !important;
+    box-shadow: 0 1px 1px rgba(29,27,33,.04), 0 4px 10px -2px rgba(29,27,33,.06), 0 24px 48px -20px rgba(60,29,102,.22) !important; }
+  body.proto .px-secbtn { display: inline-flex; align-items: center; gap: 8px; position: fixed; z-index: 45; left: 16px; bottom: 20px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 999px;
+    border: 1px solid rgba(29,27,33,.08); background: var(--px-surface); color: var(--px-ink); font: 600 14px/20px var(--px-sans); cursor: pointer;
+    box-shadow: 0 2px 4px rgba(29,27,33,.06), 0 12px 28px -10px rgba(60,29,102,.3); }
+  body.proto .px-secbtn svg { width: 16px; height: 16px; }
+}
+@media print { .px-secbtn { display: none !important; } }
+
+/* The Member Hub's menu bar on reporting and Administration pages (MW 2026-11-29). The reporting menu on the
+   left sits under it, and its logo goes, since the bar above already has it. */
+body.proto > .hdr { position: sticky; top: 0; z-index: 50; }
+body.proto .hdr ~ .app .side .brand { display: none; }
+@media (min-width: 861px) {
+  body.proto .hdr ~ .app > .side { top: 65px !important; height: calc(100vh - 65px) !important; max-height: calc(100vh - 65px); }
+}

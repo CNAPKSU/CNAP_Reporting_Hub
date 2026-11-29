@@ -30,6 +30,7 @@
   function dt(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]);}
   function evOn(d){return EV.filter(function(e){return on[e[2]]&&(e[0]===d||(e[4]&&e[0]<=d&&d<=e[4]));});}
   function brk(d){return BRK.some(function(b){return b[0]<=d&&d<=b[1];});}
+  function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function mk(k){return '<svg viewBox="0 0 10 10" class="k-'+k+'" aria-hidden="true">'+SHAPE[k]+'</svg>';}
   var body=document.getElementById('cm-body'),cmh=document.getElementById('cm-h'),clb=document.getElementById('cl-body'),clh=document.getElementById('cl-h'),tb=document.querySelector('.cl-today');
   function month(focus){var y=ym[0],m=ym[1],first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),h='',c=0;cmh.textContent=MON[m]+' '+y;
@@ -42,14 +43,35 @@
     if(focus){var f=body.querySelector('[tabindex="0"]')||body.querySelector('.dbtn');if(f){f.tabIndex=0;f.focus();}}}
   function list(){var D=dt(sel),es=evOn(sel);
     clh.textContent=(sel===TODAY?'Today, ':'')+WD[D.getDay()]+', '+MON[D.getMonth()]+' '+D.getDate();tb.hidden=sel===TODAY;
-    clb.innerHTML=es.length?es.map(function(e){return '<a class="cd-ev" href="'+(e[5]||'#cal-h')+'"><span class="t">'+e[1]+'</span><span class="kind k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</span><b>'+e[3]+'</b></a>';}).join(''):'<p class="cd-empty">Nothing is scheduled. Choose another day, or turn on more types above.</p>';}
+    clb.innerHTML=es.length?es.map(function(e){return '<a class="cd-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="t">'+e[1]+'</span><span class="kind k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</span><b>'+e[3]+'</b></a>';}).join(''):'<p class="cd-empty">Nothing is scheduled. Choose another day, or turn on more types above.</p>';}
+  /* Click an event to see all of it (MW 2026-11-29): a card with the full name, day, time, place, and details,
+     and a link to its page. Escape, the close button, or a click elsewhere closes it. */
+  var pop=document.createElement('div');pop.className='ev-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.setAttribute('aria-labelledby','ev-pop-h');pop.hidden=true;document.body.appendChild(pop);var popFrom=null;
+  var MORE={ns:'See the talk on the NeuroSync page',due:'Open it',ctr:'More information',cam:'More information',you:'Open'};
+  function longDate(s){var D=dt(s);return WD[D.getDay()]+', '+MON[D.getMonth()]+' '+D.getDate();}
+  function showEv(i,from){var e=EV[i];if(!e)return;popFrom=from;
+    var when=longDate(e[0])+(e[4]?' through '+longDate(e[4]):''),tm=e[6]||(e[1]==='All day'||e[1]==='All week'?'All day':e[1]);
+    var more=e[5]&&e[5]!=='#cal-h'?'<a class="ev-pop-go" href="'+esc(e[5])+'"'+(/^https?:/.test(e[5])?' target="_blank" rel="noopener"':'')+'>'+(e[2]==='due'&&/funding/.test(e[5])?'Open the Funding page':e[2]==='due'?'Open My tasks':MORE[e[2]]||'More information')+'</a>':'';
+    pop.innerHTML='<button type="button" class="ev-pop-x" aria-label="Close">×</button><p class="ev-pop-k k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</p><h3 id="ev-pop-h">'+esc(e[3])+'</h3>'
+      +'<dl><div><dt>When</dt><dd>'+when+(tm?'<br>'+esc(tm):'')+'</dd></div>'+(e[7]?'<div><dt>Where</dt><dd>'+esc(e[7])+'</dd></div>':'')+'</dl>'
+      +(e[8]?'<p class="ev-pop-d">'+esc(e[8])+'</p>':'')+more;
+    pop.hidden=false;var r=from.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;
+    var left=Math.min(Math.max(12,r.left),vw-w-12),top=r.bottom+8;if(top+h>vh-12)top=Math.max(12,r.top-h-8);
+    pop.style.left=left+'px';pop.style.top=top+'px';pop.querySelector('.ev-pop-x').focus();}
+  function hideEv(back){if(pop.hidden)return;pop.hidden=true;if(back&&popFrom)popFrom.focus();}
+  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-ev]');
+    if(a&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){ev.preventDefault();showEv(+a.dataset.ev,a);return;}
+    if(ev.target.closest('.ev-pop-x')){hideEv(true);return;}
+    if(!pop.hidden&&!pop.contains(ev.target))hideEv(false);});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')hideEv(true);});
+  addEventListener('scroll',function(){hideEv(false);},{passive:true});
   function pick(d,focus){sel=d;var D=dt(d);ym=[D.getFullYear(),D.getMonth()];render(focus);}
   body.addEventListener('click',function(e){var b=e.target.closest('.dbtn');if(b)pick(b.dataset.d,true);});
   body.addEventListener('keydown',function(e){var b=e.target.closest('.dbtn');if(!b)return;var mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!mv)return;e.preventDefault();var D=dt(b.dataset.d);D.setDate(D.getDate()+mv);if(D<MIN||D>MAX)return;var d=iso(D.getFullYear(),D.getMonth(),D.getDate());
     if(D.getMonth()!==ym[1]){ym=[D.getFullYear(),D.getMonth()];month(false);updNav();}body.querySelectorAll('.dbtn').forEach(function(x){x.tabIndex=x.dataset.d===d?0:-1;});var t=body.querySelector('[data-d="'+d+'"]');if(t)t.focus();});
 
   var view='week',tbl=document.querySelector('.cm-grid'),cv=document.getElementById('cv'),cday=document.querySelector('.cm-day'),MIN=dt(CAL.min),MAX=dt(CAL.max);
-  function chip(e){var t=e[1]==='All day'||e[1]==='All week'?'':e[1];return '<span class="ce k-'+e[2]+'"><span class="ci"><span class="lead">'+mk(e[2])+(t?'<span class="tm">'+t+'</span>':'')+'</span><span class="ct">'+e[3]+'</span></span></span>';}
+  function chip(e){var t=e[1]==='All day'||e[1]==='All week'?'':e[1];return '<a class="ce ce-a k-'+e[2]+'" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'" title="'+esc(e[3])+'"><span class="ci"><span class="lead">'+mk(e[2])+(t?'<span class="tm">'+t+'</span>':'')+'</span><span class="ct">'+e[3]+'</span></span></a>';}
   function week(){var D=dt(sel);D.setDate(D.getDate()-D.getDay());var a=new Date(D),h='<div class="wk">';
     for(var i=0;i<7;i++){var s=iso(D.getFullYear(),D.getMonth(),D.getDate()),es=evOn(s);
       h+='<div class="wk-d'+(brk(s)?' brk':'')+(s===TODAY?' today':'')+(s===sel?' sel':'')+'"><button type="button" class="wk-h" data-d="'+s+'" aria-pressed="'+(s===sel)+'"'+(s===TODAY?' aria-current="date"':'')+'><span class="wk-wd">'+WD[D.getDay()]+'</span><span class="dn num">'+D.getDate()+'</span></button><div class="wk-evs">'+(es.length?es.map(chip).join(''):'<span class="wk-none">Nothing scheduled</span>')+'</div></div>';D.setDate(D.getDate()+1);}
@@ -58,7 +80,7 @@
     out.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[2]-b[2];});var S=dt(sel);cmh.textContent='Coming up from '+MON[S.getMonth()]+' '+S.getDate();
     if(!out.length){cv.innerHTML='<p class="cl-empty">Nothing else is on the calendar with these filters.</p>';return;}
     var h='',cur='';out.forEach(function(o){var d=o[0],e=o[1],D=dt(d);if(d!==cur){if(cur)h+='</div></div>';cur=d;h+='<div class="cl-day"><div class="cl-date"><span class="d-num num">'+D.getDate()+'</span><span class="d-wd">'+WD[D.getDay()]+'<br>'+MON[D.getMonth()]+'</span></div><div>';}
-      h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'"><span class="t">'+e[1]+'</span><span class="kind k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</span><b>'+e[3]+(e[4]?' <span class="meta">through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate()+'</span>':'')+'</b></a>';});
+      h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="t">'+e[1]+'</span><span class="kind k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</span><b>'+e[3]+(e[4]?' <span class="meta">through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate()+'</span>':'')+'</b></a>';});
     cv.innerHTML='<div class="ag">'+h+'</div></div></div>';}
   function year(){var Y0=MIN.getFullYear(),M0=MIN.getMonth();cmh.textContent='Academic year '+Y0+' to '+(Y0+1);var h='<div class="yr">';
     for(var k=0;k<12;k++){var y=Y0+Math.floor((M0+k)/12),m=(M0+k)%12,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();

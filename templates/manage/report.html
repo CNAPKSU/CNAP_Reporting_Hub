@@ -23,13 +23,13 @@
   <p class="small muted">{{ "Names are not shown for this form, to protect respondents’ confidentiality."|stack }}</p>{% endif %}{% endif %}
 </div>
 <div class="panel">
-  {% include "manage/_report_tables.html" with show_codes=True %}
+  {% include "manage/_report_tables.html" with show_codes=False %}
   {% if is_report and not tables %}<p class="small muted">{{ "Narrative report. Read each submission from the list below."|stack }}</p>{% endif %}
 </div>
 {% else %}
 <div class="panel">
   <p>{{ "Prior-year averages imported from the site-visit reports. There are no individual responses for this reporting session. The answer-by-answer bar graphs and headline rings need individual answers, so they appear only for reporting sessions run in the Hub. Imported years carry each item's average, shown in the trend line and the year-by-year means table below."|stack }}</p>
-  {% include "manage/_report_tables.html" with show_codes=True %}
+  {% include "manage/_report_tables.html" with show_codes=False %}
 </div>
 {% endif %}
 
