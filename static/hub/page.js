@@ -57,3 +57,18 @@
   function set() { c.style.setProperty('--sch', c.offsetHeight + 'px'); }
   set(); addEventListener('resize', set); addEventListener('load', set);
 })();
+
+/* "On this page" on narrow screens (MW 2026-11-28): a Sections button opens the dot menu as a panel, as on the homepage. */
+(function(){
+  var sp=document.querySelector('.spine');if(!sp||document.querySelector('.otp-btn'))return;
+  if(!sp.id)sp.id='spine-menu';
+  var b=document.createElement('button');b.type='button';b.className='otp-btn spine-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',sp.id);
+  b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>Sections';
+  document.body.appendChild(b);
+  function set(v){sp.classList.toggle('open',v);b.setAttribute('aria-expanded',v);if(v){dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));}}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!sp.classList.contains('open'));});
+  sp.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(sp.classList.contains('open')&&!sp.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sp.classList.contains('open')){set(false);b.focus();}});
+  addEventListener('resize',function(){if(innerWidth>980&&sp.classList.contains('open'))set(false);});
+})();
