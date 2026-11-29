@@ -45,9 +45,9 @@
   ds.forEach(function(d){d.addEventListener('toggle',sync);});
 })();
 
-/* the section rule's accent slides once each heading comes into view, as on the homepage */
+/* the section rule's accent slides once each heading comes into view, one heading at a time (MW 2026-11-24) */
 (function(){try{if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js-draw');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}});},{rootMargin:'0px 0px -25% 0px'});
+  var q=[],busy=false;function next(){if(busy||!q.length)return;q.shift().classList.add('drawn');busy=true;setTimeout(function(){busy=false;next();},1700);}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){q.push(e.target);io.unobserve(e.target);next();}});},{rootMargin:'0px 0px -40% 0px'});
   document.querySelectorAll('.fp-sh').forEach(function(el){io.observe(el);});}catch(e){}})();
 
 /* Side cards stay in view (MW 2026-11-15). A column taller than the window scrolls until its last card shows, then holds. */
@@ -56,4 +56,19 @@
   if (!c) return;
   function set() { c.style.setProperty('--sch', c.offsetHeight + 'px'); }
   set(); addEventListener('resize', set); addEventListener('load', set);
+})();
+
+/* "On this page" on narrow screens (MW 2026-11-28): a Sections button opens the dot menu as a panel, as on the homepage. */
+(function(){
+  var sp=document.querySelector('.spine');if(!sp||document.querySelector('.otp-btn'))return;
+  if(!sp.id)sp.id='spine-menu';
+  var b=document.createElement('button');b.type='button';b.className='otp-btn spine-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',sp.id);
+  b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>Sections';
+  document.body.appendChild(b);
+  function set(v){sp.classList.toggle('open',v);b.setAttribute('aria-expanded',v);if(v){dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));}}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!sp.classList.contains('open'));});
+  sp.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('click',function(e){if(sp.classList.contains('open')&&!sp.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sp.classList.contains('open')){set(false);b.focus();}});
+  addEventListener('resize',function(){if(innerWidth>980&&sp.classList.contains('open'))set(false);});
 })();

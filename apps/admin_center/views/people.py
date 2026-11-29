@@ -20,6 +20,7 @@ from ..forms import (
     PersonForm,
     ProjectForm,
     RelationshipForm,
+    RosterUploadForm,
 )
 
 
@@ -102,6 +103,8 @@ def person_new(request):
                 institution=d["institution"],
                 department=d["department"],
                 position_title=d["position_title"],
+                center_roles=d["center_roles"],
+                center_role_other=d["center_role_other"],
                 notes=d["notes"],
             )
         except services.RelationshipError as exc:
@@ -111,7 +114,9 @@ def person_new(request):
                 services.add_to_roster(request.user, person)
             messages.success(request, f"{person} added. Give them CNAP relationships below.")
             return redirect("manage:person", person.pk)
-    return render(request, "manage/person_new.html", {"form": form})
+    return render(
+        request, "manage/person_new.html", {"form": form, "upload_form": RosterUploadForm()}
+    )
 
 
 @admin_view
@@ -304,6 +309,19 @@ def person_email_primary(request, pk, email_pk):
     return redirect("manage:person", pk)
 
 
+def _caught_up(request, person):
+    """Add any forms a new role calls for in an open reporting session, and say so (MW 2026-11-24)."""
+    from apps.reporting.services.assignments import catch_up
+
+    n = catch_up(person, request.user)
+    if n:
+        messages.info(
+            request,
+            f"{n} new survey{'s' if n != 1 else ''} or report{'s' if n != 1 else ''} "
+            f"{'were' if n != 1 else 'was'} added to {person}’s open reporting session.",
+        )
+
+
 @manage_action
 def relationship_add(request, pk):
     p = get_object_or_404(Person, pk=pk)
@@ -322,6 +340,7 @@ def relationship_add(request, pk):
             start=d["start"],
         )
         messages.success(request, f"Added {rel.relationship_type.name}.")
+        _caught_up(request, p)
         from .. import quality
 
         if quality.director_and_leader(max(d["start"], timezone.localdate()), person=p).exists():
@@ -360,6 +379,7 @@ def relationship_handoff(request, pk, rel_pk):
             request.user, rel, form.cleaned_data["new_person"], start=form.cleaned_data["start"]
         )
         messages.success(request, f"Handed off to {new.person}.")
+        _caught_up(request, new.person)
     except services.RelationshipError as exc:
         messages.error(request, str(exc))
     return redirect("manage:person", pk)
@@ -375,6 +395,7 @@ def person_roster(request, pk):
         else:
             services.add_to_roster(request.user, p)
             messages.success(request, f"{p} is now on the CNAP roster.")
+            _caught_up(request, p)
     except services.RelationshipError as exc:
         messages.error(request, str(exc))
     nxt = request.POST.get("next", "")

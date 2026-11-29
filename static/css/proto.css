@@ -2203,3 +2203,157 @@ body.proto .px-mast + .px-rolls > .foldall:first-child { border-top: 0; padding-
 /* MW 2026-11-15 ("the current year used to be a white with glowing. I liked that"): this year's bar
    is white again, with a purple edge and a soft purple glow so it reads on the light page. */
 body.proto .bars li.now .bb { background: #fff; box-shadow: inset 0 0 0 1.5px var(--px-brand), 0 0 0 4px color-mix(in srgb, var(--px-brand) 12%, transparent), 0 0 18px color-mix(in srgb, var(--px-brand) 38%, transparent); }
+
+/* Task rows follow the width of the list, not the window (MW 2026-11-24 review): with the side menu open on a
+   small laptop or a half-width window, the row stacks before the name column gets squeezed. */
+body.proto .t3-list { container-type: inline-size; }
+body.proto .t3-row > * { min-width: 0; }
+@container (max-width: 700px) {
+  body.proto .t3-row { grid-template-columns: 1fr; gap: var(--px-3); }
+  body.proto .t3-state { grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--px-3); }
+  body.proto .t3-acts { justify-content: start; }
+  body.proto .t3-slot:empty { display: none; }
+}
+@container (max-width: 380px) {
+  body.proto .t3-acts { display: flex; flex-wrap: wrap; gap: var(--px-2) var(--px-4); }
+  body.proto .t3-slot { flex: 0 0 auto; }
+  body.proto .t3-slot:first-child { flex-basis: 100%; }
+}
+
+/* Under the Member Hub header (MW 2026-11-24 review): on phones and tablets the reporting pages show one header,
+   not two. The reporting menu becomes a slim "My reporting" row that scrolls with the page. */
+@media (max-width: 860px) {
+  body.proto .hdr ~ .app .side { position: static; padding: 8px var(--px-4); }
+  body.proto .hdr ~ .app .side .brand { display: none; }
+  body.proto .hdr ~ .app .side::before { content: "My reporting"; grid-column: 1; grid-row: 1; font: 600 var(--px-fs-sm)/1.2 var(--px-sans); color: var(--px-ink-2); }
+  body.proto .hdr ~ .app .px-menu { font-size: 0; gap: 0; }
+  body.proto .hdr ~ .app .px-menu::after { content: "Pages"; font: 600 var(--px-fs-sm)/1 var(--px-sans); }
+}
+
+/* Surveys follow the room they have, not the window (MW 2026-11-24 review): beside the side menu on a tablet in
+   landscape or a half-width window, the section list moves above the form so the rating scales keep their width. */
+body.proto main { container-type: inline-size; container-name: pmain; }
+@container pmain (max-width: 900px) {
+  body.proto .p21-layout { grid-template-columns: minmax(0, 1fr); gap: var(--px-5); }
+  body.proto .p21-nav { position: static; padding: var(--px-3) var(--px-4); background: var(--px-surface); border: 1px solid var(--px-line); border-radius: var(--px-r); max-width: 100%; box-sizing: border-box; }
+  body.proto .p21-nav ol { display: flex; flex-wrap: wrap; gap: 4px 8px; border-left: 0; min-width: 0; }
+  body.proto .p21-nav a { border-left: 0; padding: 6px 8px; border-radius: var(--px-r-sm); }
+  body.proto .p21-nav a.on { background: var(--px-brand-tint); }
+  body.proto .p21-layout::before { display: none; }
+}
+body.proto .filezone, body.proto .filezone-t, body.proto .filezone-s { max-width: 100%; overflow-wrap: anywhere; }
+body.proto .filezone input[type=file] { max-width: 100%; }
+body.proto .filezone { grid-template-columns: minmax(0, 1fr); }
+
+/* Page feedback, lower and quieter everywhere (MW 2026-11-24): a small tab tucked into the bottom-right corner,
+   so it never sits over the page's own buttons. Phones keep the small round icon. */
+@media (min-width:761px){
+  .fbk-open,body.proto .fbk-open{right:12px!important;bottom:12px!important;padding:6px 12px!important;font-size:12.5px!important;line-height:16px!important;font-weight:600;opacity:.86;box-shadow:0 4px 12px -6px rgba(60,29,102,.45)!important}
+  .fbk-open:hover,body.proto .fbk-open:hover{opacity:1}
+}
+@media (max-width:760px){.fbk-open.fbk-open,body.proto .fbk-open.fbk-open{width:38px;height:38px;bottom:12px!important;right:12px!important}}
+
+/* Sign-in cards (MW 2026-11-24): every block one even step apart; the small label stays with its heading */
+body.proto .si-card { display: flex; flex-direction: column; gap: 24px; }
+body.proto .si-card > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+body.proto .si-card > .px-eyebrow + .si-title { margin-top: -16px !important; }
+body.proto .si-card .si-form { display: flex; flex-direction: column; gap: 16px; }
+body.proto .si-card .si-form > * { margin: 0 !important; }
+
+/* Page feedback: one even rhythm (MW 2026-11-24). 24px between groups, 8px from a label to its control. */
+dialog.fbk{padding:28px!important}
+dialog.fbk form{display:flex;flex-direction:column;gap:24px}
+dialog.fbk p{margin:0;text-wrap:pretty}
+dialog.fbk .fbk-head{display:flex;flex-direction:column;gap:8px}
+dialog.fbk .fbk-head h2{margin:0}
+dialog.fbk .fbk-head p{font-size:14px;line-height:21px;color:var(--muted,#6b6772)}
+dialog.fbk fieldset{margin:0!important;padding:0;border:0;min-width:0}
+dialog.fbk legend,dialog.fbk .fbk-note label{display:block;padding:0;margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600;color:var(--ink,#1d1b21)}
+/* Each column as wide as its longest choice, so no choice wraps and the rows keep an even rhythm (MW 2026-11-25) */
+dialog.fbk .fbk-topics{display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 40px;align-items:start}
+dialog.fbk .fbk-topics label{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:20px;margin:0}
+dialog.fbk .fbk-topics input{flex:none;width:16px;height:16px;margin:2px 0 0}
+dialog.fbk .fbk-rate{display:flex;gap:8px}
+dialog.fbk .fbk-note textarea{display:block;margin:0!important;box-sizing:border-box}
+dialog.fbk .fbk-foot{display:flex;flex-direction:column;gap:10px}
+dialog.fbk .fbk-msg{margin:0!important;min-height:0}
+dialog.fbk .fbk-msg:empty{display:none}
+dialog.fbk .fbk-foot .fieldrow,dialog.fbk .fbk-foot .fbk-row{margin:0!important}
+dialog.fbk .fbk-proto{margin:0!important}
+@media (max-width:520px){dialog.fbk{padding:22px!important}dialog.fbk .fbk-topics{grid-template-columns:1fr}}
+
+/* Numbered circle headings (MW 2026-11-27): everything under the heading (its subtitle, notes, lists,
+   tables, forms) starts exactly where the heading's words start, not at the side of the circle.
+   One measure, --num-gut, sets both the space after the circle and the indent below it. */
+body.proto { --num-gut: calc(26px + var(--px-3)); }
+html body.proto .r90-part { gap: 0 !important; }
+html body.proto .r90-part > span { width: 26px; min-width: 26px; margin-right: calc(var(--num-gut) - 26px) !important; }
+/* a heading inside a fold (My submissions, the report parts, launch) */
+html body.proto .px-roll-h.r90-part + .px-roll-meta, html body.proto .px-roll-h.r90-part + .px-roll-figs { padding-left: var(--num-gut); }
+html body.proto details.px-roll:has(> summary .px-roll-h.r90-part) > .px-roll-body { padding-left: var(--num-gut); }
+html body.proto .r90-partt > .px-note { padding-left: var(--num-gut); }
+html body.proto .r90-partbody { margin-left: var(--num-gut); }
+/* a heading at the top of a plain section (Roster check, Funding, Core report, Builder) */
+html body.proto .px-section:has(> .r90-part) { padding-left: var(--num-gut); }
+html body.proto .px-section:has(> .r90-part) > .r90-part { margin-left: calc(-1 * var(--num-gut)); }
+
+/* ===== "On this page" looks like the Hub's "On this homepage" rail (MW 2026-11-28) =====
+   A serif title over a thin line, a dot for each section on one vertical track, the track filling with
+   purple down to the section being read, and that section's name in purple serif. Numbered sections
+   keep their number circle, sitting on the same track. Every name starts at the same left edge. */
+html body.proto nav.px-onpage { --rail-x: 10px; --rail-pad: 30px; position: sticky; }
+html body.proto nav.px-onpage .p21-navtop { padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--px-line); }
+html body.proto nav.px-onpage .p21-navtop .px-label { white-space: nowrap; font: 500 20px/26px var(--px-serif); letter-spacing: -.01em; text-transform: none; color: var(--px-ink); }
+html body.proto nav.px-onpage ol { position: relative; border-left: 0 !important; margin-top: 0; padding: 0; }
+html body.proto nav.px-onpage .px-rail-track { position: absolute; left: var(--rail-x); width: 1px; background: var(--px-line-strong); top: var(--tt, 0); height: var(--th, 0); pointer-events: none; z-index: 0; }
+html body.proto nav.px-onpage .px-rail-fill { position: absolute; left: -.5px; top: 0; width: 2px; height: var(--tf, 0); border-radius: 2px; background: linear-gradient(var(--px-brand), #7c55b8); transition: height .4s cubic-bezier(.2, .7, .2, 1); }
+html body.proto nav.px-onpage a,
+html body.proto nav.px-onpage a:hover,
+html body.proto nav.px-onpage a.on { position: relative; display: block; margin: 0; padding: 6px 0 6px var(--rail-pad) !important; border: 0 !important; border-radius: 0; background: none !important;
+  font: 400 14px/20px var(--px-sans); color: var(--px-ink-2); text-decoration: none !important; transition: color .2s; }
+html body.proto nav.px-onpage a:hover { color: var(--px-brand) !important; }
+html body.proto nav.px-onpage > ol > li > a::before { content: ""; position: absolute; z-index: 1; box-sizing: border-box; left: calc(var(--rail-x) - 4.5px); top: 11px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--px-surface); border: 1.5px solid var(--px-line-strong); transition: all .25s; }
+html body.proto nav.px-onpage > ol > li > a.seen::before { border-color: var(--px-brand); }
+html body.proto nav.px-onpage > ol > li > a.on { font: 500 17px/22px var(--px-serif); color: var(--px-brand-ink) !important; }
+html body.proto nav.px-onpage > ol > li > a.on::before { top: 12px; background: var(--px-brand); border-color: var(--px-brand); box-shadow: 0 0 0 4px rgba(81, 40, 136, .14); }
+/* numbered sections: the number circle is the dot */
+html body.proto nav.px-onpage > ol > li > a:has(.px-onpage-n)::before { display: none; }
+html body.proto nav.px-onpage > ol > li > a .px-onpage-n { position: absolute; z-index: 1; box-sizing: border-box; left: calc(var(--rail-x) - 9.5px); top: 6px; margin: 0 !important; width: 20px; height: 20px;
+  background: var(--px-surface); border: 1.5px solid var(--px-line-strong); color: var(--px-muted); }
+html body.proto nav.px-onpage > ol > li > a.seen .px-onpage-n { border-color: var(--px-brand); color: var(--px-brand); }
+html body.proto nav.px-onpage > ol > li > a.on .px-onpage-n { top: 7px; background: var(--px-brand); border-color: var(--px-brand); color: #fff; box-shadow: 0 0 0 4px rgba(81, 40, 136, .14); font-family: var(--px-sans); }
+/* sub-sections: smaller, under the same left edge, no dot */
+html body.proto nav.px-onpage ol ol { margin: 0 0 4px; }
+html body.proto nav.px-onpage ol ol a, html body.proto nav.px-onpage ol ol a:hover, html body.proto nav.px-onpage ol ol a.on { padding: 3px 0 3px var(--rail-pad) !important; font-size: 13px; line-height: 18px; color: var(--px-muted); }
+html body.proto nav.px-onpage ol ol a.on { color: var(--px-brand-ink) !important; font-weight: 600; }
+@media (max-width: 1180px) { html body.proto nav.px-onpage { position: static; } }
+@media (prefers-reduced-motion: reduce) { html body.proto nav.px-onpage .px-rail-fill, html body.proto nav.px-onpage a::before { transition: none; } }
+/* Completion by form: the numbers open the names under their row (MW 2026-11-28) */
+body.proto .d53-forms button.d53-n { font: inherit; font-variant-numeric: tabular-nums; color: var(--px-brand); background: none; border: 0; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; cursor: pointer;
+  text-decoration: underline; text-decoration-color: rgba(81, 40, 136, .35); text-underline-offset: 3px; }
+body.proto .d53-forms button.d53-n:hover { background: var(--px-brand-tint, #f3effa); }
+body.proto .d53-forms button.d53-n[aria-expanded="true"] { background: var(--px-brand); color: #fff; text-decoration: none; }
+body.proto .d53-forms tr.d53-who > td { padding: 4px 14px 16px; background: var(--px-canvas); border-bottom: 1px solid var(--px-line); }
+body.proto .d53-whoh { margin: 8px 0 8px; font-weight: 600; font-size: .86rem; color: var(--px-ink); }
+body.proto .d53-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 20px; font-size: .9rem; color: var(--px-ink-2); }
+body.proto .d53-whomore { margin: 10px 0 0; }
+body.proto .d53-showall { margin-top: 8px; background: none; border: 0; padding: 0; cursor: pointer; }
+/* MW 2026-11-28, Reporting sessions: a calmer gap between the page's button and the first section,
+   and the year cards hang outside the text column so the words inside them line up with the words above
+   (the rule for every box or circle: words line up with words, not with the box's edge). */
+body.proto.pa .pa-page > .pa-actions + .panel:not(details) { margin-top: var(--px-4) !important; padding-top: var(--px-5) !important; }
+body.proto.pa .yearband, body.proto.pa .yb-months { --yb-hang: 15px; margin-left: calc(-1 * var(--yb-hang)); margin-right: calc(-1 * var(--yb-hang)); }
+body.proto.pa .yearband { margin-top: var(--px-4); margin-bottom: var(--px-2); }
+@media (max-width: 720px) { body.proto.pa .yearband, body.proto.pa .yb-months { --yb-hang: 0px; } }
+/* MW 2026-11-27: on the dashboard, an open section's first line sat right on the edge of its heading row. */
+body.proto details.px-roll:is([id^="d53-"], #list) > .px-roll-body { padding-top: var(--px-3) !important; }
+
+/* Words line up with words, not with a dot or a box edge (MW 2026-11-28, the standing alignment rule).
+   The small dot before a page's label hangs to its left, so "Results" starts where the title starts.
+   Tinted notes hang out by their padding, so their first word starts where the heading below starts. */
+body.proto .px-eyebrow::before { flex: none; margin-left: -14px; }
+@media (min-width: 721px) {
+  body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { --co-pad: var(--px-5); padding-left: var(--co-pad); padding-right: var(--co-pad); margin-left: calc(-1 * var(--co-pad)) !important; margin-right: calc(-1 * var(--co-pad)) !important; }
+  body.proto .px-callout.px-confirm:not(:has(> svg)) { --co-pad: var(--px-6); }
+}

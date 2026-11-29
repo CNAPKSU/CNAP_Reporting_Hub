@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% if request.proto_active %}<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/proto.css' %}">{% endif %}
+<link rel="stylesheet" href="{% static 'css/bubbles.css' %}">
 </head>
 <body{% if request.proto_active %} class="proto{% if request.proto_admin and not request.proto_own %} pa{% endif %}"{% endif %}>
 {% if demo_site %}<div role="note" style="background:#fff4d6;color:#4a3500;border-bottom:1px solid #e8d49a;padding:8px 16px;text-align:center;font:500 14px/1.4 system-ui,sans-serif">Test copy with fictional data only. Every account uses the password Demo-Password-2026. Emails are not sent.</div>{% endif %}
@@ -26,7 +27,7 @@
         <a href="{% url 'portal:tasks' %}" {% nav_current 'tasks' 'form' 'preview' %} title="Your to-do list for the current reporting session: every form CNAP is asking you to fill in, with how long each takes and its due date. Your answers feed the Center’s NIH progress report. Click to start or continue a form.">My tasks</a>
         <a href="{% url 'portal:history' %}" {% nav_current 'history' %} title="Everything you have submitted, grouped by reporting session, so you can look back at what you said. Click to open any past form.">My history</a>
         {% if keeps_outcomes %}<a href="{% url 'portal:outcomes' %}" {% nav_current 'outcomes' 'outcome_new' 'outcome_update' 'presentation_new' 'presentation_edit' %} title="Your papers, talks, and grant proposals, from planned to published or awarded. CNAP reports them to NIH every year, so keeping them current saves you a scramble at report time. Click to add or update one.">Publications, talks, and grants</a>{% endif %}
-        {% if keeps_outcomes %}<a href="{% url 'portal:funding' %}" {% nav_current 'funding' 'funding_letter' %} title="Funding opportunities picked for you by the CNAP team, opportunities relevant to most members, funding news, and letters from the Center. Click to see them or suggest an opportunity.">Funding and news</a>{% endif %}
+        {% if keeps_outcomes %}<a href="{% url 'portal:funding' %}" {% nav_current 'funding' 'funding_letter' %} title="Funding opportunities the CNAP team matched to your research, opportunities that fit most members, funding news, and messages to you from the Center. Click to see them or suggest an opportunity.">Funding and news</a>{% endif %}
         <a href="{% url 'portal:center_results' %}" {% nav_current 'center_results' %} title="What the Center learned from everyone’s answers: combined survey results and products, with no one’s individual answers shown. Click to see the latest results.">Center results</a>
         {% if directs_core %}<a href="{% url 'portal:core_reports' %}" {% nav_current 'core_reports' 'core_report' %} title="The core report for each core you direct: combined answers and written comments from the core’s user survey, without names, plus the evaluator’s themes and reflections. Each core report appears once the evaluator releases it.">Core reports</a>{% endif %}
         <a href="{% url 'portal:profile' %}" {% nav_current 'profile' %} title="Your details for NIH reporting: department, eRA Commons ID, ORCID iD, and effort, plus your roles and documents on file. Click to check or update them.">Profile</a>
@@ -38,8 +39,10 @@
         {% url 'manage:dashboard' as u_dash %}{% if u_dash %}<a href="{{ u_dash }}" {% nav_current 'dashboard' %} title="The open reporting session, person by person and form by form: who has finished, who is partway, and who has not started. Why: so you can nudge the right people before the due date. Click to see the counts and the full list.">Reporting session dashboard</a>{% endif %}
         {% url 'manage:results' as u_res %}{% if u_res %}<a href="{{ u_res }}" {% nav_current 'results' 'form_results' 'response' %} title="Each form’s combined results for a reporting session, with year-by-year trends since Year 6, laid out like the site-visit reports. Why: these are the numbers the External Advisory Committee and NIH see. Click to pick a reporting session and open a report.">Results</a>{% endif %}
         {% url 'manage:longitudinal' as u_long %}{% if u_long %}<a href="{{ u_long }}" {% nav_current 'longitudinal' 'snapshot' %} title="Every form’s averages across all years, side by side, for spotting long-term trends. Click to compare years.">Year over year</a>{% endif %}
+        <a href="{% url 'manage:access_requests' %}" {% nav_current 'access_requests' %} title="People asking to join the Member Hub. Nothing is created until you approve.">Access requests{% if access_requests_waiting %} <span class="count">{{ access_requests_waiting }}</span>{% endif %}</a>
         <a href="{% url 'manage:people' %}" {% nav_current 'people' 'person' 'person_new' %} title="Everyone the Center works with, and the roles that decide which forms each person receives. Why: correct roles mean the right forms reach the right people, and correct IDs feed RPPR D.1. Click to find, add, or edit a person.">People</a>
         <a href="{% url 'manage:speakers' %}" {% nav_current 'speakers' %} title="The NeuroSync talk schedule. Each speaker receives the Speaker Survey automatically when their talk ends. Click to add talks, one at a time or a whole semester from Excel.">NeuroSync speakers</a>
+        <a href="{% url 'manage:calendar' %}" {% nav_current 'calendar' %} title="Center events for the Hub calendar and everyone’s subscribed calendars. Add events here or email them in.">Calendar</a>
         <a href="{% url 'portal:sitevisit_rsvps' %}" {% nav_current 'sitevisit_rsvps' %} title="Every RSVP for the 2027 Site Visit, with counts for meals, rooms, parking, and posters, and a spreadsheet download.">Site Visit RSVPs</a>
         <a href="{% url 'portal:home_link_counts' %}" {% nav_current 'home_link_counts' %} title="Which Home links members select, counted without names, so the CNAP team can keep what members use.">Home link use</a>
         <a href="{% url 'manage:projects' %}" {% nav_current 'projects' 'project' 'project_new' %} title="CNAP’s research projects, pilot projects, and cores: their teams, effort, eRA Commons IDs, and core RRIDs. Why: these decide credits, forms, and RPPR D.1. Click to see or edit them.">Projects and cores</a>
@@ -121,8 +124,10 @@
 <script src="{% static 'js/foldall.js' %}" defer></script>
 <script src="{% static 'js/headhelp.js' %}" defer></script>
 <script src="{% static 'js/copytext.js' %}" defer></script>
+<script src="{% static 'js/otherrole.js' %}" defer></script>
 <script src="{% static 'js/pickfilter.js' %}" defer></script>
 <script src="{% static 'js/dropclose.js' %}" defer></script>
 {% if request.proto_admin and not request.proto_own %}<script src="{% static 'js/proto.js' %}" defer></script>{% endif %}
+<script src="{% static 'js/bubbles.js' %}" defer></script>
 </body>
 </html>

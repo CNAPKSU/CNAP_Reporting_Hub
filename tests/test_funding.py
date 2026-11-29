@@ -214,7 +214,7 @@ def test_send_emails_once_with_delegates_copied_and_a_sign_in_link(client, cente
     msg = mail.outbox[0]
     assert msg.to == [okafor.primary_email] and varga.primary_email in msg.cc
     assert msg.subject == f.name
-    assert "Read the full letter" in msg.alternatives[0][0]
+    assert "Read the full message" in msg.alternatives[0][0]
     assert f"/funding/letter/{f.pk}/" in msg.body
     f.refresh_from_db()
     assert f.status == "sent" and f.sent_at and okafor.primary_email in f.sent_to
@@ -431,3 +431,21 @@ def test_grant_resources_explains_collaborators_abroad(center, client):
         html = client.get("/funding/resources/").content.decode()
     assert 'id="s-foreign"' in html and "Collaborators and co-authors abroad" in html
     assert "NOT-OD-26-026" in html and "no subawards" in html
+
+
+def test_show_all_questions_keeps_them_open(center, client):
+    """MW 2026-11-25: Show all questions opened every question, then the page's click-outside rule
+    (static/js/dropclose.js) closed them again on the same click. Each question opts out of it."""
+    import re
+
+    from django.test import override_settings
+
+    funding.load_questions()
+    _login(client, "okafor")
+    with override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True):
+        html = client.get("/funding/resources/").content.decode()
+    assert "data-qall" in html
+    card = html[html.index('class="fp-qcols"') : html.index("data-qall")]
+    details = re.findall(r"<details\b[^>]*>", card)
+    assert len(details) == FundingQuestion.objects.active().count() > 0
+    assert all("data-keep-open" in d for d in details)

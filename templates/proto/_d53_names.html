@@ -1,0 +1,1 @@
+{% if names %}<ul class="d53-names">{% for n in names %}<li{% if forloop.counter > 12 %} class="d53-extra" hidden{% endif %}>{{ n }}</li>{% endfor %}</ul>{% if names|length > 12 %}<button type="button" class="px-link d53-showall">Show all {{ names|length }}</button>{% endif %}{% else %}<p class="px-note">No one yet.</p>{% endif %}

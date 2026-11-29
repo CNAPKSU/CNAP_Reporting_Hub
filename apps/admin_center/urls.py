@@ -1,7 +1,9 @@
 from django.urls import path
 
 from .views import (
+    access_requests,
     audit,
+    calendar,
     core_reports,
     dashboards,
     formspec,
@@ -23,6 +25,9 @@ urlpatterns = [
     path("forms/", formspec.forms, name="forms"),
     path("forms/<slug:code>/", formspec.form_detail, name="form_detail"),
     path("forms/<slug:code>/blank/", formspec.form_blank, name="form_blank"),
+    path("calendar/", calendar.calendar, name="calendar"),
+    path("calendar/save/", calendar.calendar_save, name="calendar_save"),
+    path("calendar/<int:pk>/status/", calendar.calendar_status, name="calendar_status"),
     path("neurosync/", speakers.talks, name="speakers"),
     path("neurosync/add/", speakers.talk_add, name="speaker_add"),
     path("neurosync/template/", speakers.talk_template, name="speaker_template"),
@@ -34,6 +39,17 @@ urlpatterns = [
     path("site-photo/", home.photo_set, name="photo_set"),
     path("documents/<int:pk>/remove/", home.doc_remove, name="doc_remove"),
     # people and relationships
+    path("access-requests/", access_requests.access_requests, name="access_requests"),
+    path(
+        "access-requests/<int:pk>/decide/",
+        access_requests.access_request_decide,
+        name="access_request_decide",
+    ),
+    path(
+        "role-requests/<int:pk>/decide/",
+        access_requests.role_request_decide,
+        name="role_request_decide",
+    ),
     path("people/", people.people, name="people"),
     path("people/new/", people.person_new, name="person_new"),
     path("people/<int:pk>/", people.person, name="person"),
@@ -77,6 +93,7 @@ urlpatterns = [
     path("projects/<int:pk>/", people.project, name="project"),
     # roster import
     path("roster/", roster.roster_imports, name="roster_imports"),
+    path("roster/template.csv", roster.roster_template, name="roster_template"),
     path("roster/upload/", roster.roster_upload, name="roster_upload"),
     path("roster/<int:pk>/", roster.roster_review, name="roster_import"),
     path("roster/<int:pk>/decide/", roster.roster_decide, name="roster_decide"),

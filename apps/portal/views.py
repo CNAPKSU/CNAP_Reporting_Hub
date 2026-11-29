@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from apps.accounts import access
 from apps.common import prototype
 from apps.common.enums import COMPLETE_STATUSES, PeriodStatus
-from apps.people.models import Person
+from apps.people.models import CENTER_ROLES, Person, clean_center_roles
 from apps.people.services import SENIOR_KEY_TYPES, is_external, normalize_orcid, update_person
 from apps.reporting.models import Assignment, File, ReportingPeriod
 from apps.reporting.services import responses as rs
@@ -91,6 +91,17 @@ def tasks(request):
 
     oc = task_item(person, period)
     ctx["outcome"] = oc
+    # Next up (MW 2026-11-24): finish what you started first; otherwise the publications review, which leads the
+    # list; otherwise the first task in page order.
+    rows = [r for g in ctx["groups"] for r in (g["used"] + g["rows"]) if not r.get("preview_only")]
+    started = next((r for r in rows if r["a"].status == "in_progress"), None)
+    ctx["next_outcome"] = None
+    if started:
+        ctx["first_up"] = started
+    elif oc and not oc["done"]:
+        ctx["next_outcome"] = next((i for i in oc["items"] if not i["done"]), None)
+        if ctx["next_outcome"]:
+            ctx["first_up"] = None
     from apps.outcomes import cpcheck
 
     ctx["cp_check"] = cpcheck.pending_for(person)
@@ -487,6 +498,18 @@ def profile(request):
                 "Thanks. The Center evaluator has your request and will get in touch by email.",
             )
             return redirect(reverse("portal:profile") + "#commons")
+        if request.POST.get("action") == "role_change":
+            from apps.reporting.services.roster_check import suggest_own
+
+            if suggest_own(person, request.POST.get("role_note", ""), request.user):
+                messages.success(
+                    request,
+                    "Thanks. The evaluator has your request and will update your roles.\n"
+                    "Any surveys or reports a new role needs will appear in My tasks.",
+                )
+            else:
+                messages.error(request, "Write a few words about what should change.")
+            return redirect(reverse("portal:profile") + "#roles")
         orcid = person.orcid
         if "orcid" in request.POST:
             try:
@@ -494,9 +517,21 @@ def profile(request):
             except ValueError as exc:
                 messages.error(request, str(exc))
                 return redirect(reverse("portal:profile") + "#orcid")
+        role_fields = {}
+        if "center_roles_shown" in request.POST:
+            roles = clean_center_roles(request.POST.getlist("center_roles"))
+            other = request.POST.get("center_role_other", "").strip()[:200]
+            if "other" in roles and not other:
+                messages.error(request, "Describe your role in the Center, or untick Other.")
+                return redirect(reverse("portal:profile") + "#center-role")
+            role_fields = {
+                "center_roles": roles,
+                "center_role_other": other if "other" in roles else "",
+            }
         update_person(
             request.user,
             person,
+            **role_fields,
             orcid=orcid,
             department=request.POST.get("department", "")[:200],
             position_title=request.POST.get("position_title", "")[:200],
@@ -525,6 +560,7 @@ def profile(request):
             "rels": [r for r in rels if r.relationship_type.code != "cnap_member"],
             "on_roster": any(r.relationship_type.code == "cnap_member" for r in rels),
             "levels": LEVELS,
+            "center_role_choices": CENTER_ROLES,
             "is_trainee": any(
                 r.relationship_type.code in ("project_student", "student_trainee") for r in rels
             ),
