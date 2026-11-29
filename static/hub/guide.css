@@ -254,7 +254,7 @@ a:hover{color:var(--purple-ink)}
 
 /* ---- Round 2 (MW 2026-11-14): proportion, pop, calm, width ---- */
 /* a wider page: the reading column grows, paragraphs keep a comfortable measure */
-.wrap{max-width:1480px}
+.wrap{max-width:var(--wrap-max,1360px)} /* MW 2026-11-28: every page is the same width as Home (was 1480) */
 .guide .wrap{grid-template-columns:230px minmax(0,1fr) 300px;gap:64px}
 .steps{max-width:none}
 .step-b > p,.step-b > h3{max-width:72ch}
@@ -3039,14 +3039,14 @@ dialog.fbk .fbk-proto{margin:0!important}
   .sv-page .sv-rail{top:124px!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .25s,visibility .25s}
   .sv-page.sv-past-hero .sv-rail{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
   /* room from the left rail: rail edge + 28px rail + 48px clear */
-  .sv-page main .wrap{padding-left:max(var(--side,40px),calc(max(10px,(100vw - 1400px) / 4) + 76px - max(0px,(100vw - 1480px) / 2)))}
+  .sv-page main .wrap{padding-left:max(var(--side,40px),calc(max(10px,(100vw - 1400px) / 4) + 76px - max(0px,(100vw - var(--wrap-max)) / 2)))}
 }
 @media (min-width:1100px){
   .sv-page .sv-askf{top:124px!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
   .sv-page.sv-past-hero .sv-askf{opacity:1;visibility:visible;pointer-events:auto}
   .sv-page .sv-askw{height:0;padding-top:0;padding-bottom:0}
   /* room from Who to ask: its right offset + 36px + 48px clear */
-  .sv-page main .wrap{padding-right:max(var(--side-r,40px),calc(max(2px,(max(40px,(100vw - 1400px) / 2) - 36px) / 2) + 84px - max(0px,(100vw - 1480px) / 2)))}
+  .sv-page main .wrap{padding-right:max(var(--side-r,40px),calc(max(2px,(max(40px,(100vw - 1400px) / 2) - 36px) / 2) + 84px - max(0px,(100vw - var(--wrap-max)) / 2)))}
 }
 @media (max-width:1099px){
   .sv-page .sv-askf{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:fit-content;margin:28px auto 0 0!important;justify-self:start;flex-direction:row;align-items:center;gap:14px;padding:8px 14px 8px 18px;border-radius:999px;box-shadow:none;opacity:1;visibility:visible}
@@ -3087,6 +3087,19 @@ dialog.fbk .fbk-proto{margin:0!important}
   .mb-top>.cm-av{position:absolute;left:-104px;top:50%;transform:translateY(-50%)}
   .mb-top>div:not(.cm-acts),.mb-top>.mb-acts{grid-row:1}
 }
+/* Equal side room (MW 2026-11-28): every page is 1360 wide like Home (option 1), and the margin is worked out from that width,
+   and the dot menu sits in the middle of the real margin, not a guessed one. */
+:root{--wrap-max:1360px}
+@media (min-width:981px){
+  :root{--gut:clamp(56px,7vw,104px);
+    --side:max(40px,env(safe-area-inset-left,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)));
+    --side-r:max(40px,env(safe-area-inset-right,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)))}
+  .guide .wrap>.spine,.fp-body>.wrap>.spine{--m:calc(var(--side) + max(0px,(100vw - var(--wrap-max)) / 2))}
+}
+/* Site Visit keeps the same margin as every other page, so its words line up with the header */
+@media (min-width:981px){.sv-page main .wrap{padding-left:var(--side)}}
+/* Site Visit's dot menu sits in the middle of the margin too, like every other page */
+@media (min-width:981px){.sv-page .sv-rail:not(:hover):not(:focus-within){left:calc((var(--side) + max(0px,(100vw - var(--wrap-max)) / 2) - 28px) / 2)!important}}
 /* Member directory (MW 2026-11-28): "Email Julio or ask for an introduction" stays on one line. When it moves
    under the interests, it starts at the same edge as the name, role and interests, not under the circle. */
 .cm-dr .cm-dra{flex-wrap:nowrap;white-space:nowrap}
