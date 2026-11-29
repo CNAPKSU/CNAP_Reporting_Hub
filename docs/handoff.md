@@ -1,5 +1,7 @@
 # Handoff: start here in a new session
 
+> The approved mockups and design reviews are linked in `docs/links.md`. Check every change against them (MW 2026-11-29).
+
 Read this file, then `docs/decisions.md`, then the milestone you are asked for. Do not ask for the
 master prompt, the Architecture Review or the source forms to be re-uploaded: everything a milestone
 needs is in this repository. Ask only for a specific document if a task names it.
