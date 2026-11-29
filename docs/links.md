@@ -26,6 +26,10 @@ The Member Hub pages' own prototype files are also in this repository: `design/p
 | CNAP Hub Redesign Rollout Plan | https://claude.ai/artifact/6i3Wd2bLRxoWCfQ8nJEkq4 |
 | How I built the CNAP Member Hub (slides) | https://claude.ai/artifact/3ikQmF7EzscfwG1P6i9mBi |
 
+## Checks against the mockup
+
+`docs/mockup-audit.md`: the screen-by-screen comparison of Nov 29, 2026.
+
 ## The live site
 
 https://cnap-hub.onrender.com (deploys from `main`; changes go live only when MW says "merge").
