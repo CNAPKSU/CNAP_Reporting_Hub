@@ -24,7 +24,13 @@
       var n = t.replace(/[$,%\s]/g, "");
       return /^-?\d+(\.\d+)?$/.test(n) ? parseFloat(n) : t;
     }
-    var rows = Array.from(body.rows);
+    // A row marked data-follows (such as an opened list of names) travels with the row above it (MW 2026-11-28).
+    var tail = new Map(), rows = [];
+    Array.from(body.rows).forEach(function (r) {
+      if (r.hasAttribute("data-follows") && rows.length) tail.set(rows[rows.length - 1], r);
+      else rows.push(r);
+    });
+    function put(r) { body.appendChild(r); if (tail.has(r)) body.appendChild(tail.get(r)); }
     function cmp(a, b) {
       var x = key(a), y = key(b);
       if (typeof x === "number" && typeof y === "number") return dir * (x - y);
@@ -59,7 +65,7 @@
         return dir * String(x).localeCompare(String(y), undefined, { numeric: true });
       })
       .concat(total)
-      .forEach(function (r) { body.appendChild(r); });
+      .forEach(put);
   });
 })();
 

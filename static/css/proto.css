@@ -2296,5 +2296,64 @@ html body.proto .r90-partbody { margin-left: var(--num-gut); }
 /* a heading at the top of a plain section (Roster check, Funding, Core report, Builder) */
 html body.proto .px-section:has(> .r90-part) { padding-left: var(--num-gut); }
 html body.proto .px-section:has(> .r90-part) > .r90-part { margin-left: calc(-1 * var(--num-gut)); }
+
+/* ===== "On this page" looks like the Hub's "On this homepage" rail (MW 2026-11-28) =====
+   A serif title over a thin line, a dot for each section on one vertical track, the track filling with
+   purple down to the section being read, and that section's name in purple serif. Numbered sections
+   keep their number circle, sitting on the same track. Every name starts at the same left edge. */
+html body.proto nav.px-onpage { --rail-x: 10px; --rail-pad: 30px; position: sticky; }
+html body.proto nav.px-onpage .p21-navtop { padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--px-line); }
+html body.proto nav.px-onpage .p21-navtop .px-label { white-space: nowrap; font: 500 20px/26px var(--px-serif); letter-spacing: -.01em; text-transform: none; color: var(--px-ink); }
+html body.proto nav.px-onpage ol { position: relative; border-left: 0 !important; margin-top: 0; padding: 0; }
+html body.proto nav.px-onpage .px-rail-track { position: absolute; left: var(--rail-x); width: 1px; background: var(--px-line-strong); top: var(--tt, 0); height: var(--th, 0); pointer-events: none; z-index: 0; }
+html body.proto nav.px-onpage .px-rail-fill { position: absolute; left: -.5px; top: 0; width: 2px; height: var(--tf, 0); border-radius: 2px; background: linear-gradient(var(--px-brand), #7c55b8); transition: height .4s cubic-bezier(.2, .7, .2, 1); }
+html body.proto nav.px-onpage a,
+html body.proto nav.px-onpage a:hover,
+html body.proto nav.px-onpage a.on { position: relative; display: block; margin: 0; padding: 6px 0 6px var(--rail-pad) !important; border: 0 !important; border-radius: 0; background: none !important;
+  font: 400 14px/20px var(--px-sans); color: var(--px-ink-2); text-decoration: none !important; transition: color .2s; }
+html body.proto nav.px-onpage a:hover { color: var(--px-brand) !important; }
+html body.proto nav.px-onpage > ol > li > a::before { content: ""; position: absolute; z-index: 1; box-sizing: border-box; left: calc(var(--rail-x) - 4.5px); top: 11px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--px-surface); border: 1.5px solid var(--px-line-strong); transition: all .25s; }
+html body.proto nav.px-onpage > ol > li > a.seen::before { border-color: var(--px-brand); }
+html body.proto nav.px-onpage > ol > li > a.on { font: 500 17px/22px var(--px-serif); color: var(--px-brand-ink) !important; }
+html body.proto nav.px-onpage > ol > li > a.on::before { top: 12px; background: var(--px-brand); border-color: var(--px-brand); box-shadow: 0 0 0 4px rgba(81, 40, 136, .14); }
+/* numbered sections: the number circle is the dot */
+html body.proto nav.px-onpage > ol > li > a:has(.px-onpage-n)::before { display: none; }
+html body.proto nav.px-onpage > ol > li > a .px-onpage-n { position: absolute; z-index: 1; box-sizing: border-box; left: calc(var(--rail-x) - 9.5px); top: 6px; margin: 0 !important; width: 20px; height: 20px;
+  background: var(--px-surface); border: 1.5px solid var(--px-line-strong); color: var(--px-muted); }
+html body.proto nav.px-onpage > ol > li > a.seen .px-onpage-n { border-color: var(--px-brand); color: var(--px-brand); }
+html body.proto nav.px-onpage > ol > li > a.on .px-onpage-n { top: 7px; background: var(--px-brand); border-color: var(--px-brand); color: #fff; box-shadow: 0 0 0 4px rgba(81, 40, 136, .14); font-family: var(--px-sans); }
+/* sub-sections: smaller, under the same left edge, no dot */
+html body.proto nav.px-onpage ol ol { margin: 0 0 4px; }
+html body.proto nav.px-onpage ol ol a, html body.proto nav.px-onpage ol ol a:hover, html body.proto nav.px-onpage ol ol a.on { padding: 3px 0 3px var(--rail-pad) !important; font-size: 13px; line-height: 18px; color: var(--px-muted); }
+html body.proto nav.px-onpage ol ol a.on { color: var(--px-brand-ink) !important; font-weight: 600; }
+@media (max-width: 1180px) { html body.proto nav.px-onpage { position: static; } }
+@media (prefers-reduced-motion: reduce) { html body.proto nav.px-onpage .px-rail-fill, html body.proto nav.px-onpage a::before { transition: none; } }
+/* Completion by form: the numbers open the names under their row (MW 2026-11-28) */
+body.proto .d53-forms button.d53-n { font: inherit; font-variant-numeric: tabular-nums; color: var(--px-brand); background: none; border: 0; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; cursor: pointer;
+  text-decoration: underline; text-decoration-color: rgba(81, 40, 136, .35); text-underline-offset: 3px; }
+body.proto .d53-forms button.d53-n:hover { background: var(--px-brand-tint, #f3effa); }
+body.proto .d53-forms button.d53-n[aria-expanded="true"] { background: var(--px-brand); color: #fff; text-decoration: none; }
+body.proto .d53-forms tr.d53-who > td { padding: 4px 14px 16px; background: var(--px-canvas); border-bottom: 1px solid var(--px-line); }
+body.proto .d53-whoh { margin: 8px 0 8px; font-weight: 600; font-size: .86rem; color: var(--px-ink); }
+body.proto .d53-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 20px; font-size: .9rem; color: var(--px-ink-2); }
+body.proto .d53-whomore { margin: 10px 0 0; }
+body.proto .d53-showall { margin-top: 8px; background: none; border: 0; padding: 0; cursor: pointer; }
+/* MW 2026-11-28, Reporting sessions: a calmer gap between the page's button and the first section,
+   and the year cards hang outside the text column so the words inside them line up with the words above
+   (the rule for every box or circle: words line up with words, not with the box's edge). */
+body.proto.pa .pa-page > .pa-actions + .panel:not(details) { margin-top: var(--px-4) !important; padding-top: var(--px-5) !important; }
+body.proto.pa .yearband, body.proto.pa .yb-months { --yb-hang: 15px; margin-left: calc(-1 * var(--yb-hang)); margin-right: calc(-1 * var(--yb-hang)); }
+body.proto.pa .yearband { margin-top: var(--px-4); margin-bottom: var(--px-2); }
+@media (max-width: 720px) { body.proto.pa .yearband, body.proto.pa .yb-months { --yb-hang: 0px; } }
 /* MW 2026-11-27: on the dashboard, an open section's first line sat right on the edge of its heading row. */
 body.proto details.px-roll:is([id^="d53-"], #list) > .px-roll-body { padding-top: var(--px-3) !important; }
+
+/* Words line up with words, not with a dot or a box edge (MW 2026-11-28, the standing alignment rule).
+   The small dot before a page's label hangs to its left, so "Results" starts where the title starts.
+   Tinted notes hang out by their padding, so their first word starts where the heading below starts. */
+body.proto .px-eyebrow::before { flex: none; margin-left: -14px; }
+@media (min-width: 721px) {
+  body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { --co-pad: var(--px-5); padding-left: var(--co-pad); padding-right: var(--co-pad); margin-left: calc(-1 * var(--co-pad)) !important; margin-right: calc(-1 * var(--co-pad)) !important; }
+  body.proto .px-callout.px-confirm:not(:has(> svg)) { --co-pad: var(--px-6); }
+}

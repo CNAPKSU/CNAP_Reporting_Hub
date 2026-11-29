@@ -499,6 +499,33 @@ def dashboard(request):
         key=lambda r: r["fd"].sort_order,
     )
     named = {fd.pk for fd in forms_by_id.values() if can_see_names_on_dashboard(request.user, fd)}
+    # Click a number, see who it covers (MW 2026-11-28, option 2: Assigned, Finished and Opted out).
+    # Names follow the same rule as the rest of the dashboard: anyone who may read a form's answers
+    # with names sees all three lists. Someone who sees a survey only without names (the Directors, for
+    # the core, NeuroSync and Team Science surveys) sees who received it, but not who finished or opted
+    # out, since that would tie names to those surveys (decisions.md, 2026-10-22 and 2026-10-24).
+    who = {}
+    for fid, status, first, last in (
+        qs.exclude(status=AssignmentStatus.EXEMPT)
+        .order_by("person__last_name", "person__first_name")
+        .values_list("form_definition_id", "status", "person__first_name", "person__last_name")
+    ):
+        lists = who.setdefault(fid, {"assigned": [], "done": [], "optout": []})
+        name = f"{first} {last}"
+        lists["assigned"].append(name)
+        if status in COMPLETE_STATUSES:
+            lists["done"].append(name)
+        if status == AssignmentStatus.COMPLETED_OPT_OUT:
+            lists["optout"].append(name)
+    for r in form_rows:
+        lists = who.get(r["fd"].pk, {"assigned": [], "done": [], "optout": []})
+        full = r["fd"].pk in named
+        r["who"] = {
+            "assigned": lists["assigned"],
+            "done": lists["done"] if full else None,
+            "optout": lists["optout"] if full else None,
+        }
+        r["named"] = full
     f_form = request.GET.get("form", "")
     f_status = request.GET.get("status", "")
     rows = qs.filter(form_definition_id__in=named)

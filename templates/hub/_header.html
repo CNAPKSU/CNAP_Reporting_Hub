@@ -12,6 +12,9 @@
           {# Only people who keep outcomes have a page of their own; staff see the Center's list (MW 2026-11-25, as in base.html) #}
           {% if keeps_outcomes %}<a href="{% url 'portal:outcomes' %}"><b>Publications, talks, and grants</b><small>Record a paper, a presentation, or a proposal</small></a>{% elif can_view_admin %}<a href="{% url 'manage:outcomes' %}"><b>Publications, talks, and grants</b><small>The Center’s papers, talks, and proposals</small></a>{% endif %}
           <a href="{% url 'portal:history' %}"><b>My history</b><small>Everything you have submitted</small></a>
+          {# MW 2026-11-28: the Center's results, this year and past years, back in the menu #}
+          <a href="{% url 'portal:center_results' %}"><b>Center results</b><small>Survey results and products, this year and past years</small></a>
+          {% if can_view_admin %}<a href="{% url 'manage:results' %}"><b>Results by form</b><small>Each form’s combined results, by reporting session</small></a>{% endif %}
         </div>
       </div>
       <div class="rb-it{% if active == 'research' %} is-here{% endif %}"><button type="button" class="rb-b" aria-expanded="false" aria-controls="rb-res">Research<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="rb-p rb-secs" id="rb-res" hidden><a class="rb-top" href="{% url 'portal:hub_research' %}"{% if active == 'research' %} aria-current="page"{% endif %}><b>Research at CNAP</b><small>Stories from the Center’s labs</small></a><p class="rb-k">On this page</p><div class="rb-sl"><a class="rb-s" href="{% url 'portal:hub_research' %}#feat-h">Featured story</a><a class="rb-s" href="{% url 'portal:hub_research' %}#more-h">More stories</a></div></div></div>
