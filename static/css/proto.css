@@ -2296,3 +2296,13 @@ html body.proto .r90-partbody { margin-left: var(--num-gut); }
 /* a heading at the top of a plain section (Roster check, Funding, Core report, Builder) */
 html body.proto .px-section:has(> .r90-part) { padding-left: var(--num-gut); }
 html body.proto .px-section:has(> .r90-part) > .r90-part { margin-left: calc(-1 * var(--num-gut)); }
+/* Completion by form: the numbers open the names under their row (MW 2026-11-28) */
+body.proto .d53-forms button.d53-n { font: inherit; font-variant-numeric: tabular-nums; color: var(--px-brand); background: none; border: 0; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; cursor: pointer;
+  text-decoration: underline; text-decoration-color: rgba(81, 40, 136, .35); text-underline-offset: 3px; }
+body.proto .d53-forms button.d53-n:hover { background: var(--px-brand-tint, #f3effa); }
+body.proto .d53-forms button.d53-n[aria-expanded="true"] { background: var(--px-brand); color: #fff; text-decoration: none; }
+body.proto .d53-forms tr.d53-who > td { padding: 4px 14px 16px; background: var(--px-canvas); border-bottom: 1px solid var(--px-line); }
+body.proto .d53-whoh { margin: 8px 0 8px; font-weight: 600; font-size: .86rem; color: var(--px-ink); }
+body.proto .d53-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 20px; font-size: .9rem; color: var(--px-ink-2); }
+body.proto .d53-whomore { margin: 10px 0 0; }
+body.proto .d53-showall { margin-top: 8px; background: none; border: 0; padding: 0; cursor: pointer; }
