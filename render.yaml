@@ -3,6 +3,9 @@
 # files, and the scheduled e-mail jobs. Render asks for each value marked "sync: false" once, at setup.
 #
 # Real data. Never run "seed --fictional" here: the start command loads reference data only.
+# It also loads the Year 6-9 site-visit averages (import_aggregates, MW 2026-11-29): they feed the "Over Time"
+# charts, the year-by-year means tables, and the past reporting sessions on Results and Center results.
+# Running it again only updates the same values in place.
 # Changes reach the live site only when MW approves a merge into main (autoDeploy follows main).
 envVarGroups:
   - name: cnap-hub-settings
@@ -52,6 +55,7 @@ services:
     dockerCommand: >
       sh -c "python manage.py migrate --noinput &&
              python manage.py seed &&
+             python manage.py import_aggregates &&
              python manage.py ensure_admin &&
              python manage.py collectstatic --noinput &&
              gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60"
