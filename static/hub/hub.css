@@ -1680,6 +1680,7 @@ dialog.fbk .fbk-proto{margin:0!important}
 @media (min-width:981px) and (max-width:1839px){
   .otp .otp-track{left:15px!important}
   .otp:hover .otp-track,.otp:focus-within .otp-track{left:25px!important}
+}
 /* Equal side room on every page (MW 2026-11-28: "shouldn't each page have the same equal amount of padding?").
    On laptop and desktop windows, every page keeps the same clear margin on the left and the right, wide
    enough for the dot menu to sit in it with room on both sides. The header lines up with the page. */
@@ -1728,3 +1729,30 @@ dialog.fbk .fbk-proto{margin:0!important}
 .calsync-n{margin-top:2px}
 @media (max-width:1180px){.calsync{grid-template-columns:minmax(0,1fr)}.calsync-a{justify-content:flex-start;margin-left:30px}}
 @media (max-width:520px){.calsync-a{margin-left:0}.cs-b{flex:1 1 auto;justify-content:center}}
+/* The sync box keeps its own light colors, so it reads the same inside the dark Calendar band and on Events */
+.calsync{--ink:#1d1b21;--ink-2:#45414c;--muted:#6b6772;--surface:#fff;--card:#fff;--line:#e6e3ea;--line-2:#d5d3d9;--purple:#512888;--purple-ink:#3c1d66;background:#fff;color:var(--ink);text-align:left}
+.cs-copy{padding-left:0}
+.calsync h3{justify-content:flex-start}
+.calsync .calsync-t p{margin:4px 0 0 30px!important;padding:0!important;text-align:left}
+.calsync .calsync-n{margin:2px 0 0 30px!important;padding:0!important;max-width:none;text-align:left}
+@media (max-width:520px){.calsync .calsync-t p,.calsync .calsync-n{margin-left:0!important}}
+
+/* An event's card (MW 2026-11-29: "click on the calendar event and see the whole thing") */
+.ev-pop{position:fixed;z-index:70;width:min(360px,calc(100vw - 24px));padding:18px 20px 18px;border-radius:12px;background:#fff;color:#1d1b21;text-align:left;
+  border:1px solid rgba(29,27,33,.08);box-shadow:0 2px 4px rgba(29,27,33,.06),0 24px 48px -16px rgba(60,29,102,.35);font:400 14.5px/21px var(--sans)}
+.ev-pop[hidden]{display:none}
+.ev-pop-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:none;color:#6b6772;font-size:22px;line-height:1;cursor:pointer}
+.ev-pop-x:hover{background:#f2efe9;color:#1d1b21}
+.ev-pop-k{display:flex;align-items:center;gap:6px;margin:0 36px 6px 0;font-size:12.5px;font-weight:600;color:#6b6772}
+.ev-pop-k svg{width:9px;height:9px}
+.ev-pop h3{margin:0 24px 10px 0;font:500 20px/26px var(--serif);color:#1d1b21}
+.ev-pop dl{margin:0;display:grid;gap:6px}
+.ev-pop dl div{display:grid;grid-template-columns:52px 1fr;gap:8px}
+.ev-pop dt{font-size:12.5px;font-weight:600;color:#6b6772;padding-top:1px}
+.ev-pop dd{margin:0;color:#45414c}
+.ev-pop-d{margin:12px 0 0;color:#45414c}
+.ev-pop-go{display:inline-flex;align-items:center;margin-top:14px;min-height:38px;padding:0 16px;border-radius:999px;background:#512888;color:#fff!important;font-weight:600;text-decoration:none}
+.ev-pop-go:hover{background:#3c1d66}
+a.ce-a{display:block;color:inherit;text-decoration:none;cursor:pointer}
+a.ce-a:hover .ct{text-decoration:underline;text-underline-offset:2px}
+a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:6px}

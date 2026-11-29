@@ -93,9 +93,10 @@
 .hdr .hc-thread svg{width:14px;height:14px}
 .hdr .search{min-height:32px;border-color:transparent;background:none;font-size:13.5px}
 .hdr .search:hover{background:var(--band)}
-@media (min-width:981px) and (max-width:1839px){.hdr{--wrap-max:1360px}@media (min-width:981px){.hdr{--gut:clamp(56px,7vw,104px);
+.hdr{--wrap-max:1360px}
+@media (min-width:981px){.hdr{--gut:clamp(56px,7vw,104px);
     --side:max(40px,env(safe-area-inset-left,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)));
-    --side-r:max(40px,env(safe-area-inset-right,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)))}}}
+    --side-r:max(40px,env(safe-area-inset-right,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)))}}
 /* from system.css */
 .hdr,.hdr .acct-menu{
   --paper:#faf9f7;
