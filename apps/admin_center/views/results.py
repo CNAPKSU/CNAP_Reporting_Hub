@@ -30,6 +30,7 @@ from apps.reporting.models import Assignment, ReportingPeriod
 from apps.reporting.services import exports
 
 from ..decorators import admin_view, manage_action
+from .who import lists as who_lists
 
 
 def _period(request, label=None):
@@ -84,6 +85,10 @@ def results(request):
                     "no_data": historical and fd.code not in imported,
                 }
             )
+    if cards and not cards[0]["historical"]:
+        who = who_lists(request.user, p, [c["fd"] for c in cards])
+        for c in cards:
+            c["who"] = who[c["fd"].pk]
     return render(
         request,
         prototype.template(request, "results_list", "manage/results.html"),

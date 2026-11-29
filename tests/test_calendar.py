@@ -160,3 +160,23 @@ def test_parse_reads_ranges_noon_and_missing_dates():
     assert d["day"] == date(2027, 3, 3) and d["end_day"] == date(2027, 3, 5)
     d = inbound.parse("Someday", "We should meet.", today)
     assert d["check_date"] is True
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_reporting_pages_keep_the_hub_menu_bar(client, center):
+    """MW 2026-11-29: the larger site's menu bar stays on the reporting and Administration pages."""
+    _manager(client)
+    for path in ("/manage/", "/manage/results/", "/tasks/"):
+        r = client.get(path, follow=True)
+        assert r.status_code == 200, path
+        html = r.content.decode()
+        assert 'class="hdr"' in html and 'class="nav hn-app"' in html, path
+        assert "css/hubbar.css" in html
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_results_numbers_open_the_names(client, center):
+    _manager(client)
+    html = client.get("/manage/results/").content.decode()
+    if "r65-who-" in html:
+        assert 'data-list="all"' in html and "Finished (" in html

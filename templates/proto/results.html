@@ -28,16 +28,23 @@
   <section class="px-section r65-list" aria-labelledby="r65-h">
     <h2 class="px-h2" id="r65-h">Forms in {{ p.name }}</h2>
     <div class="px-tablewrap">
-    <table class="px-table r65-table" title="Every form in this reporting session, with completion and your access to its results.">
+    <table class="px-table r65-table d53-forms" title="Every form in this reporting session, with completion and your access to its results.">
       <thead><tr><th scope="col">Form</th><th scope="col" class="num">Complete</th><th scope="col" class="num">Opted out</th><th scope="col">Your access</th><th scope="col" aria-label="Open"></th></tr></thead>
       <tbody>
       {% for c in cards %}<tr>
         <th scope="row">{% if not c.locked and not c.no_data %}<a class="r65-name" href="{% url 'manage:form_report' p.short_label c.fd.code %}" title="Open the {{ c.fd.name }} results for {{ p.name }}.">{{ c.fd.name }}</a>{% else %}<span class="r65-name">{{ c.fd.name }}</span>{% endif %}{% if c.fd.confidentiality_class == 'mentoring' %} <span class="r65-lock" title="Confidential mentoring form: opens only for people with confidential mentoring access."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Confidential</span>{% endif %}</th>
-        <td class="num" data-label="Complete">{% if c.comp %}{% if not c.locked and not c.no_data %}<a href="{% url 'manage:form_report' p.short_label c.fd.code %}#r90-who" title="See who received, answered, or hasn’t finished the {{ c.fd.name }}.">{{ c.comp.complete }} of {{ c.comp.assigned }}</a>{% else %}{{ c.comp.complete }} of {{ c.comp.assigned }}{% endif %}{% else %}<span class="px-muted" title="Not applicable for this reporting session">—</span>{% endif %}</td>
+        <td class="num" data-label="Complete">{% if c.comp %}{% if not c.locked and not c.no_data and c.who %}<button type="button" class="d53-n" aria-expanded="false" aria-controls="r65-who-{{ c.fd.code }}" data-list="all" title="{% if c.who.named %}See who finished the {{ c.fd.name }}, who hasn’t yet, and who opted out.{% else %}See who received the {{ c.fd.name }}. It isn’t tied to names for you, so who finished shows as a count only.{% endif %}">{{ c.comp.complete }} of {{ c.comp.assigned }}</button>{% else %}{{ c.comp.complete }} of {{ c.comp.assigned }}{% endif %}{% else %}<span class="px-muted" title="Not applicable for this reporting session">—</span>{% endif %}</td>
         <td class="num" data-label="Opted out">{% if c.comp %}{{ c.comp.opted_out }}{% else %}<span class="px-muted" title="Not applicable for this reporting session">—</span>{% endif %}</td>
         <td class="r65-access" data-label="Your access">{% if c.locked %}Confidential: no access{% elif c.no_data %}<span class="px-muted">Nothing on file for this reporting session</span>{% elif c.historical %}Prior-year averages{% elif c.mode == 'identified' %}With names{% elif c.mode == 'deidentified' %}Without names{% else %}Combined results only{% endif %}</td>
         <td class="r65-open">{% if not c.locked and not c.no_data %}<a class="px-btn small quiet" href="{% url 'manage:form_report' p.short_label c.fd.code %}" title="Open the {{ c.fd.name }} results for {{ p.name }}.">Open results</a>{% endif %}</td>
-      </tr>{% empty %}<tr><td colspan="5" class="px-muted">No forms in this reporting session.</td></tr>{% endfor %}
+      </tr>{% if c.who and not c.locked and not c.no_data %}
+      <tr class="d53-who" id="r65-who-{{ c.fd.code }}" data-follows hidden><td colspan="5">
+        {% if c.who.named %}<div class="d53-whocols">
+        <div class="d53-wholist" data-list="done" hidden><p class="d53-whoh">Finished ({{ c.who.done|length }})</p>{% include "proto/_d53_names.html" with names=c.who.done %}</div>
+        <div class="d53-wholist" data-list="notdone" hidden><p class="d53-whoh">Not finished yet ({{ c.who.notdone|length }})</p>{% include "proto/_d53_names.html" with names=c.who.notdone %}</div>
+        {% if c.who.optout %}<div class="d53-wholist" data-list="optout" hidden><p class="d53-whoh">Opted out ({{ c.who.optout|length }})</p>{% include "proto/_d53_names.html" with names=c.who.optout %}</div>{% endif %}
+        </div>{% else %}<div class="d53-wholist" data-list="assigned" hidden><p class="d53-whoh">Received it ({{ c.who.assigned|length }})</p>{% include "proto/_d53_names.html" with names=c.who.assigned %}<p class="px-note">This survey isn’t tied to names for you, so who finished shows as a count only.</p></div>{% endif %}
+      </td></tr>{% endif %}{% empty %}<tr><td colspan="5" class="px-muted">No forms in this reporting session.</td></tr>{% endfor %}
       </tbody>
     </table>
     </div>

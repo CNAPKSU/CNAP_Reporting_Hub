@@ -694,3 +694,24 @@ def numword(value):
     except (TypeError, ValueError):
         return value
     return _NUMWORDS[n] if 0 <= n < len(_NUMWORDS) else n
+
+
+@register.simple_tag(takes_context=True)
+def hub_header(context):
+    """The Member Hub's top menu bar on the reporting and Administration pages (MW 2026-11-29: "the menu bar to
+    the larger site disappears when I go to the reporting portion"). Same header as every Hub page."""
+    request = context.get("request")
+    user = getattr(request, "user", None)
+    if not user or not user.is_authenticated or not getattr(request, "proto_active", False):
+        return ""
+    try:
+        from django.template.loader import render_to_string
+
+        from apps.portal import hub
+
+        ns = getattr(getattr(request, "resolver_match", None), "namespace", "")
+        ctx = hub.chrome(request)
+        ctx["active"] = "" if ns == "manage" else "reporting"
+        return mark_safe(render_to_string("hub/_header.html", ctx, request=request))
+    except Exception:  # a person without a profile, or anything else: the page still loads
+        return ""

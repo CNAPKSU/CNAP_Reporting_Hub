@@ -151,20 +151,4 @@
 </div>
 {% endblock %}
 {% block scripts %}<script src="{% static 'js/proto.js' %}" defer></script>
-<script>
-/* Completion by form (MW 2026-11-28): a number opens the names right under its row; the same number closes them. */
-document.addEventListener("click", function (e) {
-  var b = e.target.closest && e.target.closest("button.d53-n");
-  if (b) {
-    var row = document.getElementById(b.getAttribute("aria-controls")), list = b.dataset.list;
-    var open = b.getAttribute("aria-expanded") === "true";
-    row.closest("tbody").querySelectorAll("button.d53-n[aria-controls='" + row.id + "']").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
-    row.querySelectorAll(".d53-wholist").forEach(function (l) { l.hidden = open || l.dataset.list !== list; });
-    row.hidden = open;
-    if (!open) b.setAttribute("aria-expanded", "true");
-    return;
-  }
-  var all = e.target.closest && e.target.closest("button.d53-showall");
-  if (all) { all.parentNode.querySelectorAll(".d53-extra").forEach(function (li) { li.hidden = false; }); all.remove(); }
-});
-</script>{% endblock %}
+{% endblock %}
