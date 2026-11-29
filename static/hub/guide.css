@@ -3072,3 +3072,15 @@ dialog.fbk .fbk-proto{margin:0!important}
 .sv-rsfig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
 .sv-rsfig figcaption{font-size:13.5px;color:var(--muted)}
 .sv-page .foot{margin-top:0}
+
+/* Equal side room (MW 2026-11-28): guide pages are 1480 wide, so the margin is worked out from that width,
+   and the dot menu sits in the middle of the real margin, not a guessed one. */
+:root{--wrap-max:1480px}
+@media (min-width:981px){
+  :root{--gut:clamp(56px,7vw,104px);
+    --side:max(40px,env(safe-area-inset-left,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)));
+    --side-r:max(40px,env(safe-area-inset-right,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)))}
+  .guide .wrap>.spine,.fp-body>.wrap>.spine{--m:calc(var(--side) + max(0px,(100vw - var(--wrap-max)) / 2))}
+}
+/* Site Visit keeps the same margin as every other page, so its words line up with the header */
+@media (min-width:981px){.sv-page main .wrap{padding-left:var(--side)}}

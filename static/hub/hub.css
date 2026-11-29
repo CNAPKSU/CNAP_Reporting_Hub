@@ -1673,3 +1673,17 @@ dialog.fbk .fbk-proto{margin:0!important}
 .ft-site{color:var(--muted);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s ease,text-decoration-color .2s ease}
 .ft-site:hover,.ft-site:focus-visible{color:var(--purple);text-decoration-color:currentColor}
 .foot .ft-site{font-size:13.5px;line-height:21px}
+
+/* Equal side room on every page (MW 2026-11-28: "shouldn't each page have the same equal amount of padding?").
+   On laptop and desktop windows, every page keeps the same clear margin on the left and the right, wide
+   enough for the dot menu to sit in it with room on both sides. The header lines up with the page. */
+:root{--wrap-max:1360px}
+@media (min-width:981px){
+  :root{--gut:clamp(56px,7vw,104px);
+    --side:max(40px,env(safe-area-inset-left,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)));
+    --side-r:max(40px,env(safe-area-inset-right,0px),calc(var(--gut) - max(0px,(100vw - var(--wrap-max)) / 2)))}
+}
+/* the homepage's dot menu sits in the middle of that margin */
+@media (min-width:981px) and (max-width:1839px){
+  .otp{left:max(10px,calc((var(--side) + max(0px,(100vw - var(--wrap-max)) / 2) - 28px) / 2))!important}
+}
