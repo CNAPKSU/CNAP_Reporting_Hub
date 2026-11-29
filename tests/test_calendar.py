@@ -166,7 +166,7 @@ def test_parse_reads_ranges_noon_and_missing_dates():
 def test_reporting_pages_keep_the_hub_menu_bar(client, center):
     """MW 2026-11-29: the larger site's menu bar stays on the reporting and Administration pages."""
     _manager(client)
-    for path in ("/manage/", "/manage/results/", "/tasks/"):
+    for path in ("/manage/", "/manage/results/", "/manage/calendar/"):
         r = client.get(path, follow=True)
         assert r.status_code == 200, path
         html = r.content.decode()
