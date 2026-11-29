@@ -2331,3 +2331,12 @@ html body.proto nav.px-onpage ol ol a.on { color: var(--px-brand-ink) !important
 @media (prefers-reduced-motion: reduce) { html body.proto nav.px-onpage .px-rail-fill, html body.proto nav.px-onpage a::before { transition: none; } }
 /* MW 2026-11-27: on the dashboard, an open section's first line sat right on the edge of its heading row. */
 body.proto details.px-roll:is([id^="d53-"], #list) > .px-roll-body { padding-top: var(--px-3) !important; }
+
+/* Words line up with words, not with a dot or a box edge (MW 2026-11-28, the standing alignment rule).
+   The small dot before a page's label hangs to its left, so "Results" starts where the title starts.
+   Tinted notes hang out by their padding, so their first word starts where the heading below starts. */
+body.proto .px-eyebrow::before { flex: none; margin-left: -14px; }
+@media (min-width: 721px) {
+  body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { --co-pad: var(--px-5); padding-left: var(--co-pad); padding-right: var(--co-pad); margin-left: calc(-1 * var(--co-pad)) !important; margin-right: calc(-1 * var(--co-pad)) !important; }
+  body.proto .px-callout.px-confirm:not(:has(> svg)) { --co-pad: var(--px-6); }
+}
