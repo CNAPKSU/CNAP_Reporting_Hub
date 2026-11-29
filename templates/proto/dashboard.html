@@ -93,16 +93,22 @@
   <details class="px-roll" id="d53-forms">
     <summary title="Each form in this reporting session: how many people received it, and how far they have come."><span class="px-roll-t"><h2 class="px-h2 px-roll-h" id="d53-forms-h"><svg class="px-roll-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M9 20V8M14 20v-5M19 20V4"/></svg>Completion by form</h2><span class="px-roll-meta"><b>{{ form_rows|length }}</b> form{{ form_rows|length|pluralize }}{% if low %} · lowest: {{ low.fd.name }}, <b>{{ low.pct }}%</b>{% endif %}</span></span><span class="px-roll-cue" aria-hidden="true"></span></summary>
     <div class="px-roll-body">
-    <p class="px-note d53-rollnote">Click a number to see exactly who it covers.</p>
+    <p class="px-note d53-rollnote">Click a number to see who it covers. Click it again to close.</p>
     <div class="px-surface d53-tablewrap"><table class="px-table d53-forms" title="Each form in this reporting session: how many people received it, and how far they have come.">
       <thead><tr><th scope="col">Form</th><th scope="col" class="num">Assigned</th><th scope="col" class="num">Finished</th><th scope="col" class="num">Opted out</th><th scope="col">Completion</th></tr></thead>
       <tbody>{% for r in form_rows %}<tr>
         <th scope="row"><a href="{% url 'manage:form_detail' r.fd.code %}" title="Read this form’s questions">{{ r.fd.name }}</a></th>
-        <td class="num"><a href="?period={{ p.short_label }}&form={{ r.fd.code }}#list">{{ r.assigned }}</a></td>
-        <td class="num"><a href="?period={{ p.short_label }}&form={{ r.fd.code }}&status=complete#list">{{ r.done }}</a></td>
-        <td class="num"><a href="?period={{ p.short_label }}&form={{ r.fd.code }}&status=completed_opt_out#list">{{ r.optout }}</a></td>
+        <td class="num"><button type="button" class="d53-n" aria-expanded="false" aria-controls="d53-who-{{ r.fd.code }}" data-list="assigned" title="See who received this form">{{ r.assigned }}</button></td>
+        <td class="num">{% if r.who.done is not None %}<button type="button" class="d53-n" aria-expanded="false" aria-controls="d53-who-{{ r.fd.code }}" data-list="done" title="See who finished">{{ r.done }}</button>{% else %}<span title="Counts only: this survey isn’t tied to names for you.">{{ r.done }}</span>{% endif %}</td>
+        <td class="num">{% if r.who.optout is not None %}<button type="button" class="d53-n" aria-expanded="false" aria-controls="d53-who-{{ r.fd.code }}" data-list="optout" title="See who opted out">{{ r.optout }}</button>{% else %}<span title="Counts only: this survey isn’t tied to names for you.">{{ r.optout }}</span>{% endif %}</td>
         <td><div class="d53-cell"><div class="px-meter"><span class="m-ok" style="width: {{ r.pct }}%"></span></div><span class="d53-cellpct">{{ r.pct }}%</span></div></td>
-      </tr>{% endfor %}</tbody>
+      </tr>
+      <tr class="d53-who" id="d53-who-{{ r.fd.code }}" data-follows hidden><td colspan="5">
+        <div class="d53-wholist" data-list="assigned" hidden><p class="d53-whoh">Received it ({{ r.who.assigned|length }})</p>{% include "proto/_d53_names.html" with names=r.who.assigned more="" %}</div>
+        {% if r.who.done is not None %}<div class="d53-wholist" data-list="done" hidden><p class="d53-whoh">Finished ({{ r.who.done|length }})</p>{% include "proto/_d53_names.html" with names=r.who.done %}</div>{% endif %}
+        {% if r.who.optout is not None %}<div class="d53-wholist" data-list="optout" hidden><p class="d53-whoh">Opted out ({{ r.who.optout|length }})</p>{% include "proto/_d53_names.html" with names=r.who.optout %}</div>{% endif %}
+        {% if r.named %}<p class="px-note d53-whomore"><a class="px-link" href="?period={{ p.short_label }}&form={{ r.fd.code }}#list">Open this form in People and their forms</a></p>{% endif %}
+      </td></tr>{% endfor %}</tbody>
     </table></div>
     </div>
   </details>
@@ -144,4 +150,21 @@
 {% endif %}
 </div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/proto.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/proto.js' %}" defer></script>
+<script>
+/* Completion by form (MW 2026-11-28): a number opens the names right under its row; the same number closes them. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("button.d53-n");
+  if (b) {
+    var row = document.getElementById(b.getAttribute("aria-controls")), list = b.dataset.list;
+    var open = b.getAttribute("aria-expanded") === "true";
+    row.closest("tbody").querySelectorAll("button.d53-n[aria-controls='" + row.id + "']").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+    row.querySelectorAll(".d53-wholist").forEach(function (l) { l.hidden = open || l.dataset.list !== list; });
+    row.hidden = open;
+    if (!open) b.setAttribute("aria-expanded", "true");
+    return;
+  }
+  var all = e.target.closest && e.target.closest("button.d53-showall");
+  if (all) { all.parentNode.querySelectorAll(".d53-extra").forEach(function (li) { li.hidden = false; }); all.remove(); }
+});
+</script>{% endblock %}
