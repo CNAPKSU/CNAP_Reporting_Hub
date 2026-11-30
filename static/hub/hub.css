@@ -1756,6 +1756,7 @@ dialog.fbk .fbk-proto{margin:0!important}
 a.ce-a{display:block;color:inherit;text-decoration:none;cursor:pointer}
 a.ce-a:hover .ct{text-decoration:underline;text-underline-offset:2px}
 a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:6px}
+.ns-su{color:var(--purple-ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(81,40,136,.35);text-underline-offset:3px}
 
 /* The sync box in the Events page's narrow side card (MW 2026-11-29: "this looks so bad"): no indent, and the
    three calendar buttons stack as one neat column, each with its small + beside the words. */
