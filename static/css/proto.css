@@ -2434,3 +2434,7 @@ body.proto .hdr ~ .app .side .brand { display: none; }
 @media (min-width: 1181px) and (prefers-reduced-motion: reduce) { html body.proto nav.px-onpage { transition: none; } }
 /* room for that menu: on pages with "On this page", the page moves over to leave a clear margin for the dots */
 @media (min-width: 1181px) { html body.proto .app > main:has(nav.px-onpage) { padding-left: 84px !important; } }
+
+/* The "Prefer to use Excel" box sits right under the form it belongs to (MW 2026-11-30: "why the massive gap?").
+   A later section-spacing rule was giving it a new section's padding; this one is more specific and wins. */
+body.proto.pa .pa-page > .panel:not(details):has(> details.sheetup) { margin-top: var(--px-4) !important; padding-top: 0 !important; border-top: 0 !important; }

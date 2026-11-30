@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load cnap %}
+{% extends "base.html" %}{% load cnap static %}
 {% block title %}Calendar · {{ platform_name }}{% endblock %}
 {% block content %}
 <div class="head"><div><h1>Calendar{% why "Events published here go to the Hub’s Home and Events pages and to every member’s own calendar that subscribes to the CNAP calendar. NeuroSync talks, reporting due dates and funding dates are added on their own." %}</h1><p>{{ "Add a Center event here, or email it in. Emailed events wait as drafts until you publish them. Changes reach subscribed calendars on their own."|stack }}</p></div></div>
@@ -63,7 +63,7 @@ More info: https://example.k-state.edu/retreat
 A day of talks and posters for all CNAP members.</pre></details>
 </div>
 
-{% if sync %}{% include "hub/_calsync.html" with id="-mg" %}{% endif %}
+{% if sync %}<link rel="stylesheet" href="{% static 'hub/calsync.css' %}">{% include "hub/_calsync.html" with id="-mg" %}{% endif %}
 
 {% if past %}<details class="panel"><summary class="small"><strong>Past events ({{ past|length }})</strong></summary>
   <ul class="small">{% for r in past %}<li>{{ r.e.title }}, {{ r.when }}{% if r.e.status == 'cancelled' %} <span class="muted">(cancelled)</span>{% endif %}</li>{% endfor %}</ul>
