@@ -1,6 +1,7 @@
 # CNAP Evaluation and Reporting Platform
 
 > New session or new account? Read `docs/handoff.md` first: it carries everything a milestone needs.
+> The approved mockups and design reviews: `docs/links.md`. Never lose these links (MW 2026-11-29).
 
 
 A relational web application for the Center for Cognitive and Neurobiological Approaches to Plasticity (CNAP) at Kansas State University: configurable, versioned surveys and reports; people with CNAP relationships who receive assignments; and persistent research-outcome records (publications, presentations, grants) with their own lifecycle. It replaces workflows currently handled in Piestar.
