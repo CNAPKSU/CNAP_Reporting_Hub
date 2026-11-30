@@ -63,7 +63,7 @@
   var sp=document.querySelector('.spine');if(!sp||document.querySelector('.otp-btn'))return;
   if(!sp.id)sp.id='spine-menu';
   var b=document.createElement('button');b.type='button';b.className='otp-btn spine-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',sp.id);
-  b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>Sections';
+  b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>On this page';
   document.body.appendChild(b);
   function set(v){sp.classList.toggle('open',v);b.setAttribute('aria-expanded',v);if(v){dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));}}
   b.addEventListener('click',function(e){e.stopPropagation();set(!sp.classList.contains('open'));});

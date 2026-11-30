@@ -650,7 +650,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var track = document.createElement("div"); track.className = "px-rail-track"; track.setAttribute("aria-hidden", "true");
     track.innerHTML = '<span class="px-rail-fill"></span>';
     ol.insertBefore(track, ol.firstChild);
-    function mid(a) { var o = ol.getBoundingClientRect(), r = a.getBoundingClientRect(); return r.top - o.top + 16; }
+    function mid(a) { var o = ol.getBoundingClientRect(), r = a.getBoundingClientRect(), c = getComputedStyle(a, "::before"); return r.top - o.top + (parseFloat(c.top) || 11) + (parseFloat(c.height) || 10) / 2; }
     function draw() {
       if (!ol.offsetParent) return;
       var first = mid(tops[0]), last = mid(tops[tops.length - 1]);
@@ -675,12 +675,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (lay) new MutationObserver(names).observe(lay, { attributes: true, attributeFilter: ["class"] });
     names();
+    /* Like the homepage (MW 2026-11-29): on wide windows the menu floats in the margin between the reporting
+       menu and the page, centred in that gap; it opens on hover, so there is nothing to hide. */
+    if (lay) lay.classList.remove("navclosed");
+    function place() {
+      if (innerWidth < 1181) return;
+      var side = document.querySelector(".app > .side"), main = lay || nav.parentElement;
+      var a = side ? side.getBoundingClientRect().right : 0, b = main.getBoundingClientRect().left;
+      nav.style.setProperty("--rail-left", Math.max(a + 8, Math.round((a + b) / 2 - 14)) + "px");
+    }
+    place(); addEventListener("resize", place);
+    ["mouseenter", "mouseleave", "focusin", "focusout"].forEach(function (t) { nav.addEventListener(t, function () { draw(); setTimeout(draw, 280); }); });
     /* narrower windows (MW 2026-11-29): a Sections button opens the dot menu as a panel, as on the homepage */
     if (!document.querySelector(".px-secbtn")) {
       if (!nav.id) nav.id = "px-onpage-menu";
       var sb = document.createElement("button");
       sb.type = "button"; sb.className = "px-secbtn"; sb.setAttribute("aria-expanded", "false"); sb.setAttribute("aria-controls", nav.id);
-      sb.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>Sections';
+      sb.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7"/></svg>On this page';
       document.body.appendChild(sb);
       var setOpen = function (v) { nav.classList.toggle("open", v); sb.setAttribute("aria-expanded", String(v)); if (v) requestAnimationFrame(draw); };
       sb.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("open")); });
