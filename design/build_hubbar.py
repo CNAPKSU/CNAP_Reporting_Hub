@@ -81,7 +81,7 @@ def main():
         # the reporting pages' own button and link styles stay out of the header
         ".hdr button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;box-shadow:none;min-height:0;cursor:pointer}"
         ".hdr a{text-decoration:none;box-shadow:none}.hdr p{margin:0}.hdr form{margin:0}"
-        ".hdr{font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}"
+        ".hdr{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}"
         ".hdr *,.hdr *::before,.hdr *::after{box-sizing:border-box}\n",
     ]
     for src in SOURCES:
@@ -89,6 +89,14 @@ def main():
         fonts_base = "../hub/"
         css = css.replace('url("fonts/', f'url("{fonts_base}fonts/')
         parts.append(f"/* from {src.name} */\n" + "\n".join(pick(css)) + "\n")
+    # Last: the reporting pages style their own logo and avatar with the same class names (.brand, .avatar).
+    # These put the header's back exactly as on the Hub pages (MW 2026-11-30: "the padding is messed up around
+    # the logo in the reporting").
+    parts.append(
+        "html body .hdr .brand{padding:0!important;margin:0;border:0!important;font:inherit!important;letter-spacing:normal!important;color:inherit}"
+        "html body .hdr .brand small{margin:0!important;font-family:inherit!important;font-weight:400!important;opacity:1}"
+        "html body .hdr .avatar{width:34px!important;height:34px!important;padding:1px 6px!important;font:600 12px/12px var(--sans)!important;letter-spacing:.24px!important}\n"
+    )
     OUT.write_text("".join(parts))
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")
 
