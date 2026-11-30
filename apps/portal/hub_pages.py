@@ -9,6 +9,9 @@ from pathlib import Path
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.urls import path
+from django.utils import timezone
+
+from apps.outcomes import funding
 
 from . import hub
 
@@ -47,7 +50,13 @@ def url_name(key):
 
 @login_required
 def page(request, key):
-    return render(request, f"hub/pages/{key}.html", hub.chrome(request))
+    ctx = hub.chrome(request)
+    if key == "events":
+        # The Events calendar shows the Hub's real dates, the same ones as Home's (MW 2026-11-30).
+        today = timezone.localdate()
+        person = ctx["person"]
+        ctx["cal"] = hub.calendar(person, today, funding.picked_for(person, today))
+    return render(request, f"hub/pages/{key}.html", ctx)
 
 
 urlpatterns = [path(p, page, {"key": k}, name=url_name(k)) for k, p in PAGES.items()]
