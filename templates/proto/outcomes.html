@@ -15,6 +15,7 @@
         <noscript><button class="px-btn small quiet" type="submit">Show</button></noscript></form>{% endif %}
     </div>
     <p class="p21-purpose">{% if acting_for_other %}{{ owner }}’s{% else %}Your{% endif %} papers, talks, and grant proposals, with each item’s progress from planned to published or funded.</p>
+    {# from the approved screens, screen 36 (MW 2026-11-29) #}<details class="px-roll o36-how"><summary title="How records work here, in a few short lines. Click to read them."><span class="px-roll-t">How this page works</span><span class="px-roll-cue" aria-hidden="true"></span></summary><div class="px-roll-body"><p class="px-note">{{ "Keep one record for each paper, presentation, and grant proposal. Each record follows a paper or proposal from planning to the final decision, such as published, funded, or not funded. Each reporting session, we’ll ask you to review your records. You only need to update a record when its status changes. Only add a talk or poster after it has taken place. NeuroSync presentations do not qualify."|stack }}</p></div></details>
     {% include "proto/_asof_form.html" with day=None picks=asof_picks %}
     <ul class="px-facts">
       <li><span class="px-label">Papers and proposals in progress</span><span class="v">{{ open_cards|length }}</span></li>
