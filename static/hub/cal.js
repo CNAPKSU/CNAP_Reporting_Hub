@@ -79,7 +79,10 @@
   function agenda(){var out=[];EV.forEach(function(e,i){if(!on[e[2]])return;var end=e[4]||e[0];if(end<sel)return;out.push([e[0]<sel?sel:e[0],e,i]);});
     out.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[2]-b[2];});var S=dt(sel);cmh.textContent='Coming up from '+MON[S.getMonth()]+' '+S.getDate();
     if(!out.length){cv.innerHTML='<p class="cl-empty">Nothing else is on the calendar with these filters.</p>';return;}
-    var h='',cur='';out.forEach(function(o){var d=o[0],e=o[1],D=dt(d);if(d!==cur){if(cur)h+='</div></div>';cur=d;h+='<div class="cl-day"><div class="cl-date"><span class="d-num num">'+D.getDate()+'</span><span class="d-wd">'+WD[D.getDay()]+'<br>'+MON[D.getMonth()]+'</span></div><div>';}
+    var h='',cur='',curM='';out.forEach(function(o){var d=o[0],e=o[1],D=dt(d);if(d!==cur){if(cur)h+='</div></div>';cur=d;
+      /* one column, with a month heading where the month changes (MW 2026-11-30) */
+      if(d.slice(0,7)!==curM){curM=d.slice(0,7);h+='<h4 class="cl-m">'+MON[D.getMonth()]+' '+D.getFullYear()+'</h4>';}
+      h+='<div class="cl-day"><div class="cl-date"><span class="d-num num">'+D.getDate()+'</span><span class="d-wd">'+WD[D.getDay()]+'</span></div><div>';}
       h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="t">'+e[1]+'</span><span class="kind k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</span><b>'+e[3]+(e[4]?' <span class="meta">through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate()+'</span>':'')+'</b></a>';});
     cv.innerHTML='<div class="ag">'+h+'</div></div></div>';}
   function year(){var Y0=MIN.getFullYear(),M0=MIN.getMonth();cmh.textContent='Academic year '+Y0+' to '+(Y0+1);var h='<div class="yr">';

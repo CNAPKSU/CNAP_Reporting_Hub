@@ -177,3 +177,8 @@
 /* Year view: a hairline above each month (MW 2026-11-30) */
 .ev-cal.ev-cal .yr{row-gap:22px}
 .ev-cal.ev-cal .ym{border-top:1px solid var(--line);padding-top:14px}
+
+/* List view: one column with month headings (MW 2026-11-30) */
+.ev-cal.ev-cal .cv-list .ag{display:block;max-width:880px}
+.ev-cal.ev-cal .cv-list .cl-m{margin:26px 0 2px;font:500 19px/24px var(--serif);color:var(--ink)}
+.ev-cal.ev-cal .cv-list .cl-m:first-child{margin-top:4px}
