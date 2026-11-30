@@ -15,6 +15,7 @@ no verbatims).
 import math
 import re
 from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.conf import settings
 
@@ -25,6 +26,15 @@ from apps.reporting.models import Answer, ReportingPeriod
 
 from .models import ReportingSnapshot, SnapshotNote, SnapshotResult
 from .results import _ids, completion, full_responses
+
+
+def shown(mean):
+    """A mean as the tables print it: one decimal, halves rounded up like Django's floatformat.
+    Cells are shaded by this value, so two cells that both read 4.3 get the same color
+    (MW 2026-11-30)."""
+    if mean is None:
+        return None
+    return float(Decimal(str(mean)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
 
 
 def heat(pct, top=100.0):
@@ -45,6 +55,7 @@ def heat_var(style):
 def heat_mean(mean, lo=1.0, hi=5.0):
     if mean is None:
         return ""
+    mean = shown(mean)
     a = max(0.0, min(1.0, (mean - lo) / (hi - lo)))
     return f"background:rgba(44,122,104,{0.06 + a * 0.5:.2f})"
 
@@ -53,6 +64,7 @@ def heat_rel(mean, lo, hi):
     """Year-over-year shading stretched across the table's own range (Excel-style color scale)."""
     if mean is None:
         return ""
+    mean = shown(mean)
     a = 0.5 if hi <= lo else max(0.0, min(1.0, (mean - lo) / (hi - lo)))
     css = f"background:rgba(31,104,87,{0.04 + a * 0.86:.2f})"
     return css + (";color:#fff" if a > 0.62 else "")
@@ -62,6 +74,7 @@ def heat_div(mean, lo, mid, hi):
     """Red below the table's middle value, blue above it, like the Year 9 site-visit tables."""
     if mean is None:
         return ""
+    mean = shown(mean)
     if mean >= mid:
         a = 0.0 if hi <= mid else min(1.0, (mean - mid) / (hi - mid))
         rgb = "33,102,172"
@@ -75,8 +88,10 @@ def heat_div(mean, lo, mid, hi):
 
 
 def _restyle(lon):
-    vals = [c["mean"] for r in lon["rows"] for c in r["cells"] if c["mean"] is not None]
-    vals += [c["mean"] for c in lon["overall"] if c["mean"] is not None]
+    # The scale's ends and middle come from the printed values too, so a cell that reads the same
+    # as the middle is always white.
+    vals = [shown(c["mean"]) for r in lon["rows"] for c in r["cells"] if c["mean"] is not None]
+    vals += [shown(c["mean"]) for c in lon["overall"] if c["mean"] is not None]
     if not vals:
         return
     vals.sort()
