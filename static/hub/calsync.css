@@ -1,0 +1,45 @@
+/* The "Sync the CNAP calendar" box (MW 2026-11-27, own file 2026-11-30). One file for every page that shows it:
+   Home and Events, and the Calendar admin page, which does not load the Hub's stylesheet. The box carries its
+   own colors and takes the page's font. */
+.calsync{--cs-font:var(--sans,var(--px-sans,"Public Sans",system-ui,sans-serif))}
+/* Sync the CNAP calendar (MW 2026-11-27) */
+.calsync{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;margin:6px 0 22px;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:12px;background:var(--card,#fff)}
+.calsync h3{display:flex;align-items:center;gap:10px;margin:0;font:600 16px/22px var(--cs-font);color:var(--ink)}
+.calsync h3 svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--purple);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.calsync-t p{margin:4px 0 0 30px;font-size:14.5px;line-height:22px;color:var(--ink-2,var(--ink))}
+.calsync-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;justify-content:flex-end}
+.calsync-a .btn{white-space:nowrap}
+.calsync-copy{background:none;border:0;padding:4px 2px;cursor:pointer}
+.calsync-n{grid-column:1/-1;margin:0 0 0 30px;font-size:13px;line-height:19px;color:var(--muted)}
+@media (max-width:980px){.calsync{grid-template-columns:minmax(0,1fr)}.calsync-a{justify-content:flex-start;margin-left:30px}}
+/* Sync box, round 2 (MW 2026-11-29: "where do we actually click?"). The buttons now carry their own look, so
+   they show on every Hub page: one clear purple button for Outlook (K-State's calendar), outlined ones for
+   Google and Apple, and a quiet Copy the link. On wide windows the choices sit to the right of the text. */
+.calsync{grid-template-columns:minmax(0,1.2fr) auto;align-items:center;padding:20px 24px;gap:16px 32px}
+.calsync-t p{max-width:58ch}
+.calsync-a{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.cs-b{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 13px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface,#fff);
+  color:var(--ink);font:600 14.5px/20px var(--cs-font);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.cs-b svg,.cs-copy svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cs-b:hover{border-color:var(--purple);color:var(--purple-ink)}
+.cs-b.cs-pri{background:var(--purple);border-color:var(--purple);color:#fff}
+.cs-b.cs-pri:hover{background:var(--purple-ink);border-color:var(--purple-ink);color:#fff}
+.cs-b:focus-visible,.cs-copy:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(81,40,136,.3)}
+.cs-copy{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 6px;border:0;background:none;color:var(--purple-ink);font:600 14px/20px var(--cs-font);cursor:pointer;
+  text-decoration:underline;text-decoration-color:rgba(81,40,136,.35);text-underline-offset:3px}
+.cs-copy:hover{color:var(--purple)}
+.calsync-n{margin-top:2px}
+@media (max-width:1180px){.calsync{grid-template-columns:minmax(0,1fr)}.calsync-a{justify-content:flex-start;margin-left:30px}}
+@media (max-width:520px){.calsync-a{margin-left:0}.cs-b{flex:1 1 auto;justify-content:center}}
+/* The sync box keeps its own light colors, so it reads the same inside the dark Calendar band and on Events */
+.calsync{--ink:#1d1b21;--ink-2:#45414c;--muted:#6b6772;--surface:#fff;--card:#fff;--line:#e6e3ea;--line-2:#d5d3d9;--purple:#512888;--purple-ink:#3c1d66;background:#fff;color:var(--ink);text-align:left}
+.cs-copy{padding-left:0}
+.calsync h3{justify-content:flex-start}
+.calsync .calsync-t p{margin:4px 0 0 30px!important;padding:0!important;text-align:left}
+.calsync .calsync-n{margin:2px 0 0 30px!important;padding:0!important;max-width:none;text-align:left}
+@media (max-width:520px){.calsync .calsync-t p,.calsync .calsync-n{margin-left:0!important}}
+/* On reporting and admin pages, their link rules would recolor and underline the buttons. The box's own colors win. */
+.calsync a.cs-b{color:var(--ink)!important;text-decoration:none!important}
+.calsync a.cs-b:hover{color:var(--purple-ink)!important}
+.calsync a.cs-b.cs-pri,.calsync a.cs-b.cs-pri:hover{color:#fff!important}
+.calsync .cs-copy{color:var(--purple-ink)!important}
