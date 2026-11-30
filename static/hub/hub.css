@@ -350,14 +350,14 @@ section .lineup li{width:20%}
 .cv-list .ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
 .yr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 36px;padding-top:6px}
 .ym h4{margin:0 0 8px;font:500 19px/24px var(--serif)}
-.ym-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.ym-w{font-size:13px;line-height:22px;font-weight:600;color:var(--muted);text-align:center}
-.ym-d{position:relative;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:999px;background:none;font:400 13px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.ym-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+.ym-w{font-size:13px;line-height:22px;padding-bottom:6px;font-weight:600;color:var(--muted);text-align:center}
+.ym-d{position:relative;height:38px;min-width:0;padding:0 0 7px;border:0;border-radius:999px;background:none;font:400 13px/1 var(--sans);color:var(--ink-2);cursor:pointer}
 .ym-d:hover{background:var(--band)}
 .ym-d.brk{background:var(--purple-tint);border-radius:0}
 .ym-d.has{font-weight:700;color:var(--ink)}
-.ym-d.has::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--purple)}
-.ym-d.today{background:var(--purple);color:#fff;border-radius:999px}
+.ym-d.has::after{content:"";position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--purple)}
+.ym-d.today{display:flex;flex-direction:column;justify-content:center;align-items:center;background:none;color:#fff;isolation:isolate}.ym-d.today::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--purple)}.ym-d.today.brk{background:var(--purple-tint)}
 .ym-d.today::after{background:#fff}
 .ach > a.ach-lead{flex:none;grid-template-columns:72px minmax(0,1fr) auto;column-gap:24px;padding:22px 0 28px}
 .ach > a.ach-lead .who-av{width:72px;height:72px;font-size:26px}
@@ -1768,3 +1768,14 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 .rp-card .calsync-a .cs-b svg,.rp-card .calsync-a .cs-copy svg{display:block;width:14px;height:14px;margin:0}
 .rp-card .calsync-a .cs-copy{margin:0!important;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:7px;align-self:flex-start;min-height:36px;margin-top:2px}
 .rp-card .calsync .calsync-n{font-size:12.5px;line-height:18px;color:var(--muted)}
+/* A day's bubble in Month view (MW 2026-11-30) */
+.ev-pop.ev-pop-day{width:min(340px,calc(100vw - 24px));padding:14px 16px 12px}
+.ev-day-h{margin:0 36px 8px 0;font:500 18px/24px var(--serif);color:#1d1b21}
+.ev-day{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ev-day-i{display:grid;gap:2px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:#f7f5fa;color:#1d1b21;font:inherit;cursor:pointer}
+.ev-day-i:hover{background:#efe9f7}
+.ev-day-i:focus-visible{outline:2px solid #512888;outline-offset:1px}
+.ev-day-i .ev-pop-k{margin:0}
+.ev-day-i b{font-weight:600;font-size:14.5px;line-height:20px}
+.ev-day-w{font-size:13px;color:#6b6772}
+.ev-day-n{margin:8px 0 0;font-size:12.5px;color:#6b6772}

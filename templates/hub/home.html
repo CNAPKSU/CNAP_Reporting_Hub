@@ -378,6 +378,7 @@
 {% include "_feedback.html" %}
 {{ cal.data|json_script:"hub-cal" }}
 <script src="{% static 'hub/hub.js' %}" defer></script>
+<script src="{% static 'hub/cal.js' %}" defer></script>
 <script src="{% static 'js/dropclose.js' %}" defer></script>
 <script>
 /* Anonymous counts of Home link selections (MW 2026-11-15, approved). Sends only "section: link". */

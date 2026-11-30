@@ -80,6 +80,23 @@ def test_home_and_events_show_the_sync_box(client, center):
         assert "webcal://" in html
 
 
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_events_calendar_shows_the_hubs_real_dates(client, center):
+    """Events uses the same dates and script as Home, not the prototype's sample dates (MW 2026-11-30)."""
+    u = _manager(client)
+    CenterEvent.objects.create(
+        title="Spring retreat",
+        day=timezone.localdate() + timedelta(days=3),
+        status=CenterEvent.Status.PUBLISHED,
+        created_by=u,
+    )
+    for path in ("/", "/events/"):
+        html = client.get(path).content.decode()
+        assert 'id="hub-cal"' in html and "hub/cal.js" in html, path
+        assert "Spring retreat" in html, path
+        assert f'"today": "{timezone.localdate().isoformat()}"' in html, path
+
+
 def test_calendar_page_add_draft_publish_cancel(client, center):
     _manager(client)
     assert "Add an event" in client.get("/manage/calendar/").content.decode()
