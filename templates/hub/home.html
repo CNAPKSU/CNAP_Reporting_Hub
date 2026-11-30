@@ -294,7 +294,7 @@
       </div>{% endwith %}{% else %}<div class="quiet-note">
             <p class="eyebrow">NeuroSync</p>
             <p style="font:500 22px/30px var(--serif)">No NeuroSync talk is scheduled yet.</p>
-            <p class="meta">Talks appear here as soon as the CNAP team adds them.</p>
+            <p class="meta">Talks appear here as soon as the CNAP team adds them.</p> <p class="meta"><a class="ns-su" href="{{ neurosync_signup }}" target="_blank" rel="noopener" title="Opens the Spring 2027 NeuroSync sign-up sheet in a new tab.">Spring 2027 sign-up is open. Sign up to present</a></p>
           </div>{% endif %}
         {% if ns.later %}<div class="lineup" role="region" aria-labelledby="lu-h">
           <details class="lu-d"><summary><h3 id="lu-h"><a class="sh-link" href="{% url 'portal:hub_neurosync' %}" title="Opens NeuroSync: the full schedule, past talks, and recordings.">Upcoming NeuroSync presenters</a></h3><span class="lu-n">{{ ns.later|length }} talk{{ ns.later|length|pluralize }}, {{ ns.later.0.day|date:"F" }}{% with last=ns.later|last %}{% if last.day|date:"F" != ns.later.0.day|date:"F" %} to {{ last.day|date:"F" }}{% endif %}{% endwith %}</span></summary>

@@ -49,6 +49,7 @@ def cnap(request):
         "evaluator_email": settings.EVALUATOR_EMAIL,
         # The Sync the CNAP calendar box on Home and Events (MW 2026-11-27)
         "calendar_sync": _calendar_sync(),
+        "neurosync_signup": settings.NEUROSYNC_SIGNUP_URL,
         "keeps_outcomes": keeps_outcomes,
         "can_view_admin": access.can_view_admin(user),
         "can_manage": access.can_manage(user),

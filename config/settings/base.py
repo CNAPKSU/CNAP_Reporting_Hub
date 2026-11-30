@@ -162,6 +162,8 @@ FORMS_URLFIELD_ASSUME_HTTPS = True
 SITE_URL = env("SITE_URL").rstrip("/")
 # The calendar feed's secret key (MW 2026-11-27). Blank: derived from SECRET_KEY. Set a new value to retire old links.
 CALENDAR_FEED_KEY = env("CALENDAR_FEED_KEY", default="")
+# The Spring 2027 NeuroSync sign-up sheet (MW 2026-11-29). Every "Sign up" on the Hub opens it.
+NEUROSYNC_SIGNUP_URL = env("NEUROSYNC_SIGNUP_URL", default="https://ksuemailprod-my.sharepoint.com/:x:/g/personal/mkwills_ksu_edu/IQCNo0RSDQcIRKCtTemFS1c5AUxDRaeOP_RfoIjXo__R5jg?e=WrbDrz")
 # Events by email (MW 2026-11-27): the address shown on the Calendar page, and the webhook's secret key.
 CALENDAR_INBOUND_ADDRESS = env("CALENDAR_INBOUND_ADDRESS", default="")
 CALENDAR_INBOUND_KEY = env("CALENDAR_INBOUND_KEY", default="")
