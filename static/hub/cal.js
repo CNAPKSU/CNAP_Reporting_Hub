@@ -92,7 +92,7 @@
     for(var k=0;k<12;k++){var y=Y0+Math.floor((M0+k)/12),m=(M0+k)%12,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
       h+='<div class="ym"><h4>'+MON[m]+' '+y+'</h4><div class="ym-g">';['S','M','T','W','T','F','S'].forEach(function(x){h+='<span class="ym-w" aria-hidden="true">'+x+'</span>';});
       for(var i=0;i<first;i++)h+='<span></span>';
-      for(var d=1;d<=days;d++){var s=iso(y,m,d),es=evOn(s);h+='<button type="button" class="ym-d'+(es.length?' has':'')+(brk(s)?' brk':'')+(s===TODAY?' today':'')+'" data-d="'+s+'" tabindex="'+(es.length||s===TODAY?0:-1)+'" aria-label="'+WD[new Date(y,m,d).getDay()]+', '+MON[m]+' '+d+(es.length?', '+es.length+(es.length>1?' items':' item'):'')+'">'+d+'</button>';}
+      for(var d=1;d<=days;d++){var s=iso(y,m,d),es=evOn(s);h+='<button type="button" class="ym-d'+(es.length?' has':'')+(brk(s)?' brk':'')+(s===TODAY?' today':'')+'" data-d="'+s+'" tabindex="'+(es.length||s===TODAY?0:-1)+'" aria-label="'+WD[new Date(y,m,d).getDay()]+', '+MON[m]+' '+d+(es.length?', '+es.length+(es.length>1?' items':' item'):'')+'">'+d+(es.length?'<span class="ym-mk" aria-hidden="true">'+es.map(function(e){return e[2];}).filter(function(k,i,a){return a.indexOf(k)===i;}).slice(0,3).map(mk).join('')+'</span>':'')+'</button>';}
       h+='</div></div>';}
     cv.innerHTML=h+'</div>';}
   function updNav(){var a=document.querySelectorAll('.cm-nav .arrow'),nav=document.querySelector('.cm-nav');nav.hidden=(view==='list'||view==='year');var lo,hi;

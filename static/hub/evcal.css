@@ -222,3 +222,8 @@
 .ev-cal.ev-cal .cl-tm{display:flex;align-items:center;justify-content:center}
 .ev-cal.ev-cal .cl-main{align-content:center;align-items:center}
 @media (max-width:640px){.ev-cal.ev-cal .cl-tm{display:block}}
+/* Year view: each day shows its kinds' own markers, matching the key, instead of one purple dot (MW 2026-12-01) */
+.ev-cal.ev-cal .ym-d.has::after{display:none}
+.ev-cal.ev-cal .ym-mk{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;pointer-events:none}
+.ev-cal.ev-cal .ym-mk svg{width:6px;height:6px;fill:currentColor;stroke:currentColor}
+.ev-cal.ev-cal .ym-d.today .ym-mk{bottom:-3px}
