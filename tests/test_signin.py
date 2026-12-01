@@ -377,3 +377,23 @@ def test_turning_off_someone_without_an_account_explains_how(client, center):
     p.is_active = False
     p.save()
     assert not signin.may_use_link(p)
+
+
+def test_link_opened_while_signed_in_is_never_blank(client, center):
+    """MW 2026-12-01: opening a sign-in link while already signed in showed an empty page."""
+    p = outside_person()
+    url = signin.make_link(p, "ada@example.org")
+    path = url.replace("http://testserver", "").split("?")[0]
+    client.post(path)  # signs Ada in
+    # her own second link: straight on, and the new link stays unused
+    url2 = signin.make_link(p, "ada@example.org")
+    path2 = url2.replace("http://testserver", "").split("?")[0]
+    r = client.get(path2)
+    assert r.status_code == 302
+    assert SignInLink.objects.filter(person=p, used_at__isnull=True).exists()
+    # someone else's link: the page shows, with its Sign in button
+    other = Person.objects.create(first_name="Bo", last_name="Other", institution="Example U")
+    PersonEmail.objects.create(person=other, email="bo@example.org", is_primary=True)
+    path3 = signin.make_link(other, "bo@example.org").replace("http://testserver", "").split("?")[0]
+    r = client.get(path3)
+    assert "Signing in as" in r.content.decode()
