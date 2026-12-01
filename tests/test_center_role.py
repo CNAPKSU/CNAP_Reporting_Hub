@@ -31,7 +31,7 @@ def test_add_person_page_says_title_and_offers_role_and_spreadsheet(client, eval
     client.force_login(evaluator)
     page = client.get(reverse("manage:person_new")).content.decode()
     assert "Position title" not in page
-    assert ">Title<" in page
+    assert ">Job title<" in page
     assert "Role in the Center" in page and "Core senior advisor" in page
     assert reverse("manage:roster_upload") in page
     assert reverse("manage:roster_template") in page
@@ -133,8 +133,10 @@ def test_role_cells_are_matched_loosely():
     assert roster_import.center_role_fields("center director, MENTOR") == {
         "center_roles": ["mentor", "center_director"]
     }
-    assert roster_import.center_role_fields("Postdoc") == {
+    # Postdoc became a role of its own (MW 2026-12-01); an unknown word still goes to Other
+    assert roster_import.center_role_fields("Postdoc") == {"center_roles": ["postdoc"]}
+    assert roster_import.center_role_fields("Visiting scholar") == {
         "center_roles": ["other"],
-        "center_role_other": "Postdoc",
+        "center_role_other": "Visiting scholar",
     }
     assert roster_import.center_role_fields("") == {}
