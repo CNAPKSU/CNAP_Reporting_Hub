@@ -671,3 +671,7 @@ p,li,dd,figcaption,blockquote{text-wrap:pretty}
 
 /* Equal side room (MW 2026-11-28): the dot menu sits in the middle of the real margin */
 @media (min-width:981px){.fp-body>.wrap>.spine{--m:calc(var(--side) + max(0px,(100vw - var(--wrap-max,1360px)) / 2))!important}}
+
+/* Funding section introductions get room to breathe (MW 2026-12-01): taller lines, and a space between paragraphs. */
+.fp-sh p{line-height:24px}
+.fp-sh p+p{margin-top:10px}

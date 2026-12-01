@@ -170,7 +170,6 @@
         <h2 id="cal-h"><a class="sh-link" href="{% url 'portal:hub_events' %}" title="Opens the Events calendar: every Center event, deadline, and campus date.">Calendar</a></h2>
         <p>Center events, deadlines, and NeuroSync talks in one place.</p>
       </header>
-      {% include "hub/_calsync.html" with id="-home" %}
       {% if cal.kinds|length > 1 %}<div class="cal-filters" role="group" aria-label="Show on the calendar">
         {% if 'ns' in cal.kinds %}<button type="button" class="cf" data-k="ns" aria-pressed="true"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>NeuroSync</button>{% endif %}
         {% if 'ctr' in cal.kinds %}<button type="button" class="cf" data-k="ctr" aria-pressed="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5L9.5 5 5 9.5 .5 5z"/></svg>Center events</button>{% endif %}
@@ -211,6 +210,8 @@
         </div>
       </div>
       <footer class="sf"><p class="meta">Central Time. Dates come from the Hub: reporting sessions, NeuroSync talks, funding deadlines, and research events.</p></footer>
+      {# Below the calendar, not above it, so the calendar is what people see first (MW 2026-12-01) #}
+      {% include "hub/_calsync.html" with id="-home" %}
       </div>
     </section>
   </div>

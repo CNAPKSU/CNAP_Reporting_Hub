@@ -2439,6 +2439,10 @@ body.proto .hdr ~ .app .side .brand { display: none; }
    A later section-spacing rule was giving it a new section's padding; this one is more specific and wins. */
 body.proto.pa .pa-page > .panel:not(details):has(> details.sheetup) { margin-top: var(--px-4) !important; padding-top: 0 !important; border-top: 0 !important; }
 
+/* Lavender callouts no longer hang: the box's edge lines up with the words above it, and its text sits inside
+   (MW 2026-12-01: "the edge of the box should line up with the words above"). Undoes the hang above. */
+body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { margin-left: 0 !important; margin-right: 0 !important; }
+
 /* Sign-in cards: the label's dot starts in line with the heading below, not hanging in the margin
    (MW 2026-12-01: "I like the dot in line with the start of the below sentence. at least here"). */
 body.proto .si-card > .px-eyebrow::before { margin-left: 0; }
