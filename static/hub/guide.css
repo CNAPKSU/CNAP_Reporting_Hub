@@ -3115,3 +3115,9 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* "Who to ask" rail: centered. The general card rule that adds 20px on the right of everything inside a card was
    pushing the heading and the circles 10px left of center in this 68px rail (MW 2026-12-01). */
 .rail .card.ask > *{padding-right:0}
+
+/* Guide Site Visit agenda: Home's ".agenda" (the NeuroSync schedule) spans four grid columns and is boxed, and
+   it leaked in, turning this step into a four-column grid (MW 2026-12-01: "this looks terrible"). The guide's
+   agenda is a plain list again, and the step reads top to bottom. */
+.step-b > .agenda{grid-column:auto;grid-row:auto;align-self:auto;display:grid;margin-top:0;padding:0;background:none;
+  border-top:1px solid var(--line);border-radius:0;box-shadow:none}
