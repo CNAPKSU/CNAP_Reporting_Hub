@@ -216,3 +216,9 @@
 @media (max-width:640px){.ev-cal.ev-cal .cl-tm{text-align:left;padding:0 0 12px 14px;border-right:0}.ev-cal.ev-cal .cl-main{padding-bottom:2px}}
 .ev-cal.ev-cal .cl-ev:last-child{flex:1 0 auto}.ev-cal.ev-cal .cl-tm{padding-left:10px}
 @media (max-width:640px){.ev-cal.ev-cal .cl-tm{padding-left:34px}}
+.ev-cal.ev-cal .cl-tm{text-align:center;padding-left:14px}@media (max-width:640px){.ev-cal.ev-cal .cl-tm{text-align:left;padding-left:34px}}
+/* everything centered up and down as well (MW 2026-12-01) */
+.ev-cal.ev-cal .cl-date{justify-content:center}
+.ev-cal.ev-cal .cl-tm{display:flex;align-items:center;justify-content:center}
+.ev-cal.ev-cal .cl-main{align-content:center;align-items:center}
+@media (max-width:640px){.ev-cal.ev-cal .cl-tm{display:block}}

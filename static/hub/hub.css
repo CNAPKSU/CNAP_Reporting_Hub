@@ -1795,3 +1795,9 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 @media (max-width:640px){.cl-tm{text-align:left;padding:0 0 12px 14px;border-right:0}.cl-main{padding-bottom:2px}}
 .cl-ev:last-child{flex:1 0 auto}.cl-tm{padding-left:10px}
 @media (max-width:640px){.cl-tm{padding-left:34px}}
+.cl-tm{text-align:center;padding-left:14px}@media (max-width:640px){.cl-tm{text-align:left;padding-left:34px}}
+/* everything centered up and down as well (MW 2026-12-01) */
+.cl-date{justify-content:center}
+.cl-tm{display:flex;align-items:center;justify-content:center}
+.cl-main{align-content:center;align-items:center}
+@media (max-width:640px){.cl-tm{display:block}}
