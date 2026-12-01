@@ -55,7 +55,7 @@
           <div class="act"><a class="btn" href="{% url 'portal:history' %}">See what you submitted</a></div>
         </article>{% endif %}{% elif k == "center" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--purple)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12.5h10M3.5 10V6M7 10V3.5M10.5 10V7.5"/></svg>Center reporting</span>
-          <h3><a href="{% url 'manage:dashboard' %}">{{ center.finished }} of {{ center.people }} people have finished</a></h3>
+          <h3><a href="{% url 'manage:dashboard' %}">{{ center.finished }} of {{ center.people }} {% if center.people == 1 %}person has{% else %}people have{% endif %} finished</a></h3>
           <div class="body"><p>{{ center.period.name }} closes {{ center.due_words }}. {{ center.forms_done }} of {{ center.forms }} surveys and reports are in.</p></div>
           <div class="act"><a class="btn" href="{% url 'manage:dashboard' %}">Open the dashboard</a></div>
         </article>{% elif k == "match" %}<article class="bi" role="listitem">
@@ -73,6 +73,16 @@
           <h3><a href="{{ ev_next.url }}">{{ ev_next.title }}</a></h3>
           <div class="body"><p>{{ ev_next.day_words }}{% if ev_next.time %}, {{ ev_next.time }}{% endif %}{% if ev_next.where %}, {{ ev_next.where }}{% endif %}.</p></div>
           <div class="act"><a class="btn" href="#cal-h">See the calendar</a></div>
+        </article>{% elif k == "due" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--amber)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12.5V1.5M3 2h7.5l-1.6 2.6L10.5 7.2H3"/></svg>Next deadline</span>
+          <h3><a href="{{ due_next.url|default:'#cal-h' }}">{{ due_next.title }}</a></h3>
+          <div class="body"><p>Due {{ due_next.day_words }}.</p></div>
+          <div class="act"><a class="btn" href="{{ due_next.url|default:'#cal-h' }}">See the details</a></div>
+        </article>{% elif k == "interests" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>Help us pick for you</span>
+          <h3><a href="{% url 'portal:profile' %}">Check your research interests</a></h3>
+          <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. It takes two minutes.</p></div>
+          <div class="act"><a class="btn" href="{% url 'portal:profile' %}">Open your profile</a></div>
         </article>{% endif %}{% endfor %}
       </div>
     </div>

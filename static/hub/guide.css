@@ -3169,3 +3169,7 @@ dialog.fbk .fbk-proto{margin:0!important}
   .pg-jd{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}
   .pg-jd + .pg-jd{padding-left:0!important;border-left:0!important;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--purple) 18%,transparent)}
 }
+
+/* NeuroSync title never breaks inside the word (MW 2026-12-01: "half page issue") */
+.ns-hg h1{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+@media (max-width:1180px){.ns-hg h1{font-size:clamp(44px,6.2vw,80px)}}

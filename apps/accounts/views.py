@@ -69,6 +69,14 @@ def link_request(request):
 def link_login(request, token):
     """GET shows a Sign in button (so mail scanners can't use the link up); POST uses the link."""
     link = signin.find_link(token)
+    # Already signed in as this person: go straight on, and leave the link unused (MW 2026-12-01: blank page)
+    if (
+        request.method == "GET"
+        and link
+        and request.user.is_authenticated
+        and getattr(request.user, "person", None) == link.person
+    ):
+        return redirect(_safe_next(request))
     if request.method == "POST" and link:
         user = signin.use_link(token, ip=signin.client_ip(request))
         if user:

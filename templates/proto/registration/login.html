@@ -3,7 +3,7 @@
 {% block anon %}
 {# Batch 1, screen 1. Same form, field names, throttling, and next address as registration/login.html. #}
 <div class="si">
-  {% if site_photo %}<figure class="si-photo"><img src="{% url 'site_photo' %}" alt="{{ site_photo.alt_text }}">{% if site_photo.caption %}<figcaption>{{ site_photo.caption }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if site_photo %}<figure class="si-photo"><img src="{% url 'site_photo' %}" alt="{{ site_photo.alt_text }}">{% if site_photo.caption %}<figcaption>{{ site_photo.caption }}</figcaption>{% endif %}</figure>{% else %}<figure class="si-photo"><img src="{% static 'img/cnap-group-2026.jpg' %}" alt="CNAP members gathered on a staircase at Kansas State University" width="1600" height="1200"></figure>{% endif %}{# MW 2026-12-01: the CNAP group photo, unless an admin uploads another #}
   <section class="si-card" aria-labelledby="si-h">
     <img class="si-logo" src="{% static 'img/cnap-logo.png' %}" alt="CNAP Center: Cognitive and Neurobiological Approaches to Plasticity">
     <p class="px-eyebrow">Kansas State University</p>
