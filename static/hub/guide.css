@@ -3112,6 +3112,13 @@ dialog.fbk .fbk-proto{margin:0!important}
 .ns-ph .lk,.sv-sh .lk{color:var(--purple-ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(81,40,136,.35);text-underline-offset:3px}
 .ns-ph .lk:hover,.sv-sh .lk:hover{color:var(--purple)}
 
+/* Timeline key: filled circle, open circle, and shaded span (MW 2026-12-01: "you don't include in the key what a
+   filled in circle means versus an open circle"). The swatches are small copies of the marks on the line. */
+.year-h p.rib-key{flex-wrap:wrap;column-gap:20px;row-gap:4px}
+.rib-key .rk{display:inline-flex;align-items:center;gap:8px}
+.rk-mk{flex:none;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rk-mk.you{background:var(--acc);box-shadow:0 0 0 3px var(--acc-tint)}
+
 /* Guide side card: the "steps read" ring sits centered between its two lines (MW 2026-12-01). Leftover height
    was being spread between the ring and the line below it; now it goes above the top line instead. The card's
    18px gap gives the space below the ring, so the space above it matches. */
