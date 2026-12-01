@@ -3111,3 +3111,7 @@ dialog.fbk .fbk-proto{margin:0!important}
 .lu-su .lu-go{color:var(--purple-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ns-ph .lk,.sv-sh .lk{color:var(--purple-ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(81,40,136,.35);text-underline-offset:3px}
 .ns-ph .lk:hover,.sv-sh .lk:hover{color:var(--purple)}
+
+/* "Who to ask" rail: centered. The general card rule that adds 20px on the right of everything inside a card was
+   pushing the heading and the circles 10px left of center in this 68px rail (MW 2026-12-01). */
+.rail .card.ask > *{padding-right:0}

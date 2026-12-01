@@ -2,6 +2,8 @@
 
 from datetime import date, timedelta
 
+import pytest
+
 from apps.portal.hub import your_week
 
 TODAY = date(2026, 12, 1)
@@ -50,3 +52,18 @@ def test_sparse_week_is_filled_with_the_next_talk_and_event():
 def test_no_fillers_when_three_cards_apply():
     wk = your_week(TODAY, {"todo": 1, "days": 5}, {"days": 2}, [{"days": 20}], _ns(14), _cal())
     assert wk["wk"] == ["center", "rep", "match"] and wk["ev_next"] is None
+
+
+@pytest.mark.django_db
+def test_guide_year_follows_the_date():
+    from apps.portal.hub import guide_year
+
+    g = guide_year(date(2026, 12, 1))
+    assert g["start"] == date(2026, 6, 1) and g["end"] == date(2027, 5, 31)
+    assert g["week"] == 27
+    assert 50 < g["today_pct"] < 51
+    # with no sessions set up, the usual November and April-May weeks are shaded
+    assert [round(s["left"]) for s in g["spans"]] == [44, 87]
+    # before June 1 it is still the previous grant year
+    assert guide_year(date(2027, 5, 20))["start"] == date(2026, 6, 1)
+    assert guide_year(date(2027, 6, 1))["week"] == 1

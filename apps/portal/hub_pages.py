@@ -51,6 +51,9 @@ def url_name(key):
 @login_required
 def page(request, key):
     ctx = hub.chrome(request)
+    if key in ("mentee", "mentor"):
+        # The grant-year timeline follows today's date (MW 2026-12-01)
+        ctx["gy"] = hub.guide_year(timezone.localdate())
     if key == "events":
         # The Events calendar shows the Hub's real dates, the same ones as Home's (MW 2026-11-30).
         today = timezone.localdate()
