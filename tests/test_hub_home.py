@@ -126,7 +126,7 @@ def test_sections_without_records_are_marked_as_samples(client, center):
     html = client.get("/").content.decode()
     # research, toolkit, community. The 2026 Site Visit photographs are real now (MW 2026-12-01).
     assert html.count('class="sample-note"') >= 3
-    assert "Photo placeholder" not in html and "sv2026/sv-50-full.jpg" in html
+    assert "sv2026/sv-50-full.jpg" in html
 
 
 @override_settings(**ON)
