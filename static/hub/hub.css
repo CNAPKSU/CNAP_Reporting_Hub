@@ -1393,8 +1393,8 @@ dialog.fbk::backdrop{background:rgba(31,27,41,.35)}
 .fbk .fieldrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 
 /* Ported from the Member Hub design (MW 2026-12-01: "a lot that hasn't been applied") */
-/* the menu dots sit centered on the line */
-.otp ol{padding-left:0!important}
+/* (the design's ".otp ol{padding-left:0}" is left out: the live rail's line is placed for a 2px inset, and
+   without it the dots sat off the line. MW 2026-12-01) */
 
 /* section rules: the dark accent slides to the far end of the line */
 .sh{--s0:0px}
