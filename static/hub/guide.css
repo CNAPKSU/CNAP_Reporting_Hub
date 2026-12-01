@@ -3143,3 +3143,7 @@ dialog.fbk .fbk-proto{margin:0!important}
   .year .rib{margin-top:66px}
   .year .evs{margin-top:14px}
 }
+
+/* NeuroSync title never breaks inside the word (MW 2026-12-01: "half page issue") */
+.ns-hg h1{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+@media (max-width:1180px){.ns-hg h1{font-size:clamp(44px,6.2vw,80px)}}

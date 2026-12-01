@@ -53,3 +53,8 @@
 .calsync-n .cs-copy{display:inline;min-height:0;padding:0;font-size:13px;line-height:19px;font-weight:600}
 .calsync-n .cs-copy svg{display:none}
 @media (max-width:520px){.calsync-a{margin-left:0}}
+/* Inside a side card (Events: Subscribe), the box has no frame or padding of its own, so its words line up with
+   the card's heading (MW 2026-12-01: "what is up with the padding here") */
+.rp-card .calsync{padding:0!important;gap:0!important;border:0!important;margin:0 0 18px!important}
+.rp-card .calsync .calsync-t p,.rp-card .calsync .calsync-n{margin-left:0!important}
+.rp-card .calsync-a{margin-left:0!important}
