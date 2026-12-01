@@ -3125,3 +3125,11 @@ dialog.fbk .fbk-proto{margin:0!important}
 .who{justify-content:flex-start}
 .who .prog{margin-top:auto;padding-top:18px;padding-bottom:0}
 .who .prog + .rep-now{margin-top:0}
+
+/* "Grant year at a glance" gets more room (MW 2026-12-01: "more height for more breathing room ... keep padding
+   equal"). Equal 44px above and below; header to the line's "Today" label 16 -> 36px; month names to the cards 30 -> 44px. */
+.year{padding-top:44px;padding-bottom:44px}
+@media (min-width:981px){
+  .year .rib{margin-top:66px}
+  .year .evs{margin-top:14px}
+}

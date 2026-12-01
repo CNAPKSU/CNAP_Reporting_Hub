@@ -662,7 +662,7 @@ PLACEHOLDERS = {
     "comments": "Anything you would like us to know.",
     "federal_agency_other": "For example: Department of Energy (DOE)",
     "funding_agency": "For example: Kansas INBRE",
-    "opportunity_url": "For example: https://grants.nih.gov/grants/guide/pa-files/PAR-25-123.html",
+    "opportunity_url": "For example: https://grants.nih.gov/grants/guide/pa-files/PAR-25-414.html",
     "mechanism": "For example: R01",
     "project_title": "For example: Neural circuits of flexible decision making",
     "family_title": "For example: the earlier proposal’s title, word for word",
