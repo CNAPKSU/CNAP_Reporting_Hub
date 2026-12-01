@@ -2438,3 +2438,7 @@ body.proto .hdr ~ .app .side .brand { display: none; }
 /* The "Prefer to use Excel" box sits right under the form it belongs to (MW 2026-11-30: "why the massive gap?").
    A later section-spacing rule was giving it a new section's padding; this one is more specific and wins. */
 body.proto.pa .pa-page > .panel:not(details):has(> details.sheetup) { margin-top: var(--px-4) !important; padding-top: 0 !important; border-top: 0 !important; }
+
+/* Sign-in cards: the label's dot starts in line with the heading below, not hanging in the margin
+   (MW 2026-12-01: "I like the dot in line with the start of the below sentence. at least here"). */
+body.proto .si-card > .px-eyebrow::before { margin-left: 0; }
