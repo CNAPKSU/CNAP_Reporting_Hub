@@ -226,4 +226,9 @@
 .ev-cal.ev-cal .ym-d.has::after{display:none}
 .ev-cal.ev-cal .ym-mk{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;pointer-events:none}
 .ev-cal.ev-cal .ym-mk svg{width:6px;height:6px;fill:currentColor;stroke:currentColor}
-.ev-cal.ev-cal .ym-d.today .ym-mk{bottom:-3px}
+/* Year view markers, round 2: a little larger so the shapes read, the same height on every day, and today's
+   circle smaller and higher so its markers never touch it */
+.ev-cal.ev-cal .ym-d{height:42px;padding-bottom:12px}
+.ev-cal.ev-cal .ym-mk{bottom:3px;gap:3px}
+.ev-cal.ev-cal .ym-mk svg{width:7px;height:7px}
+.ev-cal.ev-cal .ym-d.today::before{top:1px;width:28px;height:28px;margin-left:-14px}

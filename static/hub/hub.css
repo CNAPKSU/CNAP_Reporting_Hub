@@ -1805,4 +1805,9 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 .ym-d.has::after{display:none}
 .ym-mk{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;pointer-events:none}
 .ym-mk svg{width:6px;height:6px;fill:currentColor;stroke:currentColor}
-.ym-d.today .ym-mk{bottom:-3px}
+/* Year view markers, round 2: a little larger so the shapes read, the same height on every day, and today's
+   circle smaller and higher so its markers never touch it */
+.ym-d{height:42px;padding-bottom:12px}
+.ym-mk{bottom:3px;gap:3px}
+.ym-mk svg{width:7px;height:7px}
+.ym-d.today::before{top:1px;width:28px;height:28px;margin-left:-14px}
