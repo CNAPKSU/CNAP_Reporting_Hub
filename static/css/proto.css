@@ -2438,3 +2438,7 @@ body.proto .hdr ~ .app .side .brand { display: none; }
 /* The "Prefer to use Excel" box sits right under the form it belongs to (MW 2026-11-30: "why the massive gap?").
    A later section-spacing rule was giving it a new section's padding; this one is more specific and wins. */
 body.proto.pa .pa-page > .panel:not(details):has(> details.sheetup) { margin-top: var(--px-4) !important; padding-top: 0 !important; border-top: 0 !important; }
+
+/* Lavender callouts no longer hang: the box's edge lines up with the words above it, and its text sits inside
+   (MW 2026-12-01: "the edge of the box should line up with the words above"). Undoes the hang above. */
+body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { margin-left: 0 !important; margin-right: 0 !important; }

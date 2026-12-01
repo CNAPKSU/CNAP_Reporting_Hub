@@ -1747,3 +1747,11 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
    column count the lines run across the page between rows of months. */
 .yr{row-gap:22px}
 .ym{border-top:1px solid var(--line);padding-top:14px}
+
+/* Home: the sync box now comes after the calendar's Central Time note (MW 2026-12-01), with room above it. */
+.cal-panel .sf + .calsync{margin-top:20px;margin-bottom:0}
+
+/* The plus in the round "share" buttons lands on whole pixels, so it is crisp and centered on every screen
+   (MW 2026-12-01: "maybe the plus sign isn't centered"). 1.25px lines at half-pixel offsets blurred unevenly. */
+.share .plus{width:29px;height:29px;box-sizing:border-box}
+.share .plus::before,.share .plus::after{left:8px;top:13px;width:11px;height:1px;margin:0;border-radius:0}
