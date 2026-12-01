@@ -370,6 +370,42 @@ def calendar(person, today, picked):
     }
 
 
+def guide_year(today):
+    """The guides' "grant year at a glance", worked out from today's date (MW 2026-12-01: it was typed in).
+
+    The grant year runs June 1 to May 31. Returns the week number, today's place on the line, and the shaded
+    spans for reporting: from the real reporting sessions where they exist, and the usual weeks otherwise.
+    """
+    y = today.year if (today.month, today.day) >= (6, 1) else today.year - 1
+    start, end = date(y, 6, 1), date(y + 1, 5, 31)
+    length = (end - start).days + 1
+    days = (today - start).days
+
+    def pct(d):
+        return round(max(0, min(length, (d - start).days)) * 100 / length, 2)
+
+    spans = []
+    periods = ReportingPeriod.objects.exclude(status="draft").filter(
+        opens_at__date__lte=end, due_at__date__gte=start
+    )
+    for p in periods:
+        a = timezone.localtime(p.opens_at).date()
+        b = timezone.localtime(p.due_at).date()
+        spans.append({"left": pct(a), "width": max(0.8, round(pct(b) - pct(a), 2)), "mid": a})
+    # the usual weeks, where no session is set up yet: three weeks in November, mid-April to early May
+    for a, b in ((date(y, 11, 9), date(y, 11, 30)), (date(y + 1, 4, 13), date(y + 1, 5, 4))):
+        if not any(abs((x["mid"] - a).days) <= 45 for x in spans):
+            spans.append({"left": pct(a), "width": round(pct(b) - pct(a), 2), "mid": a})
+    return {
+        "start": start,
+        "end": end,
+        "week": min(52, days // 7 + 1),
+        "today": today,
+        "today_pct": pct(today),
+        "spans": sorted(spans, key=lambda x: x["left"]),
+    }
+
+
 def your_week(today, rep, center, picked, ns, cal):
     """The "Your week" cards on Home, most urgent first (MW 2026-12-01, as in the Member Hub design).
 
