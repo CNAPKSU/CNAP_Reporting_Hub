@@ -77,13 +77,16 @@
       h+='<div class="wk-d'+(brk(s)?' brk':'')+(s===TODAY?' today':'')+(s===sel?' sel':'')+'"><button type="button" class="wk-h" data-d="'+s+'" aria-pressed="'+(s===sel)+'"'+(s===TODAY?' aria-current="date"':'')+'><span class="wk-wd">'+WD[D.getDay()]+'</span><span class="dn num">'+D.getDate()+'</span></button><div class="wk-evs">'+(es.length?es.map(chip).join(''):'<span class="wk-none">Nothing scheduled</span>')+'</div></div>';D.setDate(D.getDate()+1);}
     var b=new Date(D);b.setDate(b.getDate()-1);cmh.textContent=MON[a.getMonth()]+' '+a.getDate()+' to '+(a.getMonth()!==b.getMonth()?MON[b.getMonth()]+' ':'')+b.getDate()+', '+b.getFullYear();cv.innerHTML=h+'</div>';}
   function agenda(){var out=[];EV.forEach(function(e,i){if(!on[e[2]])return;var end=e[4]||e[0];if(end<sel)return;out.push([e[0]<sel?sel:e[0],e,i]);});
-    out.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[2]-b[2];});var S=dt(sel);cmh.textContent='Coming up from '+MON[S.getMonth()]+' '+S.getDate();
+    var AD=function(o){return /^all day$/i.test(o[1][1])?0:1;};out.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:(AD(a)-AD(b))||a[2]-b[2];});var S=dt(sel);cmh.textContent='Coming up from '+MON[S.getMonth()]+' '+S.getDate();
     if(!out.length){cv.innerHTML='<p class="cl-empty">Nothing else is on the calendar with these filters.</p>';return;}
     var h='',cur='',curM='';out.forEach(function(o){var d=o[0],e=o[1],D=dt(d);if(d!==cur){if(cur)h+='</div></div>';cur=d;
       /* one column, with a month heading where the month changes (MW 2026-11-30) */
       if(d.slice(0,7)!==curM){curM=d.slice(0,7);h+='<h4 class="cl-m">'+MON[D.getMonth()]+' '+D.getFullYear()+'</h4>';}
-      h+='<div class="cl-day"><div class="cl-date"><span class="d-num num">'+D.getDate()+'</span><span class="d-wd">'+WD[D.getDay()]+'</span></div><div>';}
-      h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="t">'+e[1]+'</span><span class="kind k-'+e[2]+'">'+mk(e[2])+' '+KIND[e[2]]+'</span><b>'+e[3]+(e[4]?' <span class="meta">through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate()+'</span>':'')+'</b></a>';});
+      h+='<div class="cl-day"><div class="cl-date"><span class="d-wd">'+WD[D.getDay()].slice(0,3)+'</span><span class="d-num num">'+D.getDate()+'</span></div><div class="cl-evs">';}
+      /* Calmer list (MW 2026-12-01: "a lot of cog load"): each event a row with its time on the left, then the
+         title and a quiet kind line. A "Deadline:" prefix repeats the kind, so it is left out. */
+      var ttl=e[2]==='due'?e[3].replace(/^Deadline:\s*/i,''):e[3],tm=/^all day$/i.test(e[1])?'':e[1];
+      h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="cl-tm">'+(tm||'All day')+'</span><span class="cl-main"><b>'+ttl+'</b><span class="cl-meta"><span class="kind k-'+e[2]+'">'+mk(e[2])+'</span>'+KIND[e[2]]+(e[4]?', through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate():'')+'</span></span></a>';});
     cv.innerHTML='<div class="ag">'+h+'</div></div></div>';}
   function year(){var Y0=MIN.getFullYear(),M0=MIN.getMonth();cmh.textContent='Academic year '+Y0+' to '+(Y0+1);var h='<div class="yr">';
     for(var k=0;k<12;k++){var y=Y0+Math.floor((M0+k)/12),m=(M0+k)%12,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
