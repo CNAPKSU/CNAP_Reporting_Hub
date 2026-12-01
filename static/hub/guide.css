@@ -3118,3 +3118,10 @@ dialog.fbk .fbk-proto{margin:0!important}
 .rib-key .rk{display:inline-flex;align-items:center;gap:8px}
 .rk-mk{flex:none;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .rk-mk.you{background:var(--acc);box-shadow:0 0 0 3px var(--acc-tint)}
+
+/* Guide side card: the "steps read" ring sits centered between its two lines (MW 2026-12-01). Leftover height
+   was being spread between the ring and the line below it; now it goes above the top line instead. The card's
+   18px gap gives the space below the ring, so the space above it matches. */
+.who{justify-content:flex-start}
+.who .prog{margin-top:auto;padding-top:18px;padding-bottom:0}
+.who .prog + .rep-now{margin-top:0}

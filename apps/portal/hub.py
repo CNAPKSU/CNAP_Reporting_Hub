@@ -176,6 +176,7 @@ def center_reporting():
         "forms": len(rows),
         "forms_done": sum(1 for _, st in rows if st in COMPLETE_STATUSES),
         "due_words": _wmd(due),
+        "days": (due - timezone.localdate()).days,
     }
 
 
@@ -369,6 +370,57 @@ def calendar(person, today, picked):
     }
 
 
+def your_week(today, rep, center, picked, ns, cal):
+    """The "Your week" cards on Home, most urgent first (MW 2026-12-01, as in the Member Hub design).
+
+    Each card gets an order: the number of days until it is due or happens, so the soonest comes first, left to
+    right. When fewer than three cards apply, the next NeuroSync talk and the next Center event fill in, so the
+    strip doesn't sit half empty.
+    """
+    match = picked[0] if picked else None
+    nxt = ns["next"]
+    ns_days = (nxt["day"] - today).days if nxt else None
+    ns_soon = nxt if nxt and ns_days <= 7 else None
+    order = {}
+    if rep:
+        order["rep"] = rep["days"] if rep["todo"] else 900
+    if center:
+        order["center"] = center["days"]
+    if match:
+        order["match"] = match["days"] if match["days"] is not None else 800
+    if ns_soon:
+        order["ns"] = ns_days
+    ns_card = ns_soon
+    ev_next = None
+    if len(order) < 3 and nxt and not ns_soon:
+        ns_card = nxt
+        order["ns"] = ns_days
+    if len(order) < 3:
+        t = today.isoformat()
+        row = next((x for x in cal["data"]["events"] if x[2] == "ctr" and x[0] >= t), None)
+        if row:
+            day = date.fromisoformat(row[0])
+            ev_next = {
+                "title": row[3],
+                "url": row[5],
+                "time": row[6],
+                "where": row[7],
+                "day_words": _wmd(day),
+            }
+            order["ev"] = (day - today).days
+    # ties keep the listed order; the intro column always comes first (the template draws it before these)
+    keys = sorted(order, key=lambda k: order[k])
+    return {
+        "rep": rep,
+        "center": center,
+        "match": match,
+        "ns_soon": ns_soon,
+        "ns_card": ns_card,
+        "ev_next": ev_next,
+        "wk": keys,
+    }
+
+
 def build(request):
     user = request.user
     person = user.person
@@ -386,7 +438,9 @@ def build(request):
     roles = role_lines(person, rels)
     if not roles and is_admin:
         roles = [access.admin_label(user)]
+    week = your_week(today, rep, center_reporting() if is_admin else None, picked, ns, cal)
     return {
+        **week,
         "person": person,
         "greeting": "Good morning"
         if now.hour < 12
@@ -401,15 +455,12 @@ def build(request):
         "picked": picked[:3],
         "picked_more": max(0, len(picked) - 3),
         "picked_new": sum(1 for r in picked if r["is_new"]),
-        "match": picked[0] if picked else None,
         "news": [{"n": n, "first": _first_sentence(n.summary)} for n in funding.news(limit=3)],
         "ns_where": NEUROSYNC_WHERE,
         "ns": ns,
-        "ns_soon": ns["next"] if ns["next"] and (ns["next"]["day"] - today).days <= 7 else None,
         "cal": cal,
         "cores": list(Core.objects.filter(is_active=True)),
         "is_admin": is_admin,
-        "center": center_reporting() if is_admin else None,
         "mentors_others": any(r.relationship_type.code in MENTOR_CODES for r in rels),
         "leads_project": any(r.relationship_type.code in LED_CODES for r in rels),
     }

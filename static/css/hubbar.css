@@ -138,6 +138,8 @@
 .hdr .hn-app .rb-p a{padding:10px 12px;border-radius:var(--r-m)}
 .hdr .hn-app .rb-p a+a{border-top:0;border-top-left-radius:var(--r-m);border-top-right-radius:var(--r-m)}
 .hdr .hn-app .rb-p a:hover,.hdr .hn-app .rb-p a:focus-visible{background:var(--band)}
+.hdr .hn-app .rb-p a.is-here{background:var(--lilac,#efebf5)}
+.hdr .hn-app .rb-p a.is-here b{color:var(--purple-ink,#3d1f66);font-weight:600}
 .hdr .hn-app .rb-p b{font-size:var(--t-15);font-weight:500;color:var(--ink)}
 .hdr .hn-app .rb-p small{font-size:var(--t-13);line-height:18px;color:var(--muted)}
 .hdr .tools{gap:4px}

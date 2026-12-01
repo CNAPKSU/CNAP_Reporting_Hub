@@ -59,3 +59,6 @@ its.forEach(function(it){var b=it.querySelector('.rb-b'),p=it.querySelector('.rb
 document.addEventListener('click',function(e){if(!e.target.closest('.hn-app .rb-it')||e.target.closest('.hn-app .rb-p a'))shut();});
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=document.querySelector('.hn-app .rb-b[aria-expanded="true"]');shut();if(o)o.focus();});})();
 </script>
+<script>/* Mark the menu items for the page you're on and the sections above it in the breadcrumb (MW 2026-12-01) */
+document.addEventListener('DOMContentLoaded',function(){try{var here=location.pathname,up=[].map.call(document.querySelectorAll('nav.crumb a'),function(a){return a.pathname+a.hash;});
+[].forEach.call(document.querySelectorAll('.hdr .rb-p a'),function(a){var exact=a.pathname===here&&!a.hash;if(exact||up.indexOf(a.pathname+a.hash)>-1){a.classList.add('is-here');if(exact)a.setAttribute('aria-current','page');}});}catch(e){}});</script>
