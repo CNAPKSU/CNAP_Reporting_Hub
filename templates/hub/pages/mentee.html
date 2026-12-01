@@ -37,7 +37,7 @@
       </div>
 
       <div class="year" aria-labelledby="yr-h">
-        <div class="year-h"><div><h2 id="yr-h">Your first grant year at a glance</h2><p>{{ gy.start|date:"F j, Y" }} to {{ gy.end|date:"F j, Y" }}: the Center’s grant year with the National Institutes of Health (NIH).</p><p class="rib-key"><span class="rib-sw" aria-hidden="true"></span>Shaded spans on the line show when reporting is open.</p></div><p class="year-now"><b class="num">{{ gy.week }}</b><span><strong>Week {{ gy.week }} of 52</strong>Today is {{ gy.today|date:"l, F j" }}</span></p></div>
+        <div class="year-h"><div><h2 id="yr-h">Your first grant year at a glance</h2><p>{{ gy.start|date:"F j, Y" }} to {{ gy.end|date:"F j, Y" }}: the Center’s grant year with the National Institutes of Health (NIH).</p><p class="rib-key"><span class="rk"><span class="rk-mk you" aria-hidden="true"></span>A date you take part in</span><span class="rk"><span class="rk-mk" aria-hidden="true"></span>A Center date, nothing for you to do</span><span class="rk"><span class="rib-sw" aria-hidden="true"></span>Reporting is open</span></p></div><p class="year-now"><b class="num">{{ gy.week }}</b><span><strong>Week {{ gy.week }} of 52</strong>Today is {{ gy.today|date:"l, F j" }}</span></p></div>
         <div class="rib">
           <div class="rib-months" aria-hidden="true"><span>June</span><span>July</span><span>August</span><span>September</span><span>October</span><span>November</span><span>December</span><span>January</span><span>February</span><span>March</span><span>April</span><span>May</span></div>
           {% for w in gy.spans %}<span class="win" style="left:{{ w.left|stringformat:'s' }}%;width:{{ w.width|stringformat:'s' }}%" aria-hidden="true"></span>{% endfor %}
