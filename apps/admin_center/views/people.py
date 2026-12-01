@@ -328,7 +328,12 @@ def relationship_add(request, pk):
     p = get_object_or_404(Person, pk=pk)
     form = RelationshipForm(request.POST)
     if not form.is_valid():
-        messages.error(request, "Choose a relationship and a start date.")
+        messages.error(
+            request,
+            " ".join(e for errs in form.errors.values() for e in errs)
+            if "notes" in form.errors
+            else "Choose a relationship and a start date.",
+        )
         return redirect("manage:person", pk)
     d = form.cleaned_data
     try:
@@ -339,6 +344,7 @@ def relationship_add(request, pk):
             project=d.get("project"),
             core=d.get("core"),
             start=d["start"],
+            notes=(d.get("notes") or "").strip() if d["relationship_type"].code == "other" else "",
         )
         messages.success(request, f"Added {rel.relationship_type.name}.")
         _caught_up(request, p)

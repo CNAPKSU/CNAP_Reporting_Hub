@@ -6,7 +6,7 @@
   <div class="profhero-t">
     <h1>{{ person }}</h1>
     <p class="profhero-s">{% if person.position_title %}{{ person.position_title }}{% if person.center_roles or person.department or person.institution %} · {% endif %}{% endif %}{% if person.center_roles %}{{ person.center_role_label }}{% if person.department or person.institution %} · {% endif %}{% endif %}{% if person.department %}{{ person.department }}{% if person.institution %} · {% endif %}{% endif %}{{ person.institution|default:"" }}</p>
-    {% if rels %}<ul class="rolechips" aria-label="Your CNAP roles">{% for r in rels %}<li>{% if r.core %}{{ r.core.code }} {% endif %}{{ r.relationship_type.name }}</li>{% endfor %}</ul>{% endif %}
+    {% if rels %}<ul class="rolechips" aria-label="Your CNAP roles">{% for r in rels %}<li>{% if r.core %}{{ r.core.code }} {% endif %}{% if r.relationship_type.code == "other" and r.notes %}{{ r.notes }}{% else %}{{ r.relationship_type.name }}{% endif %}</li>{% endfor %}</ul>{% endif %}
   </div>
   <dl class="profhero-ids">
     <div><dt>eRA Commons ID</dt><dd>{% if person.era_commons_id %}{{ person.era_commons_id }}{% else %}<a href="#commons">Not on file yet</a>{% endif %}</dd></div>
@@ -19,7 +19,7 @@
     <h2 class="sectionhead" title="Your department, title, role in the Center, eRA Commons ID, ORCID iD, and effort on CNAP work. The Center uses these details in its NIH reports. Click to check or update them.">Your details</h2>
     <form method="post">{% csrf_token %}
       <div class="field"><label>Department<input type="text" name="department" value="{{ person.department }}"></label></div>
-      <div class="field"><label>Title<input type="text" name="position_title" placeholder="For example, Assistant Professor or Graduate Research Assistant" value="{{ person.position_title }}"></label></div>
+      <div class="field"><label>Job title<input type="text" name="position_title" placeholder="For example, Assistant Professor or Graduate Research Assistant" value="{{ person.position_title }}"></label></div>
       {% include "_center_roles.html" with choices=center_role_choices selected=person.center_roles %}
       <div class="field"><label>Your role, if Other<input type="text" name="center_role_other" maxlength="200" placeholder="Describe your role" value="{{ person.center_role_other }}"></label></div>
       <div class="field" id="commons"><label>eRA Commons ID<input type="text" name="era_commons_id" value="{{ person.era_commons_id }}" autocomplete="off" spellcheck="false"></label>
@@ -53,7 +53,7 @@
   </div>
   <div class="panel rollsec" id="roles">
     <h2 class="sectionhead" title="Each role you hold in CNAP, with its project or core and start date. Your roles decide which surveys and reports you receive. Click to see them.">Your CNAP roles</h2>
-    {% for r in rels %}<div class="rolerow"><span class="rolerow-n">{{ r.relationship_type.name }}</span><span class="rolerow-w">{% if r.project %}{{ r.project.title }}{% elif r.core %}{{ r.core.name }}{% else %}Center-level{% endif %}</span><span class="rolerow-d">Since {{ r.effective_from|date:"F Y" }}</span></div>
+    {% for r in rels %}<div class="rolerow"><span class="rolerow-n">{% if r.relationship_type.code == "other" and r.notes %}{{ r.notes }}{% else %}{{ r.relationship_type.name }}{% endif %}</span><span class="rolerow-w">{% if r.project %}{{ r.project.title }}{% elif r.core %}{{ r.core.name }}{% else %}Center-level{% endif %}</span><span class="rolerow-d">Since {{ r.effective_from|date:"F Y" }}</span></div>
     {% empty %}<p class="muted">You have no project or core roles.</p>{% endfor %}
     <p class="small muted mt">{% if on_roster %}You’re on the CNAP roster.<br>{% endif %}Your roles decide which surveys and reports you receive.<br>If something here is wrong or missing, tell the evaluator below.</p>
     <details class="rolechg"><summary class="btn small ghost">Suggest a change to my roles</summary>

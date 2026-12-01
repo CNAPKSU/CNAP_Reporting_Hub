@@ -77,7 +77,7 @@ RELATIONSHIP_TYPES = [
     ),
     (
         "project_student",
-        "Student / Trainee on a project",
+        "Student, postdoc, or trainee on a project",
         ContextKind.PROJECT,
         [ProjectKind.PILOT, ProjectKind.PRIMARY],
         False,
@@ -97,7 +97,15 @@ RELATIONSHIP_TYPES = [
     ("core_director", "Core Director", ContextKind.CORE, [], False, True, 8),
     ("core_staff", "Core Staff", ContextKind.CORE, [], False, False, 9),
     ("core_user", "Core User", ContextKind.CORE, [], False, False, 10),
-    ("student_trainee", "Student / Trainee (center-level)", ContextKind.NONE, [], False, False, 11),
+    (
+        "student_trainee",
+        "Student, postdoc, or trainee (center-level)",
+        ContextKind.NONE,
+        [],
+        False,
+        False,
+        11,
+    ),
     ("cnap_member", "General CNAP Member (active roster)", ContextKind.NONE, [], False, False, 12),
     ("event_participant", "Event / Training Participant", ContextKind.NONE, [], False, False, 13),
     # RPPR D.1 "PD/PI" and Table 1B "Core Staff (including the PD/PI)" (decisions.md 2026-10-26)
@@ -114,6 +122,8 @@ RELATIONSHIP_TYPES = [
         False,
         16,
     ),
+    # Anything the list doesn’t cover; the relationship’s notes say what it is (MW 2026-12-01). No surveys by default.
+    ("other", "Other (describe it below)", ContextKind.NONE, [], False, False, 99),
 ]
 
 # Shared answer sets: name, scale kind, options as (code, label, value, is_na)

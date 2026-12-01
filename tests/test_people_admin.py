@@ -288,3 +288,38 @@ def test_stack_filter_puts_sentences_on_lines():
 
     out = stack("Dr. Okafor holds it now. Use Hand off to transfer it. 3 left.")
     assert out == "Dr. Okafor holds it now.<br>Use Hand off to transfer it.<br>3 left."
+
+
+def test_other_relationship_needs_a_description(client, evaluator, reference):
+    """MW 2026-12-01: an "Other" relationship, described in words, for anything the list doesn't cover."""
+    p = make_person("Target", "Person")
+    client.force_login(evaluator)
+    other = reference["types"]["other"]
+    url = reverse("manage:relationship_add", args=[p.pk])
+    resp = client.post(url, {"relationship_type": other.pk, "start": "2026-10-01"}, follow=True)
+    assert b"Please describe the relationship." in resp.content
+    assert not PersonRelationship.objects.filter(person=p).exists()
+    client.post(
+        url,
+        {"relationship_type": other.pk, "start": "2026-10-01", "notes": "External evaluator"},
+    )
+    rel = PersonRelationship.objects.get(person=p)
+    assert rel.notes == "External evaluator"
+    page = client.get(reverse("manage:person", args=[p.pk])).content.decode()
+    assert "Other: External evaluator" in page
+
+
+def test_trainee_types_name_postdocs_and_postdoc_is_a_center_role(reference):
+    from apps.people.models import CENTER_ROLES
+
+    assert reference["types"]["student_trainee"].name.startswith("Student, postdoc, or trainee")
+    assert ("postdoc", "Postdoc") in CENTER_ROLES
+
+
+def test_person_edit_fields_explain_themselves(client, evaluator, reference):
+    p = make_person("Target", "Person")
+    client.force_login(evaluator)
+    page = client.get(reverse("manage:person", args=[p.pk])).content.decode()
+    assert "Foreign organization(s)" in page and "Job title" in page and "eRA Commons ID" in page
+    assert "eRA’s guide to creating and managing an eRA Commons account" in page
+    assert 'class="whyq whyi"' in page

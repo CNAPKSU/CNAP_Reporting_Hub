@@ -63,9 +63,10 @@ class PersonForm(CenterRoleMixin, forms.ModelForm):
             ),
             "center_role_other": ROLE_OTHER_WIDGET,
         }
-        labels = {"center_role_other": "Role, if Other"}
+        labels = {"center_role_other": "Role, if Other", "position_title": "Job title"}
         help_texts = {
-            "institution": "Leave as Kansas State University for K-State members. Anyone else signs in by emailed link."
+            "institution": "Leave as Kansas State University for K-State members. Anyone else signs in by emailed link.",
+            "position_title": "Their job at their institution, such as Assistant Professor or Research Associate. Their part in CNAP goes under Role in the Center.",
         }
 
 
@@ -107,7 +108,27 @@ class PersonEditForm(CenterRoleMixin, forms.ModelForm):
                 ]
             ),
         }
-        labels = {"is_active": "Active (receives forms)", "center_role_other": "Role, if Other"}
+        labels = {
+            "is_active": "Active (receives forms)",
+            "center_role_other": "Role, if Other",
+            "position_title": "Job title",
+            "era_commons_id": "eRA Commons ID",
+            "foreign_org": "Foreign organization(s)",
+        }
+        # Shown as an "i" bubble beside each label (MW 2026-12-01). Links for more go under the field (see FIELD_LINKS).
+        help_texts = {
+            "institution": "Where the person works. Anyone not at Kansas State University signs in by emailed link.",
+            "position_title": "Their job at their institution, such as Assistant Professor or Research Associate. Their part in CNAP goes under Role in the Center.",
+            "era_commons_id": "Their NIH eRA Commons user name. The Center lists it in the yearly NIH progress report (RPPR). K-State’s central research office creates it; people can’t create their own.",
+            "orcid": "A free, permanent ID that links a researcher to their work. NIH requires one from everyone who submits a biosketch or Current and Pending (Other) Support.",
+            "senior_key": "Whether NIH’s Notice of Award names this person as senior/key personnel. Automatic means yes for the PD/PI and research project leaders, and no for everyone else.",
+            "degrees": "Their degrees, as NIH’s progress report (RPPR, section D.1) lists them. For example: BS, MA, PhD.",
+            "foreign_org": "Only for someone based at an organization outside the United States. NIH’s progress report (RPPR, section D.1) lists it. Leave blank for K-State and other U.S. members.",
+            "foreign_country": "The country of the foreign organization above. Leave blank if there is none.",
+            "trainee_level": "Only for postdocs and students. NIH’s progress report (RPPR, section D.1) asks for each trainee’s career level.",
+            "is_active": "Turn off to stop all surveys, reports, and reminders for this person. Their records stay.",
+            "notes": "For the CNAP team only. The person never sees these notes.",
+        }
 
     def clean_orcid(self):
         from apps.people.services import normalize_orcid
@@ -134,6 +155,21 @@ class RelationshipForm(forms.Form):
         queryset=Core.objects.active().filter(is_active=True), required=False
     )
     start = forms.DateField(widget=forms.DateInput(attrs={"type": "date"}), label="Starts")
+    notes = forms.CharField(
+        required=False,
+        max_length=300,
+        label="If Other, what is it?",
+        widget=forms.TextInput(
+            attrs={"placeholder": "For example: External evaluator for the pilot program"}
+        ),
+    )
+
+    def clean(self):
+        d = super().clean()
+        rt = d.get("relationship_type")
+        if rt is not None and rt.code == "other" and not (d.get("notes") or "").strip():
+            self.add_error("notes", "Please describe the relationship.")
+        return d
 
 
 class HandoffForm(forms.Form):

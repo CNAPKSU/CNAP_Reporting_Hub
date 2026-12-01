@@ -26,6 +26,7 @@ CENTER_ROLES = [
     ("center_director", "Center Director"),
     ("center_associate_director", "Center Associate Director"),
     ("graduate_student", "Graduate student"),
+    ("postdoc", "Postdoc"),
     ("core_staff", "Core staff"),
     ("other", "Other"),
 ]
