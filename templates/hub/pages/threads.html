@@ -173,6 +173,10 @@
     document.getElementById('th-all').scrollIntoView({behavior:'auto'});li.classList.add('th-flash');fcount();if(window.hubToast)hubToast(hubThreadMsg('post'));
   });
   var af=document.querySelector('.th-ask');af.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('th-askq').value.trim();try{dlg.showModal();}catch(x){dlg.setAttribute('open','')}dlg.querySelector('.cm-note').hidden=true;var ti=dlg.querySelector('#cmc-t');if(ti){ti.value=v;(v?dlg.querySelector('#cmc-d'):ti).focus();}});
+  /* Links like "Post a graduate student position" on Funding open this form with that kind picked (MW 2026-12-01) */
+  var START={funding:'For example: has anyone applied to the NIH R21 and can share how it went?',expertise:'For example: who has worked with eye tracking in older adults?',student:'For example: my lab is hiring a graduate student in fall 2027. Who should hear about it?'};
+  var k=new URLSearchParams(location.search).get('start');
+  if(k&&START[k]){var rb=dlg.querySelector('input[name=kind][value="'+k+'"]');if(rb)rb.checked=true;var t0=dlg.querySelector('#cmc-t');t0.placeholder=START[k];try{dlg.showModal();}catch(x){dlg.setAttribute('open','')}dlg.querySelector('.cm-note').hidden=true;t0.focus();}
 })();
 </script>
 {% include "_feedback.html" %}

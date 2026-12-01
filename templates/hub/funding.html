@@ -242,9 +242,9 @@
           <p class="fp-for" id="ask-h">Ask the community</p>
           <p class="fp-wt">Someone at CNAP may already know. Start a conversation thread to:</p>
           <ul class="fp-asks">
-            <li><a href="{% url 'home' %}#com-h" data-thread="funding">Ask if a colleague has familiarity with a given call</a></li>
-            <li><a href="{% url 'home' %}#com-h" data-thread="expertise">Find a collaborator or a type of expertise</a></li>
-            <li><a href="{% url 'home' %}#com-h" data-thread="student">Post a graduate student position</a></li>
+            <li><a href="{% url 'portal:hub_threads' %}?start=funding" data-thread="funding">Ask if a colleague has familiarity with a given call</a></li>
+            <li><a href="{% url 'portal:hub_threads' %}?start=expertise" data-thread="expertise">Find a collaborator or a type of expertise</a></li>
+            <li><a href="{% url 'portal:hub_threads' %}?start=student" data-thread="student">Post a graduate student position</a></li>
           </ul>
         </aside>
 
