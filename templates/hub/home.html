@@ -38,11 +38,12 @@
     <div class="wrap">
       <div class="brief" role="list" aria-label="Your week, most urgent first">
         <div class="bi intro" role="listitem">
-          <span class="lab">Most urgent first</span>
+          <span class="lab">Most urgent first, left to right</span>
           <h2 id="wk">Your week</h2>
           <div class="body">{% if roles %}<a class="roles-h" href="{% url 'portal:profile' %}#roles" title="Opens your profile, where your roles are listed.">Your roles:</a><p class="roles">{% for r in roles %}{{ r }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}</div>
         </div>
-        {% if rep %}{% if rep.todo %}<article class="bi" role="listitem">
+        {# Most urgent first, left to right (MW 2026-12-01): the view sorts the cards by days until due #}
+        {% for k in wk %}{% if k == "rep" %}{% if rep.todo %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--{{ rep.kind }})"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12.5V1.5M3 2h7.5l-1.6 2.6L10.5 7.2H3"/></svg>{{ rep.when }}</span>
           <h3><a href="{% url 'portal:tasks' %}">{{ rep.name }}</a></h3>
           <div class="body"><p>Closes {{ rep.due_words }}. {{ rep.left|capfirst }} {% if rep.todo == 1 %}is{% else %}are{% endif %} left{% if rep.time %}, totaling {{ rep.time }}{% endif %}.</p><div class="prog"><span class="bar" aria-hidden="true"><i style="width:{% widthratio rep.done_n rep.total 100 %}%"></i></span><span>{{ rep.done_n }} of {{ rep.total }} submitted</span></div></div>
@@ -52,25 +53,27 @@
           <h3><a href="{% url 'portal:history' %}">Nothing is due</a></h3>
           <div class="body"><p>All {{ rep.total }} of your surveys and reports are in.</p></div>
           <div class="act"><a class="btn" href="{% url 'portal:history' %}">See what you submitted</a></div>
-        </article>{% endif %}{% endif %}
-        {% if center %}<article class="bi" role="listitem">
+        </article>{% endif %}{% elif k == "center" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--purple)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12.5h10M3.5 10V6M7 10V3.5M10.5 10V7.5"/></svg>Center reporting</span>
           <h3><a href="{% url 'manage:dashboard' %}">{{ center.finished }} of {{ center.people }} people have finished</a></h3>
           <div class="body"><p>{{ center.period.name }} closes {{ center.due_words }}. {{ center.forms_done }} of {{ center.forms }} surveys and reports are in.</p></div>
           <div class="act"><a class="btn" href="{% url 'manage:dashboard' %}">Open the dashboard</a></div>
-        </article>{% endif %}
-        {% if match %}<article class="bi" role="listitem">
+        </article>{% elif k == "match" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>{% if match.is_new %}New funding match{% else %}Funding picked for you{% endif %}</span>
           <h3><a href="{% url 'portal:funding' %}">{{ match.o.name }}</a></h3>
           <div class="body"><p>{% if match.o.deadline or match.o.deadline_text %}Due {{ match.when }}.{% endif %}{% if match.why_line %} {{ match.why_line }}{% endif %}</p></div>
           <div class="act"><a class="btn" href="{% url 'portal:funding' %}">Review the match</a></div>
-        </article>{% endif %}
-        {% if ns_soon %}<article class="bi" role="listitem">
-          <span class="kind" style="color:var(--purple)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="1.5"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>NeuroSync this {{ ns_soon.weekday }}</span>
-          <h3><a href="#ev-h">{{ ns_soon.t.title }}</a></h3>
-          <div class="body"><p>{{ ns_soon.speaker.full_name }}{% if ns_soon.dept %}, {{ ns_soon.dept }}{% endif %}. {{ ns_soon.time }} in {{ ns_where }}.</p></div>
+        </article>{% elif k == "ns" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--purple)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="1.5"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>{% if ns_soon %}NeuroSync this {{ ns_card.weekday }}{% else %}Next NeuroSync talk{% endif %}</span>
+          <h3><a href="#ev-h">{{ ns_card.t.title }}</a></h3>
+          <div class="body"><p>{{ ns_card.speaker.full_name }}{% if ns_card.dept %}, {{ ns_card.dept }}{% endif %}. {% if not ns_soon %}{{ ns_card.day|date:"l, F j" }}, {% endif %}{{ ns_card.time }} in {{ ns_where }}.</p></div>
           <div class="act"><a class="btn" href="#ev-h">See the talk</a></div>
-        </article>{% endif %}
+        </article>{% elif k == "ev" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="1.5"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>Next Center event</span>
+          <h3><a href="{{ ev_next.url }}">{{ ev_next.title }}</a></h3>
+          <div class="body"><p>{{ ev_next.day_words }}{% if ev_next.time %}, {{ ev_next.time }}{% endif %}{% if ev_next.where %}, {{ ev_next.where }}{% endif %}.</p></div>
+          <div class="act"><a class="btn" href="#cal-h">See the calendar</a></div>
+        </article>{% endif %}{% endfor %}
       </div>
     </div>
   </section>
