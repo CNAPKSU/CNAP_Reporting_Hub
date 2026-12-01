@@ -33,7 +33,11 @@ CHECKS = [
         "The CNAP role that earned the person this form has ended, but the form is still open and "
         "counts against completion. Consider exempting them.",
     ),
-    ("duplicate_names", "Possible duplicate people", "Same first and last name on two records."),
+    (
+        "duplicate_names",
+        "Possible duplicate people",
+        "Two records with the same or a similar name, or the same email user name at two addresses.",
+    ),
     (
         "director_and_leader",
         "Core directors who are also a project leader",
@@ -78,6 +82,74 @@ def director_and_leader(on, person=None):
         cur.filter(relationship_type__code__in=LEADER_CODES).values_list("person_id", flat=True)
     )
     return Person.objects.active().filter(pk__in=directors & leaders)
+
+
+def _norm(text):
+    """Lowercase letters only: accents, spaces, hyphens, and periods dropped (José-Luis → joseluis)."""
+    import unicodedata
+
+    t = unicodedata.normalize("NFKD", text or "")
+    return "".join(c for c in t if c.isalnum()).lower()
+
+
+def _email_key(address):
+    """The user name before the @, with Gmail's dots and +tags dropped."""
+    local, _, domain = (address or "").lower().strip().partition("@")
+    local = local.split("+", 1)[0]
+    if domain in ("gmail.com", "googlemail.com"):
+        local = local.replace(".", "")
+    return local
+
+
+def possible_duplicates():
+    """Pairs of active people who may be the same person (MW 2026-12-01).
+
+    Flags the same name ignoring case, spaces, accents and punctuation; the same last name where one first
+    name starts the other (Beth and Bethany); and the same email user name at two addresses (mkwills@ksu.edu
+    and mkwills@k-state.edu). Each pair is listed once, on the newer record.
+    """
+    from apps.people.models import PersonEmail
+
+    people = list(Person.objects.active().order_by("pk"))
+    emails = {}
+    for pid, addr in PersonEmail.objects.filter(person__in=people).values_list(
+        "person_id", "email"
+    ):
+        key = _email_key(addr)
+        if len(key) >= 3:
+            emails.setdefault(pid, set()).add(key)
+    found, pairs = [], set()
+
+    def add(a, b, why):
+        if (a.pk, b.pk) not in pairs:
+            pairs.add((a.pk, b.pk))
+            found.append((b, a, why))
+
+    by_last = {}
+    for p in people:
+        by_last.setdefault(_norm(p.last_name), []).append(p)
+    for group in by_last.values():
+        for i, a in enumerate(group):
+            fa = _norm(a.first_name)
+            for b in group[i + 1 :]:
+                fb = _norm(b.first_name)
+                if fa and fa == fb:
+                    add(a, b, "same name")
+                elif (
+                    fa
+                    and fb
+                    and min(len(fa), len(fb)) >= 3
+                    and (fa.startswith(fb) or fb.startswith(fa))
+                ):
+                    add(a, b, "similar first name, same last name")
+    owner = {}
+    for p in people:
+        for key in sorted(emails.get(p.pk, ())):
+            if key in owner and owner[key].pk != p.pk:
+                add(owner[key], p, f"same email user name ({key}@…)")
+            else:
+                owner.setdefault(key, p)
+    return found
 
 
 def run():
@@ -153,15 +225,15 @@ def run():
         )
     for p in director_and_leader(today):
         out["director_and_leader"].append(("person", p.pk, str(p), f"/manage/people/{p.pk}/"))
-    seen = {}
-    for p in Person.objects.active():
-        key = (p.first_name.strip().lower(), p.last_name.strip().lower())
-        if key in seen:
-            out["duplicate_names"].append(
-                ("person", p.pk, f"{p} (also record {seen[key]})", f"/manage/people/{p.pk}/")
+    for p, other, why in possible_duplicates():
+        out["duplicate_names"].append(
+            (
+                "person",
+                p.pk,
+                f"{p} and {other} (record {other.pk}): {why}",
+                f"/manage/people/{p.pk}/",
             )
-        else:
-            seen[key] = p.pk
+        )
     result = []
     for code, title, note in CHECKS:
         rows = [r for r in out[code] if (code, r[0], r[1]) not in dismissed]
@@ -182,7 +254,7 @@ WHY = {
     "project_no_leader": "Looks for projects with no current leader. Without a leader, no progress report or Mentee Survey goes out for the project, and RPPR D.1 has a gap. Click to see them, then add the leader on the project page.",
     "project_no_mentor": "Looks for projects with no current mentor. Without one, no mentor report goes out, so the mentoring evaluation has a gap. Click to see them, then add the mentor on the project page.",
     "ended_but_open": "Looks for forms still open for someone whose role has ended. Those forms count against completion even though the person is no longer expected to answer. Click to see them, then exempt each form on the reporting session dashboard.",
-    "duplicate_names": "Looks for two people with the same first and last name. Duplicates split one person’s forms and credits across two records. Click to see them, then merge or correct them.",
+    "duplicate_names": "Looks for two records that may be one person: the same name (ignoring capitals, spaces, and accents), a similar first name with the same last name (Beth and Bethany), or the same email user name at two addresses (mkwills@ksu.edu and mkwills@k-state.edu). Duplicates split one person’s forms and credits across two records. Click to see them, then merge or correct them, or dismiss the pair if they are two people.",
     "director_and_leader": "Looks for core directors who are also a Research or Pilot Project Leader. That is normally not allowed, so it is usually a data-entry slip. Click to see them, then correct the roles, or dismiss if it is right.",
     "rrid_not_cited": "Looks for published papers that used a core but did not cite its Research Resource Identifier (RRID). Without the RRID, the core’s use is traceable only through the grant citation. Click to see them, then note it for the author next time.",
     "foreign_cites_grant": "Looks for papers with foreign co-authors that cite CNAP’s grant without NIGMS approval of the foreign component. NIH may treat that as an unapproved foreign component. Click to see them, then credit the core with its RRID instead, or seek approval.",
