@@ -43,3 +43,13 @@
 .calsync a.cs-b:hover{color:var(--purple-ink)!important}
 .calsync a.cs-b.cs-pri,.calsync a.cs-b.cs-pri:hover{color:#fff!important}
 .calsync .cs-copy{color:var(--purple-ink)!important}
+/* Sync box, round 3 (MW 2026-12-01: "improve the layout here even more"). One column that reads top to bottom:
+   the heading, one sentence, the three calendar choices, then a quiet note with Copy the link. Everything
+   starts on the same line as the heading's words. */
+.calsync{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:22px 26px!important}
+.calsync .calsync-t p{max-width:62ch}
+.calsync-a{justify-content:flex-start!important;margin-left:30px}
+.calsync .calsync-n{margin-top:0!important}
+.calsync-n .cs-copy{display:inline;min-height:0;padding:0;font-size:13px;line-height:19px;font-weight:600}
+.calsync-n .cs-copy svg{display:none}
+@media (max-width:520px){.calsync-a{margin-left:0}}
