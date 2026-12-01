@@ -67,3 +67,24 @@ def test_guide_year_follows_the_date():
     # before June 1 it is still the previous grant year
     assert guide_year(date(2027, 5, 20))["start"] == date(2026, 6, 1)
     assert guide_year(date(2027, 6, 1))["week"] == 1
+
+
+def test_third_card_when_no_talk_is_scheduled():
+    """MW 2026-12-01: with no NeuroSync talk ahead, the next deadline, then the interests card, fill the strip."""
+    ev = ["2026-12-02", "4 p.m.", "ctr", "Seminar", None, "/events/", "4 p.m.", "", ""]
+    due = [
+        "2026-12-15",
+        "All day",
+        "due",
+        "Deadline: Higuchi awards",
+        None,
+        "/funding/",
+        "",
+        "",
+        "",
+    ]
+    wk = your_week(TODAY, None, {"days": 2}, [], {"next": None}, _cal(ev, due))
+    assert wk["wk"] == ["ev", "center", "due"]
+    assert wk["due_next"]["title"] == "Higuchi awards"
+    wk = your_week(TODAY, None, {"days": 2}, [], {"next": None}, _cal(ev))
+    assert wk["wk"] == ["ev", "center", "interests"]
