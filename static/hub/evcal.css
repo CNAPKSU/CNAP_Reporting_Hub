@@ -183,6 +183,15 @@
 .ev-cal.ev-cal .cv-list .cl-m{margin:26px 0 2px;font:500 19px/24px var(--serif);color:var(--ink)}
 .ev-cal.ev-cal .cv-list .cl-m:first-child{margin-top:4px}
 
+/* Year view: a thin vertical line between month columns, centered in the gap (MW 2026-12-01) */
+.ev-cal.ev-cal .yr{--ycg:36px;column-gap:var(--ycg)}
+.ev-cal.ev-cal .yr > .ym{position:relative}
+.ev-cal.ev-cal .yr > .ym::before{content:"";position:absolute;top:0;bottom:-11px;left:calc(var(--ycg) / -2);border-left:1px solid var(--line);pointer-events:none}
+.ev-cal.ev-cal .yr > .ym:nth-child(4n+1)::before{display:none}
+@media (max-width:980px){.ev-cal.ev-cal .yr > .ym:nth-child(4n+1)::before{display:block}.ev-cal.ev-cal .yr > .ym:nth-child(3n+1)::before{display:none}}
+@media (max-width:640px){.ev-cal.ev-cal .yr{--ycg:14px}.ev-cal.ev-cal .yr > .ym:nth-child(3n+1)::before{display:block}.ev-cal.ev-cal .yr > .ym:nth-child(2n+1)::before{display:none}}
+@media (max-width:380px){.ev-cal.ev-cal .yr > .ym::before{display:none}}
+
 /* List view, calmer (MW 2026-12-01: "a lot of cog load"). A small date block, the title first, one quiet line
    under it with the time and the kind, and space instead of lines between events on the same day. */
 .ev-cal.ev-cal .cl-day{grid-template-columns:52px minmax(0,1fr);column-gap:20px;padding:16px 0}
