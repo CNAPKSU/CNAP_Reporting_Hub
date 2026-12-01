@@ -204,3 +204,15 @@
 .ev-cal.ev-cal .cl-meta .kind svg{width:8px;height:8px;fill:currentColor;stroke:currentColor}
 @media (max-width:640px){.ev-cal.ev-cal .cl-day{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.ev-cal.ev-cal .cl-date .d-num{font-size:24px}.ev-cal.ev-cal .cl-ev{grid-template-columns:minmax(0,1fr)}.ev-cal.ev-cal .cl-tm{order:2;font-size:13.5px;line-height:20px;color:var(--muted)}}
 .ev-cal.ev-cal .cl-main b{grid-column:2}
+/* List view, round 3 (MW 2026-12-01: "right justify the time", "more vertical and horizontal dividing lines").
+   Times sit flush right against a thin vertical line, and a hairline separates events on the same day. */
+.ev-cal.ev-cal .cl-day{padding:0;align-items:stretch}
+.ev-cal.ev-cal .cl-date{padding:14px 0}
+.ev-cal.ev-cal .cl-evs{gap:0!important;border-left:1px solid var(--line)}
+.ev-cal.ev-cal .cl-ev{align-items:stretch;column-gap:0}
+.ev-cal.ev-cal .cl-ev + .cl-ev{border-top:1px solid var(--line-2,var(--line))!important;border-top-color:color-mix(in srgb,var(--line) 70%,transparent)!important}
+.ev-cal.ev-cal .cl-tm{text-align:right;padding:14px 14px 14px 0;border-right:1px solid var(--line)}
+.ev-cal.ev-cal .cl-main{padding:14px 0 14px 14px;align-items:baseline}
+@media (max-width:640px){.ev-cal.ev-cal .cl-tm{text-align:left;padding:0 0 12px 14px;border-right:0}.ev-cal.ev-cal .cl-main{padding-bottom:2px}}
+.ev-cal.ev-cal .cl-ev:last-child{flex:1 0 auto}.ev-cal.ev-cal .cl-tm{padding-left:10px}
+@media (max-width:640px){.ev-cal.ev-cal .cl-tm{padding-left:34px}}
