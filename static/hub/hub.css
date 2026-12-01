@@ -1761,3 +1761,12 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 .cv-list .ag{display:block;max-width:880px}
 .cv-list .cl-m{margin:26px 0 2px;font:500 19px/24px var(--serif);color:var(--ink)}
 .cv-list .cl-m:first-child{margin-top:4px}
+
+/* Year view: a thin vertical line between month columns, centered in the gap (MW 2026-12-01) */
+.yr{--ycg:36px;column-gap:var(--ycg)}
+.yr > .ym{position:relative}
+.yr > .ym::before{content:"";position:absolute;top:0;bottom:-11px;left:calc(var(--ycg) / -2);border-left:1px solid var(--line);pointer-events:none}
+.yr > .ym:nth-child(4n+1)::before{display:none}
+@media (max-width:980px){.yr > .ym:nth-child(4n+1)::before{display:block}.yr > .ym:nth-child(3n+1)::before{display:none}}
+@media (max-width:640px){.yr{--ycg:14px}.yr > .ym:nth-child(3n+1)::before{display:block}.yr > .ym:nth-child(2n+1)::before{display:none}}
+@media (max-width:380px){.yr > .ym::before{display:none}}
