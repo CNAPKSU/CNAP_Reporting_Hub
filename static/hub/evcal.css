@@ -190,11 +190,17 @@
 .ev-cal.ev-cal .cl-date .d-wd{order:0;margin:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .ev-cal.ev-cal .cl-date .d-num{order:1;font:400 26px/30px var(--serif);color:var(--ink)}
 .ev-cal.ev-cal .cl-evs{display:flex;flex-direction:column;gap:14px}
-.ev-cal.ev-cal .cl-ev{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:16px;align-items:baseline;padding:0!important;border:0!important}
-.ev-cal.ev-cal .cl-tm{font-size:14px;line-height:23px;color:var(--ink-2);white-space:nowrap}
-.ev-cal.ev-cal .cl-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ev-cal.ev-cal .cl-ev{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:0!important;border:0!important}
+.ev-cal.ev-cal .cl-tm{font-size:14px;line-height:23px;color:var(--muted);white-space:nowrap}
+.ev-cal.ev-cal .cl-main{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:6px;min-width:0}
+.ev-cal.ev-cal .cl-main .kind{display:flex;align-items:center;height:23px}
+.ev-cal.ev-cal .cl-main .kind svg{width:8px;height:8px;fill:currentColor;stroke:currentColor}
+.ev-cal.ev-cal .cl-main .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ev-cal.ev-cal .cl-evs{gap:12px!important}
+.ev-cal.ev-cal .cl-day{border-top-color:var(--line)}
 .ev-cal.ev-cal .cl-ev b{font-size:16px;line-height:23px;font-weight:500;color:var(--ink)}
 .ev-cal.ev-cal .cl-meta{display:flex;align-items:center;gap:7px;font-size:14px;line-height:20px;color:var(--muted)}
 .ev-cal.ev-cal .cl-meta .kind{display:inline-flex}
 .ev-cal.ev-cal .cl-meta .kind svg{width:8px;height:8px;fill:currentColor;stroke:currentColor}
 @media (max-width:640px){.ev-cal.ev-cal .cl-day{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.ev-cal.ev-cal .cl-date .d-num{font-size:24px}.ev-cal.ev-cal .cl-ev{grid-template-columns:minmax(0,1fr)}.ev-cal.ev-cal .cl-tm{order:2;font-size:13.5px;line-height:20px;color:var(--muted)}}
+.ev-cal.ev-cal .cl-main b{grid-column:2}

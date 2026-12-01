@@ -83,10 +83,10 @@
       /* one column, with a month heading where the month changes (MW 2026-11-30) */
       if(d.slice(0,7)!==curM){curM=d.slice(0,7);h+='<h4 class="cl-m">'+MON[D.getMonth()]+' '+D.getFullYear()+'</h4>';}
       h+='<div class="cl-day"><div class="cl-date"><span class="d-wd">'+WD[D.getDay()].slice(0,3)+'</span><span class="d-num num">'+D.getDate()+'</span></div><div class="cl-evs">';}
-      /* Calmer list (MW 2026-12-01: "a lot of cog load"): each event a row with its time on the left, then the
-         title and a quiet kind line. A "Deadline:" prefix repeats the kind, so it is left out. */
+      /* Calmer list (MW 2026-12-01: "a lot of cog load"): each event a row with its time on the left, then its colored
+         marker and title. The marker's color and shape say the kind, as in the filters above. A "Deadline:" prefix repeats the kind, so it is left out. */
       var ttl=e[2]==='due'?e[3].replace(/^Deadline:\s*/i,''):e[3],tm=/^all day$/i.test(e[1])?'':e[1];
-      h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="cl-tm">'+(tm||'All day')+'</span><span class="cl-main"><b>'+ttl+'</b><span class="cl-meta"><span class="kind k-'+e[2]+'">'+mk(e[2])+'</span>'+KIND[e[2]]+(e[4]?', through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate():'')+'</span></span></a>';});
+      h+='<a class="cl-ev" href="'+(e[5]||'#cal-h')+'" data-ev="'+EV.indexOf(e)+'"><span class="cl-tm">'+(tm||'All day')+'</span><span class="cl-main"><span class="kind k-'+e[2]+'" title="'+KIND[e[2]]+'">'+mk(e[2])+'<span class="sr">'+KIND[e[2]]+': </span></span><b>'+ttl+(e[4]?' <span class="meta">through '+MON[dt(e[4]).getMonth()]+' '+dt(e[4]).getDate()+'</span>':'')+'</b></span></a>';});
     cv.innerHTML='<div class="ag">'+h+'</div></div></div>';}
   function year(){var Y0=MIN.getFullYear(),M0=MIN.getMonth();cmh.textContent='Academic year '+Y0+' to '+(Y0+1);var h='<div class="yr">';
     for(var k=0;k<12;k++){var y=Y0+Math.floor((M0+k)/12),m=(M0+k)%12,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
