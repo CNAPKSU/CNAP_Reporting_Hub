@@ -276,3 +276,85 @@ class HomeLinkCount(models.Model):
 
     def __str__(self):
         return f"{self.day} {self.key}: {self.count}"
+
+
+class PastFeedbackSession(TimestampedModel):
+    """What members wrote in one past session of a survey group, before the Hub (MW 2026-12-01: "Earlier feedback").
+    Themes describe roles, not people. Comments are verbatim and only admins see them. Themes drafted by Claude
+    stay hidden from members until an admin approves the session."""
+
+    class Source(models.TextChoices):
+        REPORT = "report", "From the report"
+        SITE_VISIT = "site_visit", "From the site-visit report"
+        DRAFTED = "drafted", "Drafted from comments"
+
+    group = models.CharField(max_length=40, help_text="Survey group, such as team_science.")
+    grant_year = models.PositiveSmallIntegerField()
+    year = models.PositiveSmallIntegerField()
+    month = models.PositiveSmallIntegerField(help_text="1 for January, 6 for June.")
+    respondents = models.PositiveSmallIntegerField(null=True, blank=True)
+    source = models.CharField(max_length=20, choices=Source.choices)
+    source_file = models.CharField(max_length=200, blank=True)
+    note = models.TextField(blank=True)
+    approved_at = models.DateTimeField(null=True, blank=True)
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        db_table = "past_feedback_sessions"
+        ordering = ["-year", "-month"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["group", "year", "month"], name="past_feedback_one_per_session"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.group} {self.year}-{self.month:02d}"
+
+    @property
+    def needs_check(self):
+        return self.source == self.Source.DRAFTED and not self.approved_at
+
+
+class PastFeedbackTheme(models.Model):
+    class Kind(models.TextChoices):
+        WELL = "well", "Working well"
+        SUGGESTION = "suggestion", "Suggestions"
+
+    class Topic(models.TextChoices):
+        ADMIN_CORE = "admin_core", "Administrative Core"
+        GRANT_WRITING = "grant_writing", "Grant writing"
+        COMMUNICATION = "communication", "Communication"
+        MEETINGS = "meetings", "Meetings and events"
+        REPORTING = "reporting", "Piestar and reporting"
+        FUNDING = "funding", "Funding"
+
+    session = models.ForeignKey(PastFeedbackSession, on_delete=models.CASCADE, related_name="themes")
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    topic = models.CharField(max_length=20, choices=Topic.choices)
+    text = models.TextField()
+    sort = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        db_table = "past_feedback_themes"
+        ordering = ["sort"]
+
+
+class PastFeedbackComment(models.Model):
+    class Prompt(models.TextChoices):
+        WELL = "well", "Functioning well"
+        CHANGES = "changes", "Changes"
+        OTHER = "other", "Additional comments"
+
+    session = models.ForeignKey(
+        PastFeedbackSession, on_delete=models.CASCADE, related_name="comments"
+    )
+    prompt = models.CharField(max_length=10, choices=Prompt.choices)
+    text = models.TextField()
+    sort = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        db_table = "past_feedback_comments"
+        ordering = ["sort"]
