@@ -77,8 +77,24 @@ def _period(label, grant_year, sequence):
 
 
 @transaction.atomic
+def _real(rows, path):
+    """Only CNAP's own numbers go on the site (MW 2026-12-01: made-up sample values for three surveys had been
+    loaded as history). A row whose source says it is fictional or a sample is refused."""
+    bad = [
+        r
+        for r in rows
+        if any(w in (r.get("source") or "").lower() for w in ("fictional", "sample"))
+    ]
+    if bad:
+        raise ValueError(
+            f"{Path(path).name} has {len(bad)} rows marked fictional or sample (first: {bad[0].get('form_code')}). "
+            "Only CNAP's own numbers can be imported."
+        )
+    return rows
+
+
 def import_file(path, actor=None):
-    rows = list(csv.DictReader(Path(path).open()))
+    rows = _real(list(csv.DictReader(Path(path).open())), path)
     snaps, n, kept = {}, 0, {}
     for r in rows:
         key = (int(r["grant_year"]), int(r["sequence"]))
@@ -146,7 +162,7 @@ def import_file(path, actor=None):
 def import_overall(path, actor=None):
     """Prior-year section overall means and SDs as printed in the site-visit reports ("Overall Means" rows).
     Only the reports' own overall SDs: they can't be rebuilt from item SDs without each period's n."""
-    rows = list(csv.DictReader(Path(path).open()))
+    rows = _real(list(csv.DictReader(Path(path).open())), path)
     n = 0
     for r in rows:
         period = _period(r["period"], int(r["grant_year"]), int(r["sequence"]))
