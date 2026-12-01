@@ -64,3 +64,13 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o
 <script>/* Mark the menu items for the page you're on and the sections above it in the breadcrumb (MW 2026-12-01) */
 document.addEventListener('DOMContentLoaded',function(){try{var here=location.pathname,up=[].map.call(document.querySelectorAll('nav.crumb a'),function(a){return a.pathname+a.hash;});
 [].forEach.call(document.querySelectorAll('.hdr .rb-p a'),function(a){var exact=a.pathname===here&&!a.hash;if(exact||up.indexOf(a.pathname+a.hash)>-1){a.classList.add('is-here');if(exact)a.setAttribute('aria-current','page');}});}catch(e){}});</script>
+<script>/* Lavender highlight everywhere (MW 2026-12-01): in a menu's "On this page" list, the section you're looking at is
+   highlighted too, and the highlight follows as you scroll. */
+document.addEventListener('DOMContentLoaded',function(){try{var here=location.pathname,
+L=[].filter.call(document.querySelectorAll('.hdr .rb-p a'),function(a){return a.pathname===here&&a.hash&&document.getElementById(a.hash.slice(1));});
+if(!L.length)return;var tgt=L.map(function(a){return document.getElementById(a.hash.slice(1));});
+function spy(){var cut=window.innerHeight*0.35,k=-1;tgt.forEach(function(t,i){if(t.getBoundingClientRect().top<=cut)k=i;});
+if(k<0&&location.hash){L.forEach(function(a,i){if(a.hash===location.hash)k=i;});}
+L.forEach(function(a,i){a.classList.toggle('is-here',i===k);if(i===k)a.setAttribute('aria-current','location');else if(a.getAttribute('aria-current')==='location')a.removeAttribute('aria-current');});}
+var q=0;window.addEventListener('scroll',function(){if(!q){q=1;requestAnimationFrame(function(){q=0;spy();});}},{passive:true});
+window.addEventListener('hashchange',spy);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.rb-b'))spy();});spy();}catch(e){}});</script>

@@ -1875,5 +1875,63 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 .cv-list .cl-m{margin:26px 0 2px;font:500 19px/24px var(--serif);color:var(--ink)}
 .cv-list .cl-m:first-child{margin-top:4px}
 
+/* Year view: a thin vertical line between month columns, centered in the gap (MW 2026-12-01) */
+.yr{--ycg:36px;column-gap:var(--ycg)}
+.yr > .ym{position:relative}
+.yr > .ym::before{content:"";position:absolute;top:0;bottom:-11px;left:calc(var(--ycg) / -2);border-left:1px solid var(--line);pointer-events:none}
+.yr > .ym:nth-child(4n+1)::before{display:none}
+@media (max-width:980px){.yr > .ym:nth-child(4n+1)::before{display:block}.yr > .ym:nth-child(3n+1)::before{display:none}}
+@media (max-width:640px){.yr{--ycg:14px}.yr > .ym:nth-child(3n+1)::before{display:block}.yr > .ym:nth-child(2n+1)::before{display:none}}
+@media (max-width:380px){.yr > .ym::before{display:none}}
 /* Toolkit links keep the same space between them when a link wraps to two lines (MW 2026-12-01: "not scrunched") */
 .tk-r a{display:block;min-height:0;padding:5px 0;line-height:22px}
+
+/* List view, calmer (MW 2026-12-01: "a lot of cog load"). A small date block, the title first, one quiet line
+   under it with the time and the kind, and space instead of lines between events on the same day. */
+.cl-day{grid-template-columns:52px minmax(0,1fr);column-gap:20px;padding:16px 0}
+.cl-date{align-items:center;padding-top:2px}
+.cl-date .d-wd{order:0;margin:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.cl-date .d-num{order:1;font:400 26px/30px var(--serif);color:var(--ink)}
+.cl-evs{display:flex;flex-direction:column;gap:14px}
+.cl-ev{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:0!important;border:0!important}
+.cl-tm{font-size:14px;line-height:23px;color:var(--muted);white-space:nowrap}
+.cl-main{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:6px;min-width:0}
+.cl-main .kind{display:flex;align-items:center;height:23px}
+.cl-main .kind svg{width:8px;height:8px;fill:currentColor;stroke:currentColor}
+.cl-main .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cl-evs{gap:12px!important}
+.cl-day{border-top-color:var(--line)}
+.cl-ev b{font-size:16px;line-height:23px;font-weight:500;color:var(--ink)}
+.cl-meta{display:flex;align-items:center;gap:7px;font-size:14px;line-height:20px;color:var(--muted)}
+.cl-meta .kind{display:inline-flex}
+.cl-meta .kind svg{width:8px;height:8px;fill:currentColor;stroke:currentColor}
+@media (max-width:640px){.cl-day{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.cl-date .d-num{font-size:24px}.cl-ev{grid-template-columns:minmax(0,1fr)}.cl-tm{order:2;font-size:13.5px;line-height:20px;color:var(--muted)}}
+.cl-main b{grid-column:2}
+/* List view, round 3 (MW 2026-12-01: "right justify the time", "more vertical and horizontal dividing lines").
+   Times sit flush right against a thin vertical line, and a hairline separates events on the same day. */
+.cl-day{padding:0;align-items:stretch}
+.cl-date{padding:14px 0}
+.cl-evs{gap:0!important;border-left:1px solid var(--line)}
+.cl-ev{align-items:stretch;column-gap:0}
+.cl-ev + .cl-ev{border-top:1px solid var(--line-2,var(--line))!important;border-top-color:color-mix(in srgb,var(--line) 70%,transparent)!important}
+.cl-tm{text-align:right;padding:14px 14px 14px 0;border-right:1px solid var(--line)}
+.cl-main{padding:14px 0 14px 14px;align-items:baseline}
+@media (max-width:640px){.cl-tm{text-align:left;padding:0 0 12px 14px;border-right:0}.cl-main{padding-bottom:2px}}
+.cl-ev:last-child{flex:1 0 auto}.cl-tm{padding-left:10px}
+@media (max-width:640px){.cl-tm{padding-left:34px}}
+.cl-tm{text-align:center;padding-left:14px}@media (max-width:640px){.cl-tm{text-align:left;padding-left:34px}}
+/* everything centered up and down as well (MW 2026-12-01) */
+.cl-date{justify-content:center}
+.cl-tm{display:flex;align-items:center;justify-content:center}
+.cl-main{align-content:center;align-items:center}
+@media (max-width:640px){.cl-tm{display:block}}
+/* Year view: each day shows its kinds' own markers, matching the key, instead of one purple dot (MW 2026-12-01) */
+.ym-d.has::after{display:none}
+.ym-mk{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;pointer-events:none}
+.ym-mk svg{width:6px;height:6px;fill:currentColor;stroke:currentColor}
+/* Year view markers, round 2: a little larger so the shapes read, the same height on every day, and today's
+   circle smaller and higher so its markers never touch it */
+.ym-d{height:42px;padding-bottom:12px}
+.ym-mk{bottom:3px;gap:3px}
+.ym-mk svg{width:7px;height:7px}
+.ym-d.today::before{top:1px;width:28px;height:28px;margin-left:-14px}
