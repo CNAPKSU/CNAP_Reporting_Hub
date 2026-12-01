@@ -1,0 +1,6 @@
+{% load static %}{% if request.viewing_as %}{# MW 2026-12-01: shown on every page while an admin views the site as a member #}
+<link rel="stylesheet" href="{% static 'css/viewas.css' %}">
+<div class="viewas" role="status"><div class="viewas-in">
+  <p><b>You’re viewing the site as {{ request.viewing_as.person }}.</b> <span>Read-only: nothing you do here changes anything.</span></p>
+  <form method="post" action="{% url 'view_as_stop' %}">{% csrf_token %}<button type="submit">Stop viewing as {{ request.viewing_as.person.first_name }}</button></form>
+</div></div>{% endif %}

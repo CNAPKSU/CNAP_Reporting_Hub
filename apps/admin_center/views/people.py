@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.accounts import access
+from apps.accounts import access, viewas
 from apps.audit.models import AuditLog, record_event
 from apps.people import services
 from apps.people.models import Core, Person, PersonEmail, PersonRelationship, Project
@@ -145,6 +145,7 @@ def person(request, pk):
         "external": services.is_external(p),
         "on_roster": services.is_on_roster(p),
         "user_account": getattr(p, "user", None),
+        "can_view_as": bool(getattr(p, "user", None)) and viewas.may_view_as(request.user, p.user),
         "assignments": p.assignments.select_related(
             "form_definition", "reporting_period", "project", "core"
         ).order_by("-reporting_period__display_order")[:30]

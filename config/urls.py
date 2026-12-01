@@ -4,6 +4,7 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
+from apps.accounts import viewas
 from apps.accounts import views as account_views
 from apps.events import views as event_views
 from apps.portal import roster_views
@@ -32,6 +33,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("roster-check/<str:token>/", roster_views.roster_check, name="roster_check"),
     path("accounts/login/", account_views.LoginView.as_view(), name="login"),
+    path("view-as/<int:user_pk>/", viewas.start, name="view_as_start"),
+    path("view-as/stop/", viewas.stop, name="view_as_stop"),
     path("accounts/link/", account_views.link_request, name="link_request"),
     path("accounts/request-access/", account_views.request_access, name="request_access"),
     path("accounts/link/<str:token>/", account_views.link_login, name="link_login"),

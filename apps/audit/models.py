@@ -28,6 +28,8 @@ class AuditLog(models.Model):
         EXPORT = "export", "Export produced"
         SNAPSHOT = "snapshot", "Reporting snapshot generated or finalized"
         LOGIN = "login", "Login"
+        VIEW_AS_START = "view_as_start", "Started viewing the site as this person"
+        VIEW_AS_STOP = "view_as_stop", "Stopped viewing the site as this person"
 
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"

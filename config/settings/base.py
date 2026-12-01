@@ -67,6 +67,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "apps.accounts.middleware.LinkSessionGuard",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.accounts.viewas.ViewAs",  # admins viewing the site as a member, read-only (MW 2026-12-01)
     "apps.common.prototype.AdminSkin",  # Batch 3: off unless UI_PROTOTYPE is on
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]

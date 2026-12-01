@@ -1,5 +1,6 @@
 {% load static %}{# The Member Hub header, shared by the homepage and the pages built in its design (MW 2026-11-14). Pass active. #}
 <header class="hdr">
+  {% include "hub/_viewas.html" %}
   <div class="wrap">
     <a class="brand" href="{% url 'home' %}"><img class="brand-mark" src="{% static 'img/cnap-mark.png' %}" width="36" height="36" alt=""><span><b>{{ platform_name }}</b><small>Kansas State University</small></span></a>
     {# MW 2026-11-15, approved build: the prototype ribbon. Menus list only pages the app has. Research, Events, and Community have their own pages (MW 2026-11-25). Each menu lists its page's sections, and Resources lists the cores and guides (MW 2026-11-27). #}
