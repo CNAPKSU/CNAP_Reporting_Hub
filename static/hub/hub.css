@@ -1935,3 +1935,12 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 .ym-mk{bottom:3px;gap:3px}
 .ym-mk svg{width:7px;height:7px}
 .ym-d.today::before{top:1px;width:28px;height:28px;margin-left:-14px}
+
+/* Year view, round 3 (MW 2026-12-01): every number on one straight line, its markers just under it, the same gap
+   down to the next row, and today's purple circle around both the number and its markers */
+.ym-d,.ym-d.today{display:block;height:42px;padding:0 0 14px;font:400 13px/16px var(--sans);font-variant-numeric:tabular-nums;text-align:center}
+.ym-d.has{font-weight:600}
+.ym-mk{top:25px;bottom:auto}
+.ym-d.today .ym-mk{bottom:auto}
+.ym-d.today::before{top:2px;width:34px;height:34px;margin-left:-17px}
+.ym-d.today .ym-mk svg{fill:#fff;stroke:#fff}
