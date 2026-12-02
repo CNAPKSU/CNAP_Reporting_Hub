@@ -247,3 +247,12 @@
 .ev-mode{margin-bottom:0!important}
 .ev-fa-cal{margin:14px 0 0;font-size:14.5px;line-height:22px;color:var(--muted)}
 .ev-fa-cal a{color:var(--purple-ink,#3c1d66);font-weight:600;text-decoration:underline;text-decoration-color:rgba(81,40,136,.35);text-underline-offset:3px}
+
+/* Year view, round 3 (MW 2026-12-01): every number on one straight line, its markers just under it, the same gap
+   down to the next row, and today's purple circle around both the number and its markers */
+.ev-cal.ev-cal .ym-d,.ev-cal.ev-cal .ym-d.today{display:block;height:42px;padding:0 0 14px;font:400 13px/16px var(--sans);font-variant-numeric:tabular-nums;text-align:center}
+.ev-cal.ev-cal .ym-d.has{font-weight:600}
+.ev-cal.ev-cal .ym-mk{top:25px;bottom:auto}
+.ev-cal.ev-cal .ym-d.today .ym-mk{bottom:auto}
+.ev-cal.ev-cal .ym-d.today::before{top:2px;width:34px;height:34px;margin-left:-17px}
+.ev-cal.ev-cal .ym-d.today .ym-mk svg{fill:#fff;stroke:#fff}
