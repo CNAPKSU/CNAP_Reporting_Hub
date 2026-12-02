@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from apps.analytics.historical import import_file, import_overall
+from apps.analytics.past_feedback import import_all as import_feedback
 
 
 class Command(BaseCommand):
@@ -21,6 +22,7 @@ class Command(BaseCommand):
         overall = settings.BASE_DIR / "fixtures" / "historical" / "overall_y6_y9.csv"
         if overall.exists():
             self.stdout.write(f"{import_overall(overall)} section overall means/SDs.")
+        self.stdout.write(f"{import_feedback()} sessions of earlier written feedback.")
         self.stdout.write(
             self.style.SUCCESS(f"{n} item means across {periods} periods are in place.")
         )

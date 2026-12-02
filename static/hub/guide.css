@@ -3144,15 +3144,17 @@ dialog.fbk .fbk-proto{margin:0!important}
   .year .evs{margin-top:14px}
 }
 
-/* Guide hero (MW 2026-12-01: "align this with seven steps"): the mentor card sits beside the Seven steps box, its
-   top and bottom lined up with the box's */
+/* Guide hero (MW 2026-12-01: "align this with seven steps", then "the white space is all a mess"). The intro runs
+   and the steps box fill the left column. The person card sits off to the right and runs from the top of the title
+   to the bottom of the steps box (MW 2026-12-01: "spans the height of the mentoring and bottom of the five steps"). */
 @media (min-width:981px){
-  .open-g{row-gap:0!important;align-items:start}
-  .open-g > div:first-child{display:contents}
-  .open-g > div:first-child > *{grid-column:1}
-  .open-g > div:first-child > .hs{grid-row:4;max-width:none;width:100%;align-self:stretch;margin-top:28px}
-  .open-g > .who{grid-column:2;grid-row:4;align-self:stretch!important;margin-top:28px}
+  .open-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px;row-gap:28px;align-items:start}
+  .open-g > .open-i{grid-column:1}
+  .open-g > .hs{grid-column:1;margin-top:0;max-width:520px;width:100%}
+  .open-g > .who{grid-column:2;grid-row:1 / span 2;margin-top:0!important;align-self:stretch!important;justify-self:end;width:min(100%,440px)}
 }
+@media (max-width:980px){.open-g > .hs{margin-top:0}}
+
 
 /* Photo viewer (MW 2026-12-01) */
 .pv{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(14,12,18,.94)}
@@ -3215,3 +3217,15 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* Share an achievement: the reporting reminder (MW 2026-12-01) */
 .cm-rep{margin-top:8px!important;padding:10px 12px;border-radius:8px;background:#fbf5ea;color:#5a4320}
 .cm-rep a{color:var(--purple-ink);font-weight:600}
+
+/* Guides at half screen (MW 2026-12-01: "who to ask is awkwardly down here"): Who to ask moves to the top of the
+   guide as one row of circles, instead of falling below the last step */
+@media (min-width:981px) and (max-width:1280px){
+  .guide .wrap>.rail{grid-row:1;grid-column:1/-1;width:auto;justify-self:start;margin-bottom:8px;position:static}
+  .guide .wrap>.steps,.guide .wrap>.spine{grid-row:2}
+  .guide .wrap>.rail .ask{width:auto;flex-direction:row;align-items:center;gap:14px;padding:8px 16px 8px 18px;border-radius:999px}
+  .guide .wrap>.rail .ask h2{margin:0!important;white-space:nowrap!important;max-width:none!important}
+  .guide .wrap>.rail .ask .pp-row{flex-direction:row}
+  .guide .wrap>.rail .ask .pp-it + .pp-it:last-child{padding-top:0;border-top:0;padding-left:10px;border-left:1px solid var(--line)}
+  .guide .wrap>.rail .ask .pp-p{top:calc(100% + 10px);left:0;right:auto}
+}

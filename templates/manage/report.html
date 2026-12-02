@@ -43,6 +43,7 @@
 <div class="panel rollsec">
   <h2 class="sectionhead">Qualitative data</h2>
   <p class="subttl">Themes</p>
+  {% with g=fd.code|earlier_group %}{% if g %}<p class="small"><a href="{% url 'portal:earlier_feedback' g %}">Earlier feedback</a>: what members wrote in past sessions, before the Hub.</p>{% endif %}{% endwith %}
   {% if is_core_survey %}<p><a href="{% url 'manage:core_report' period.short_label fd.code %}">Core report for the {{ fd.about_core.name }} directors</a>{% if core_report.released_at %} (released {{ core_report.released_at|date:"F j" }}){% endif %}</p>{% endif %}
   {% if can_edit_themes %}
     <form method="post" action="{% url 'manage:save_themes' period.short_label fd.code %}">{% csrf_token %}
