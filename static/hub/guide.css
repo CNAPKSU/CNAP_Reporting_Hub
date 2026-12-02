@@ -3214,6 +3214,10 @@ dialog.fbk .fbk-proto{margin:0!important}
 }
 .sv-page .sv-askf > *{padding-right:0!important;margin-left:0;margin-right:0}
 
+/* Share an achievement: the reporting reminder (MW 2026-12-01) */
+.cm-rep{margin-top:8px!important;padding:10px 12px;border-radius:8px;background:#fbf5ea;color:#5a4320}
+.cm-rep a{color:var(--purple-ink);font-weight:600}
+
 /* Guides at half screen (MW 2026-12-01: "who to ask is awkwardly down here"): Who to ask moves to the top of the
    guide as one row of circles, instead of falling below the last step */
 @media (min-width:981px) and (max-width:1280px){
