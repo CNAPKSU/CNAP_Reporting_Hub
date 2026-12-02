@@ -406,7 +406,7 @@ def guide_year(today):
     }
 
 
-def your_week(today, rep, center, picked, ns, cal):
+def your_week(today, rep, center, picked, ns, cal, first_month=None):
     """The "Your week" cards on Home, most urgent first (MW 2026-12-01, as in the Member Hub design).
 
     Each card gets an order: the number of days until it is due or happens, so the soonest comes first, left to
@@ -444,6 +444,10 @@ def your_week(today, rep, center, picked, ns, cal):
                 "day_words": _wmd(day),
             }
             order["ev"] = (day - today).days
+    # A new project leader's first months (MW 2026-12-01): "Your first month" lives on the Project leader guide,
+    # and this card brings them to it. first_month is the number of days since their award started.
+    if first_month is not None:
+        order["first"] = max(0, 30 - first_month)
     # Still fewer than three (MW 2026-12-01: "weren't you going to add a third item"): the next deadline on the
     # calendar, then the profile's research interests, which the CNAP team uses to pick funding and speakers.
     due_next = None
@@ -493,7 +497,15 @@ def build(request):
     roles = role_lines(person, rels)
     if not roles and is_admin:
         roles = [access.admin_label(user)]
-    week = your_week(today, rep, center_reporting() if is_admin else None, picked, ns, cal)
+    starts = [
+        r.effective_from
+        for r in rels
+        if r.relationship_type.code in LED_CODES and 0 <= (today - r.effective_from).days <= 120
+    ]
+    first_month = (today - max(starts)).days if starts else None
+    week = your_week(
+        today, rep, center_reporting() if is_admin else None, picked, ns, cal, first_month
+    )
     return {
         **week,
         "person": person,

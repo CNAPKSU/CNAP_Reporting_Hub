@@ -78,7 +78,12 @@
           <h3><a href="{{ due_next.url|default:'#cal-h' }}">{{ due_next.title }}</a></h3>
           <div class="body"><p>Due {{ due_next.day_words }}.</p></div>
           <div class="act"><a class="btn" href="{{ due_next.url|default:'#cal-h' }}">See the details</a></div>
-        </article>{% elif k == "interests" %}<article class="bi" role="listitem">
+        </article>{% elif k == "first" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Your first month</span>
+          <h3><a href="{% url 'portal:hub_mentee' %}#first-month">Six conversations to have this month</a></h3>
+          <div class="body"><p>Your onboarding meeting, your mentor, the CNAP office, and the cores. <span data-ff-home>0</span> of 6 done.</p></div>
+          <div class="act"><a class="btn" href="{% url 'portal:hub_mentee' %}#first-month">Open your checklist</a></div>
+        <script>try{var c=0;for(var i=1;i<=6;i++)if(localStorage.getItem("ff"+i)==="1")c++;document.querySelector("[data-ff-home]").textContent=c;}catch(e){}</script></article>{% elif k == "interests" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>Help us pick for you</span>
           <h3><a href="{% url 'portal:profile' %}">Check your research interests</a></h3>
           <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. It takes two minutes.</p></div>
