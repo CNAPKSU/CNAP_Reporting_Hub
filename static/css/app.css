@@ -2123,3 +2123,6 @@ dialog.fbk .fbk-proto{margin:0!important}
 .fm-pick { display: grid; gap: 12px; max-width: 640px; margin-top: 14px; }
 .fm-pick label { display: grid; gap: 6px; }
 .fm-pick select, .fm-pick textarea { width: 100%; }
+
+/* Sign-in photo: the whole picture, never cropped (MW 2026-12-01) */
+.signin-photo img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}

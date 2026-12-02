@@ -170,4 +170,11 @@
 .hdr .hn-app .rb-secs .rb-g.g3{grid-area:c;border-top:1px solid var(--line);margin-right:6px;padding-top:8px}
 .hdr .hn-app .rb-secs .rb-gl{margin:6px 12px 2px;font-size:11.5px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .hdr .hn-app .rb-secs .rb-g .rb-s{padding-top:7px;padding-bottom:7px}
+.hdr .wrap{max-width:none!important;padding-left:max(24px,3vw)!important;padding-right:max(24px,3vw)!important}
+.hdr .hn-app .rb-b,.hdr .hn-app > a,.hdr .tools a,.hdr .mywork{font-size:13px!important;white-space:nowrap}
+.hdr .hn-app .rb-b,.hdr .hn-app > a{padding:0 10px!important}
+.hdr .hn-app .rb-b::after,.hdr .hn-app > a::after{left:10px;right:10px}
+.hdr .brand b,.hdr .brand strong{white-space:nowrap}
+.hdr .hn-app .rb-secs .rb-top2{position:relative;margin-top:17px}
+.hdr .hn-app .rb-secs .rb-top2::before{content:"";position:absolute;left:12px;right:12px;top:-9px;border-top:1px solid var(--line)}
 html body .hdr .brand{padding:0!important;margin:0;border:0!important;font:inherit!important;letter-spacing:normal!important;color:inherit}html body .hdr .brand small{margin:0!important;font-family:inherit!important;font-weight:400!important;opacity:1}html body .hdr .avatar{width:34px!important;height:34px!important;padding:1px 6px!important;font:600 12px/12px var(--sans)!important;letter-spacing:.24px!important}
