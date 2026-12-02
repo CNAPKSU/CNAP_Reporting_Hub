@@ -2456,3 +2456,7 @@ body.proto .si{align-items:center!important}
 /* The "i" sits right after its label's words (MW 2026-12-01) */
 body.proto .lab-i{display:inline-flex;align-items:center;gap:6px}
 body.proto .lab-i .whyq{margin:0}
+
+/* Sign-in: the photo and the sign-in box split the page down the middle, each half the same width, the gap on the
+   center line (MW 2026-12-02) */
+@media (min-width: 761px) { body.proto .si:not(.si-solo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)!important; } }
