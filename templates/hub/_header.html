@@ -61,9 +61,14 @@ its.forEach(function(it){var b=it.querySelector('.rb-b'),p=it.querySelector('.rb
 document.addEventListener('click',function(e){if(!e.target.closest('.hn-app .rb-it')||e.target.closest('.hn-app .rb-p a'))shut();});
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=document.querySelector('.hn-app .rb-b[aria-expanded="true"]');shut();if(o)o.focus();});})();
 </script>
-<script>/* Mark the menu items for the page you're on and the sections above it in the breadcrumb (MW 2026-12-01) */
+<script>/* Mark the menu item for the page you're on (MW 2026-12-01) */
 document.addEventListener('DOMContentLoaded',function(){try{var here=location.pathname,up=[].map.call(document.querySelectorAll('nav.crumb a'),function(a){return a.pathname+a.hash;});
-[].forEach.call(document.querySelectorAll('.hdr .rb-p a'),function(a){var exact=a.pathname===here&&!a.hash;if(exact||up.indexOf(a.pathname+a.hash)>-1){a.classList.add('is-here');if(exact)a.setAttribute('aria-current','page');}});}catch(e){}});</script>
+/* one highlight per menu (MW 2026-12-01: "why are two sections highlighted"): the page itself when the menu lists
+   it, otherwise the nearest section above it in the breadcrumb */
+[].forEach.call(document.querySelectorAll('.hdr .rb-p'),function(p){var as=[].slice.call(p.querySelectorAll('a')),
+ex=as.filter(function(a){return a.pathname===here&&!a.hash;});
+if(ex.length){ex[0].classList.add('is-here');ex[0].setAttribute('aria-current','page');return;}
+for(var j=up.length-1;j>=0;j--){var hit=as.filter(function(a){return a.pathname+a.hash===up[j];});if(hit.length){hit[0].classList.add('is-here');return;}}});}catch(e){}});</script>
 <script>/* Lavender highlight everywhere (MW 2026-12-01): in a menu's "On this page" list, the section you're looking at is
    highlighted too, and the highlight follows as you scroll. */
 document.addEventListener('DOMContentLoaded',function(){try{var here=location.pathname,
