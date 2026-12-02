@@ -3144,6 +3144,32 @@ dialog.fbk .fbk-proto{margin:0!important}
   .year .evs{margin-top:14px}
 }
 
+/* Photo viewer (MW 2026-12-01) */
+.pv{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(14,12,18,.94)}
+.pv[hidden]{display:none}
+.pv-f{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100vh;padding:48px 0 24px}
+.pv-f img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:4px}
+.pv-f figcaption{display:flex;gap:16px;font:400 14.5px/21px var(--sans,system-ui);color:#e9e5ee}
+.pv-n{color:#b4adbd;white-space:nowrap}
+.pv button{width:52px;height:52px;margin:auto;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:300 34px/1 var(--sans,system-ui);cursor:pointer}
+.pv button:hover,.pv button:focus-visible{background:rgba(255,255,255,.24);outline:none}
+.pv-x{position:absolute;top:14px;right:14px;margin:0!important;width:44px!important;height:44px!important;font-size:28px!important}
+@media (max-width:640px){.pv{grid-template-columns:44px minmax(0,1fr) 44px}.pv button{width:40px;height:40px;font-size:28px}}
+
+/* Gallery: the big photograph's top lines up with the small ones (MW 2026-12-01). The hero's .pg-lead paragraph
+   rule was giving the big tile a top margin. */
+.pg-grid .pg-lead{margin:0;aspect-ratio:auto}
+
+/* Jump to, at half screen and smaller (MW 2026-12-01: "does not look good when pushed to half screen"): the label
+   on its own line, then one row per day, with the day in a fixed column so the chips line up */
+@media (max-width:1100px){
+  .pg-jumpbar .wrap{display:block}
+  .pg-jl{border-right:0!important;padding:0!important;margin:0 0 10px!important;width:auto}
+  .pg-jumpbar .pg-jump{display:grid;gap:10px}
+  .pg-jd{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}
+  .pg-jd + .pg-jd{padding-left:0!important;border-left:0!important;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--purple) 18%,transparent)}
+}
+
 /* NeuroSync title never breaks inside the word (MW 2026-12-01: "half page issue") */
 .ns-hg h1{overflow-wrap:normal;word-break:keep-all;hyphens:none}
 @media (max-width:1180px){.ns-hg h1{font-size:clamp(44px,6.2vw,80px)}}
