@@ -406,7 +406,7 @@ def guide_year(today):
     }
 
 
-def your_week(today, rep, center, picked, ns, cal):
+def your_week(today, rep, center, picked, ns, cal, first_month=None):
     """The "Your week" cards on Home, most urgent first (MW 2026-12-01, as in the Member Hub design).
 
     Each card gets an order: the number of days until it is due or happens, so the soonest comes first, left to
@@ -444,6 +444,28 @@ def your_week(today, rep, center, picked, ns, cal):
                 "day_words": _wmd(day),
             }
             order["ev"] = (day - today).days
+    # A new project leader's first months (MW 2026-12-01): "Your first month" lives on the Project leader guide,
+    # and this card brings them to it. first_month is the number of days since their award started.
+    if first_month is not None:
+        order["first"] = max(0, 30 - first_month)
+    # Still fewer than three (MW 2026-12-01: "weren't you going to add a third item"): the next deadline on the
+    # calendar, then the profile's research interests, which the CNAP team uses to pick funding and speakers.
+    due_next = None
+    if len(order) < 3:
+        t = today.isoformat()
+        row = next(
+            (x for x in cal["data"]["events"] if x[2] == "due" and x[0] >= t),
+            None,
+        )
+        if row:
+            day = date.fromisoformat(row[0])
+            title = row[3]
+            if title.lower().startswith("deadline:"):
+                title = title.split(":", 1)[1].strip()
+            due_next = {"title": title, "url": row[5], "day_words": _wmd(day)}
+            order["due"] = (day - today).days
+    if len(order) < 3:
+        order["interests"] = 1000
     # ties keep the listed order; the intro column always comes first (the template draws it before these)
     keys = sorted(order, key=lambda k: order[k])
     return {
@@ -453,6 +475,7 @@ def your_week(today, rep, center, picked, ns, cal):
         "ns_soon": ns_soon,
         "ns_card": ns_card,
         "ev_next": ev_next,
+        "due_next": due_next,
         "wk": keys,
     }
 
@@ -474,7 +497,15 @@ def build(request):
     roles = role_lines(person, rels)
     if not roles and is_admin:
         roles = [access.admin_label(user)]
-    week = your_week(today, rep, center_reporting() if is_admin else None, picked, ns, cal)
+    starts = [
+        r.effective_from
+        for r in rels
+        if r.relationship_type.code in LED_CODES and 0 <= (today - r.effective_from).days <= 120
+    ]
+    first_month = (today - max(starts)).days if starts else None
+    week = your_week(
+        today, rep, center_reporting() if is_admin else None, picked, ns, cal, first_month
+    )
     return {
         **week,
         "person": person,

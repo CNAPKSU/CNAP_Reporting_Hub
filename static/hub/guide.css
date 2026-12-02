@@ -3143,3 +3143,71 @@ dialog.fbk .fbk-proto{margin:0!important}
   .year .rib{margin-top:66px}
   .year .evs{margin-top:14px}
 }
+
+/* Guide hero (MW 2026-12-01: "align this with seven steps"): the mentor card sits beside the Seven steps box, its
+   top and bottom lined up with the box's */
+@media (min-width:981px){
+  .open-g{row-gap:0!important;align-items:start}
+  .open-g > div:first-child{display:contents}
+  .open-g > div:first-child > *{grid-column:1}
+  .open-g > div:first-child > .hs{grid-row:4;max-width:none;width:100%;align-self:stretch;margin-top:28px}
+  .open-g > .who{grid-column:2;grid-row:4;align-self:stretch!important;margin-top:28px}
+}
+
+/* Photo viewer (MW 2026-12-01) */
+.pv{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(14,12,18,.94)}
+.pv[hidden]{display:none}
+.pv-f{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100vh;padding:48px 0 24px}
+.pv-f img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:4px}
+.pv-f figcaption{display:flex;gap:16px;font:400 14.5px/21px var(--sans,system-ui);color:#e9e5ee}
+.pv-n{color:#b4adbd;white-space:nowrap}
+.pv button{width:52px;height:52px;margin:auto;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:300 34px/1 var(--sans,system-ui);cursor:pointer}
+.pv button:hover,.pv button:focus-visible{background:rgba(255,255,255,.24);outline:none}
+.pv-x{position:absolute;top:14px;right:14px;margin:0!important;width:44px!important;height:44px!important;font-size:28px!important}
+@media (max-width:640px){.pv{grid-template-columns:44px minmax(0,1fr) 44px}.pv button{width:40px;height:40px;font-size:28px}}
+
+/* Gallery: the big photograph's top lines up with the small ones (MW 2026-12-01). The hero's .pg-lead paragraph
+   rule was giving the big tile a top margin. */
+.pg-grid .pg-lead{margin:0;aspect-ratio:auto}
+
+/* Jump to, at half screen and smaller (MW 2026-12-01: "does not look good when pushed to half screen"): the label
+   on its own line, then one row per day, with the day in a fixed column so the chips line up */
+@media (max-width:1100px){
+  .pg-jumpbar .wrap{display:block}
+  .pg-jl{border-right:0!important;padding:0!important;margin:0 0 10px!important;width:auto}
+  .pg-jumpbar .pg-jump{display:grid;gap:10px}
+  .pg-jd{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px}
+  .pg-jd + .pg-jd{padding-left:0!important;border-left:0!important;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--purple) 18%,transparent)}
+}
+
+/* NeuroSync title never breaks inside the word (MW 2026-12-01: "half page issue") */
+.ns-hg h1{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+@media (max-width:1180px){.ns-hg h1{font-size:clamp(44px,6.2vw,80px)}}
+
+/* Your first month, on the Project leader guide (MW 2026-12-01) */
+.ff-band{padding:48px 0 8px}
+.ff-band .step.cs{margin:0}
+.ff-band h2{font:400 32px/38px var(--serif);margin:0 0 6px}
+
+/* Your profile, private rows: the lavender band sits inside the card with room on both sides, instead of bleeding
+   to the card's edges with the words against them (MW 2026-12-01) */
+.pz-priv{margin:0!important;padding-inline:16px!important}
+.pz-privs{border-radius:10px;background:linear-gradient(90deg,#f6f1fc 0%,#fbf9fd 100%)}
+.pz-privs .pz-priv{background:none}
+
+/* Group photographs: "Everyone" is a plain card like the rest, not lavender (MW 2026-12-01) */
+.sv-photos li:first-child{background:var(--paper);border-color:var(--line);color:inherit}
+
+/* Site Visit "Who to ask" (MW 2026-12-01: "shucks"): it had shrunk to a 36px strip with the heading on three lines.
+   Where the margin has room it now matches the guides' rail, and elsewhere it keeps a two-line heading. */
+@media (min-width:1100px){
+  .sv-page .sv-askf{width:56px;padding:12px 3px;border-radius:28px;background:var(--surface,#fff);box-shadow:0 1px 2px rgba(29,27,33,.05),0 10px 24px -14px rgba(29,27,33,.25)}
+  .sv-page .sv-askf h2{font-size:10px;line-height:13px;color:var(--ink-2);max-width:46px}
+  .sv-page .sv-askf .pp-i{width:34px;height:34px;font-size:12px}
+}
+@media (min-width:1500px){
+  .sv-page .sv-askf{width:68px;padding:14px 0;border-radius:12px;right:max(8px,calc((100vw - 1400px) / 2 - 76px))!important;gap:10px}
+  .sv-page .sv-askf h2{font:600 13px/16px var(--sans);color:var(--ink)}
+  .sv-page .sv-askf .pp-i{width:44px;height:44px;font-size:15px}
+}
+.sv-page .sv-askf > *{padding-right:0!important;margin-left:0;margin-right:0}
