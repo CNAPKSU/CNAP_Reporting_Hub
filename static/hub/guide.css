@@ -3188,3 +3188,20 @@ dialog.fbk .fbk-proto{margin:0!important}
 .ff-band{padding:48px 0 8px}
 .ff-band .step.cs{margin:0}
 .ff-band h2{font:400 32px/38px var(--serif);margin:0 0 6px}
+
+/* Group photographs: "Everyone" is a plain card like the rest, not lavender (MW 2026-12-01) */
+.sv-photos li:first-child{background:var(--paper);border-color:var(--line);color:inherit}
+
+/* Site Visit "Who to ask" (MW 2026-12-01: "shucks"): it had shrunk to a 36px strip with the heading on three lines.
+   Where the margin has room it now matches the guides' rail, and elsewhere it keeps a two-line heading. */
+@media (min-width:1100px){
+  .sv-page .sv-askf{width:56px;padding:12px 3px;border-radius:28px;background:var(--surface,#fff);box-shadow:0 1px 2px rgba(29,27,33,.05),0 10px 24px -14px rgba(29,27,33,.25)}
+  .sv-page .sv-askf h2{font-size:10px;line-height:13px;color:var(--ink-2);max-width:46px}
+  .sv-page .sv-askf .pp-i{width:34px;height:34px;font-size:12px}
+}
+@media (min-width:1500px){
+  .sv-page .sv-askf{width:68px;padding:14px 0;border-radius:12px;right:max(8px,calc((100vw - 1400px) / 2 - 76px))!important;gap:10px}
+  .sv-page .sv-askf h2{font:600 13px/16px var(--sans);color:var(--ink)}
+  .sv-page .sv-askf .pp-i{width:44px;height:44px;font-size:15px}
+}
+.sv-page .sv-askf > *{padding-right:0!important;margin-left:0;margin-right:0}

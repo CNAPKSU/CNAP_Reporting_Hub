@@ -2446,3 +2446,9 @@ body.proto .px-callout:not(:has(> svg)):not(:has(> .px-callout-i)) { margin-left
 /* Sign-in cards: the label's dot starts in line with the heading below, not hanging in the margin
    (MW 2026-12-01: "I like the dot in line with the start of the below sentence. at least here"). */
 body.proto .si-card > .px-eyebrow::before { margin-left: 0; }
+
+/* Sign-in photo: always the whole picture, at its own shape, never cropped to fit (MW 2026-12-01: "small enough
+   to show the whole group") */
+body.proto .si-photo, body.proto .si-photo img{height:auto!important;max-height:none!important}
+body.proto .si-photo img{aspect-ratio:auto!important;object-fit:contain!important}
+body.proto .si{align-items:center!important}
