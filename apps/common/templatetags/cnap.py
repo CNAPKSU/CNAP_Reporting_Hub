@@ -715,3 +715,11 @@ def hub_header(context):
         return mark_safe(render_to_string("hub/_header.html", ctx, request=request))
     except Exception:  # a person without a profile, or anything else: the page still loads
         return ""
+
+
+@register.filter
+def earlier_group(code):
+    """The Earlier feedback group for a form code, such as team_science for ts_synergy (MW 2026-12-01)."""
+    from apps.analytics.past_feedback import group_for_form
+
+    return group_for_form(code) or ""

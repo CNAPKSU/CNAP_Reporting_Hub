@@ -1,0 +1,749 @@
+{
+ "group": "team_science",
+ "sessions": [
+  {
+   "grant_year": 6,
+   "year": 2023,
+   "month": 1,
+   "respondents": 8,
+   "source": "drafted",
+   "source_file": "Team Science User Survey Data - Y6.1 2022 - 2023.xlsx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "The grant writing program works well, including feedback on proposals, co-writing, and help from a graphic artist.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "well",
+     "text": "Financial management and the Administrative Core are strengths.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "Communication is good, and members can tell the staff care.",
+     "topic": "communication"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Make Piestar easier to use, and stop asking for reports on finished projects.",
+     "topic": "reporting"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Cut back the amount of reporting.",
+     "topic": "reporting"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Keep a graphic artist available for proposals.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Introduce the Administrative Core team to members.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Set expectations that fit what the Center's budget and staff can provide.",
+     "topic": "admin_core"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "The grant writing program is working well. Financial management continues to be a strength. Planned core facility upgrades are exciting."
+    },
+    {
+     "prompt": "changes",
+     "text": "Piestar is getting better, but still could be easier to use."
+    },
+    {
+     "prompt": "other",
+     "text": "Thanks!"
+    },
+    {
+     "prompt": "well",
+     "text": "I think feedback on grants has been very helpful."
+    },
+    {
+     "prompt": "changes",
+     "text": "I think that stronger leadership from the top is needed to put user expectations in line with what the COBRE has the budget and personnel to provide."
+    },
+    {
+     "prompt": "well",
+     "text": "Grants - Co-writing went well, professional graphics artist to help was amazing.\nAdmin Core continues to function well. Roxana is on top of things, and Kim continues to provide excellent leadership."
+    },
+    {
+     "prompt": "changes",
+     "text": "I'd love to have ongoing access to another graphics artist."
+    },
+    {
+     "prompt": "other",
+     "text": "Overall campus research support continues to be fragmented in its Library/ITS/VPR silos."
+    },
+    {
+     "prompt": "changes",
+     "text": "The piestar system should recognize that some projects are finished, so that I don't have to report for these finished projects and only report perhaps for the last project so that publications could be updated. Otherwise reporting feels like wasting time.... thank you!"
+    },
+    {
+     "prompt": "well",
+     "text": "I can tell folks care and are working hard at this."
+    },
+    {
+     "prompt": "changes",
+     "text": "Piestar seems to be rated pretty low by users consistently in reports. I imagine that is why it is split into its own section in this report. Outside of piestar, the admin core is doing great. The system is really clunky, inefficient, and error prone. Information has multiple ways to input and is queried multiple times within a user's reporting. Reporting of products has been especially bad. The way it is right now, If I am part of a project/pilot that used 2 cores, I have to input a single product 3 different times. If this were just an excel sheet, or some other database editor, I could scroll for a product to edit it, or just add another row to make a new one. I could affiliate each product with whatever cores and projects it is related to in one place. Additionally, all of this information organization seems like something that we have a whole core devoted to. Why not have the NI and Admin cores collaborate on building a suitable system, and then take back whatever money CNAP is paying piestar to put into something else."
+    },
+    {
+     "prompt": "other",
+     "text": "I think that this is working well for many people with a certain style of writing and working. For some it may help to have oversight, encouragement, deadlines for specific items, a defined order of work, etc. Motivation to write has never been a problem for me  (at least I don't think it has). The way I write best does not fit at all with how the program is suggesting that I go through the writing process, so I can find it a little hindering. For instance, I do not like to start by writing abstracts or specific aims. In developing a project, it works best for me if I start with the proposal itself. Also, I find additional software that is meant to organize and report on progress to be hindering. For me, it just seems like adding more work to something that is already a lot of work."
+    },
+    {
+     "prompt": "well",
+     "text": "Communication is great. Effie has been an exceptional addition to CNAP."
+    },
+    {
+     "prompt": "well",
+     "text": "I guess everything is going well, I haven't had any major issues."
+    },
+    {
+     "prompt": "changes",
+     "text": "I don't really know everyone that is part of the admin core. It would be nice to meet them and get to know them. I don't know exactly what constitutes the \"grant writing program\"."
+    },
+    {
+     "prompt": "well",
+     "text": "I appreciate the grant support from Effie."
+    },
+    {
+     "prompt": "changes",
+     "text": "I need to find a way to physically attend more brown bags, this will help my personal team synergy."
+    },
+    {
+     "prompt": "other",
+     "text": "Can the amount of reporting be reduced? I feel like I do a lot of reporting (not just CNAP but my department, HR, IACUC, it feels overwhelming)"
+    }
+   ]
+  },
+  {
+   "grant_year": 6,
+   "year": 2023,
+   "month": 6,
+   "respondents": 8,
+   "source": "report",
+   "source_file": "Team Science Questionnaire Data - Year 6 Fall.docx",
+   "note": "These themes come from the summary in the Year 6 Fall report. That summary matches this session's comments word for word.",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "The administrative side runs well, especially help with finances and budgets.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "The grant writing program is helpful.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "well",
+     "text": "Updates are frequent, and staff are available to help.",
+     "topic": "communication"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Replace the grant writing lead.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Continue to help members prepare grants.",
+     "topic": "grant_writing"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "admin, including grant writing & finance"
+    },
+    {
+     "prompt": "changes",
+     "text": "Replacing Effie is vital - and going to be hard."
+    },
+    {
+     "prompt": "well",
+     "text": "Everything works well!"
+    },
+    {
+     "prompt": "well",
+     "text": "admin and budgeting work is going very smoothly as far as I can tell. They really help me out as an investigator."
+    },
+    {
+     "prompt": "well",
+     "text": "Roxana is helpful with budgets, as always..."
+    },
+    {
+     "prompt": "other",
+     "text": "We will miss Kim and Effie"
+    },
+    {
+     "prompt": "well",
+     "text": "consistent and frequent updates are good, everyone seems very available to help"
+    },
+    {
+     "prompt": "well",
+     "text": "Effie's help with the grant writing process is wonderful"
+    },
+    {
+     "prompt": "changes",
+     "text": "Continue to provide grant preparation assistance."
+    }
+   ]
+  },
+  {
+   "grant_year": 7,
+   "year": 2024,
+   "month": 1,
+   "respondents": 10,
+   "source": "drafted",
+   "source_file": "Team Science User Survey Data - Y7.1 2023 - 2024.xlsx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "The transition to the new Director has gone well.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "Administrative staff respond quickly and communicate clearly.",
+     "topic": "communication"
+    },
+    {
+     "kind": "well",
+     "text": "Brown bags and workshops, including grant writing, are valued.",
+     "topic": "meetings"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Revisit equal funding across the cores.",
+     "topic": "funding"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Give more concrete help applying grant advice to members' own proposals.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Communicate more across teams, with monthly member meetings and short project summaries.",
+     "topic": "communication"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Share information openly, since holding it back affects trust.",
+     "topic": "communication"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "The transition to the new director has gone well."
+    },
+    {
+     "prompt": "well",
+     "text": "Roxana continues to be effective, Morgan is growing rapidly into role, Dave has been good to bring a different perspective and clarity of vision to the project (not that Kim was anything less than awesome!). Lots of transitions have led to some frustration, but I expect things to smooth out."
+    },
+    {
+     "prompt": "well",
+     "text": "Mentoring program. Roxana has functioned amazingly, but I hope her job will get easier soon... too many mistakes from A&S that are not her fault."
+    },
+    {
+     "prompt": "well",
+     "text": "quick response and helpful at finding information about an aspect of the grant/opportunity online"
+    },
+    {
+     "prompt": "well",
+     "text": "The brown bags provide an opportunity to network"
+    },
+    {
+     "prompt": "well",
+     "text": "i particularly appreciated the workshops (grant writing program included)"
+    },
+    {
+     "prompt": "well",
+     "text": "Excellent communication between admins at all levels and CNAP members, brown bag seminars that sort of provide an update on projects, very effective leadership -communication is superb in terms of responding quickly to questions/concerns and informing upcoming events providing ample time for members to plan. I have not utilized the grant writing program as yet so can not comment on it. Questions are very reasonable with good options for answers. Piestar system works really well. Initially I did not understand the Piestar but once we know it is very easy to provide an update on our proposals and other expected information."
+    },
+    {
+     "prompt": "changes",
+     "text": "Even levels of funding across the different cores seems unnecessary since much of the CN core costs were in building it up and the BN core seems to need more funding to install the equipment purchased at the beginning of Phase II, training users in how to use it, and providing ongoing staffing."
+    },
+    {
+     "prompt": "changes",
+     "text": "As noted above, transition has led to lots of learning on the job, and Dave has seemed pretty swamped between CNAP and other duties. He is adapting."
+    },
+    {
+     "prompt": "changes",
+     "text": "need more help with putting information about grant/opportunity into practice with my specific grants. offering more concrete suggestions on how to improve grant applications."
+    },
+    {
+     "prompt": "changes",
+     "text": "more communications among different teams"
+    },
+    {
+     "prompt": "changes",
+     "text": "1) CNAP members should meet once a month and discuss availability of resources and problems encountered for their research projects, and\n2) Share an abstract or synopsis of all the current CNAP members to learn about their projects\n3) Circulate a chart or table for signing up for events so that all of us do not crowd one or two popular time slots. It is understandable since everyone has kids and we do not take care of needs of our families."
+    },
+    {
+     "prompt": "other",
+     "text": "I have not used the grant-writing help since Effie left so I am unsure how it is going now."
+    },
+    {
+     "prompt": "other",
+     "text": "I would like to clarify the information flows freely across CNAP ratings and trust aspect. I cannot possibly give this a highest rating when I've been explicitly told to hide things from my colleagues... or have been talking with individuals about CNAP issues and they say something to the effect of... \"we have some ideas, but we're not going to share those now.\" This has been consistent since I started in 2018. There is a similar dynamic in my department. I understand the need for it is some situations, but in discussions with fellow CNAP colleagues it has certainly degraded the trust. \n\nFor me, it also makes me uncomfortable when I am on the knowing side. I do not like having a knowledge advantage over my colleagues. I do trust the CNAP leadership going forward, I am grateful for their support of us, and I hope to help in any way that I can. I request though, that if there is an \"in the know\" group and an \"out of the know\" group, please put me in the latter. Once again, I appreciate and understand the need for this at the leadership level. For my mental health, however, I prefer not to have any information that I can not share freely with my colleagues."
+    },
+    {
+     "prompt": "other",
+     "text": "Thank you for the grant support and the specific aims workshop"
+    }
+   ]
+  },
+  {
+   "grant_year": 7,
+   "year": 2024,
+   "month": 6,
+   "respondents": 12,
+   "source": "site_visit",
+   "source_file": "Team Science Survey Data - Year 7 Site Visit.docx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "Members report good experiences with the administrative team, especially since the transition.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "Information flows more freely under the new Director, and trust has grown.",
+     "topic": "communication"
+    },
+    {
+     "kind": "well",
+     "text": "The grant writing workshop was informative.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "well",
+     "text": "Piestar is reasonable compared with the alternatives.",
+     "topic": "reporting"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Answer questions faster.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Share the Center's wins, on the website or in a newsletter.",
+     "topic": "communication"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Hold business meetings, and find ways to build synergy across the cores.",
+     "topic": "meetings"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Expand grant writing help, with more people and more workshop topics.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Space Piestar reports further apart, flag duplicates, and give credit across cores.",
+     "topic": "reporting"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Add an N/A choice to these questions.",
+     "topic": "reporting"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "other",
+     "text": "Communication is hampered with key leaders cannot attend the brown bags."
+    },
+    {
+     "prompt": "well",
+     "text": "I don't hear much from the admin core, so I don't know what to say here"
+    },
+    {
+     "prompt": "changes",
+     "text": "it seems like the grant writing program needs more help - more people with different expertise, and maybe different services offered? more workshops on specific things that can help with grantsmanship, not just bringing in people from other universities to talk about tips and tricks for writing a winning grant. like support for writing accountability groups. workshops on turning preliminary data into grant figs; repurposing/modifying old figs for new grant ideas; managing your grant budget. \n\nregarding piestar reporting, It seems redundant to submit reports 2-3 months apart (semi annual then, final reports are due almost back to back)."
+    },
+    {
+     "prompt": "changes",
+     "text": "Responds to issues/questions are extremely slow or not answered.\nBusiness meetings are needed."
+    },
+    {
+     "prompt": "well",
+     "text": "Information is flowing much more freely now under the new director, and I think there is more trust that the leadership has users' best interests in mind now."
+    },
+    {
+     "prompt": "well",
+     "text": "grant writing workshop very informative"
+    },
+    {
+     "prompt": "changes",
+     "text": "perhaps a CNAP newsletter may be a good idea."
+    },
+    {
+     "prompt": "well",
+     "text": "Admin team (esp after transition), planning for next phase. Piestar is reasonable, particularly compared with alternatives. Haven't used the grant writing team much."
+    },
+    {
+     "prompt": "changes",
+     "text": "Maybe better communication on wins/activities, including updating the web site regularly.\n\nThese questions should have n/a as an option."
+    },
+    {
+     "prompt": "well",
+     "text": "I have not dealt much with the grant writing program except for attending some talks on grant writing. However, I have interacted a lot with the Administrative Core in the last half year and my experience has been great overall. They are very responsive and work hard to keep all administrative things on track. The Piestar system is a great tool for reporting."
+    },
+    {
+     "prompt": "changes",
+     "text": "Some ways to encourage more synergy among cores would be great. In Piestar, it would be great to have a better way to identify duplicates and also more obvious ways to report items that pertain to multiple cores, so that everybody gets the deserved credit."
+    },
+    {
+     "prompt": "well",
+     "text": "There is great support to keep you informed and streamline the grant submission process so that PIs are not stressed."
+    },
+    {
+     "prompt": "changes",
+     "text": "Better tables/guidelines for filling out the requested information."
+    },
+    {
+     "prompt": "well",
+     "text": "I appreciate the feedback received during my annual evaluation. The  insight from Drs Thompson and Zacks was helpful and showcased their support."
+    },
+    {
+     "prompt": "changes",
+     "text": "Grant writing support would be very helpful."
+    }
+   ]
+  },
+  {
+   "grant_year": 8,
+   "year": 2025,
+   "month": 1,
+   "respondents": 9,
+   "source": "drafted",
+   "source_file": "Team Science User Survey Data - Y8.1 2024 - 2025.xlsx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "The pilot program works well.",
+     "topic": "funding"
+    },
+    {
+     "kind": "well",
+     "text": "The administrative team is helpful and easy to work with.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "Feedback on critiques and grant resources make the grant process easier.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Partner with other groups on campus to go after larger awards.",
+     "topic": "funding"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Look beyond NIH for funding.",
+     "topic": "funding"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Keep shared documents, such as facilities text and forms, in one shared folder.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Make the Piestar reporting dates clearer.",
+     "topic": "reporting"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "Pilot program functions well and appears to be successful."
+    },
+    {
+     "prompt": "well",
+     "text": "Admin team"
+    },
+    {
+     "prompt": "changes",
+     "text": "Might be useful to deliberately seek alliances with other groups/operations on campus to go after larger awards."
+    },
+    {
+     "prompt": "changes",
+     "text": "Look at more than NIH"
+    },
+    {
+     "prompt": "well",
+     "text": "feedback on critiques, offering resources to help make the grant process easier"
+    },
+    {
+     "prompt": "changes",
+     "text": "Having a one drive shared folder containing documents that users can access for facility/resources, forms, data management plan, etc. Documents that are not related to the research proposal but more related to administrative parts of a grant. \nI miss getting the brownbag reminders every Monday morning. Now it seems like the announcements are way too early or way too late. This is also true for other announcements/RSVPs for the site visit happening in June 2025 and a workshop happening in March 2025."
+    },
+    {
+     "prompt": "well",
+     "text": "Communication, grant writing program, admin support are great."
+    },
+    {
+     "prompt": "changes",
+     "text": "Piestar reporting period dates are unclear."
+    },
+    {
+     "prompt": "well",
+     "text": "The administrative core is very helpful and easy to work with."
+    },
+    {
+     "prompt": "well",
+     "text": "I have not used the program so it is difficult to answer questions related to this program."
+    }
+   ]
+  },
+  {
+   "grant_year": 8,
+   "year": 2025,
+   "month": 6,
+   "respondents": 10,
+   "source": "report",
+   "source_file": "Team Science Survey Results June 2025.docx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "The NIH Grant Writers' Seminars and Workshops seminar was very well received.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "well",
+     "text": "The administrative staff is helpful.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Hold Piestar reporting less often.",
+     "topic": "reporting"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "The support of the NIH grant writing workshop was critical.  Can't wait to submit my next grant!"
+    },
+    {
+     "prompt": "changes",
+     "text": "Communication needs some work, especially involving email communication with the Director."
+    },
+    {
+     "prompt": "well",
+     "text": "feedback on technical documents is great, grant workshop was great"
+    },
+    {
+     "prompt": "other",
+     "text": "would be nice to have a wider variety of workshop topics available"
+    },
+    {
+     "prompt": "changes",
+     "text": "Having piestar updates in March, April, and May is a lot. Could these be condensed?"
+    },
+    {
+     "prompt": "other",
+     "text": "I appreciate updates about the Cores and CNAP overall vision for success here at K State."
+    },
+    {
+     "prompt": "well",
+     "text": "Excellent admin staff, I could not be happier with them!"
+    },
+    {
+     "prompt": "well",
+     "text": "Communication"
+    },
+    {
+     "prompt": "changes",
+     "text": "Providing updates on research every two months is sometimes not possible as some experiments can not be completed within two months time frame. Communicate what is expected in bimonthly reporting of progress."
+    },
+    {
+     "prompt": "well",
+     "text": "Admin team is overall working smoothly, PieStar is fine."
+    },
+    {
+     "prompt": "other",
+     "text": "Good job, Dave & co.!"
+    },
+    {
+     "prompt": "well",
+     "text": "The Grant writing workshop was great."
+    },
+    {
+     "prompt": "changes",
+     "text": "I would participate in a self guided course that applied the grant writing workshop in digestible task-oriented steps."
+    },
+    {
+     "prompt": "other",
+     "text": "Thanks for everything!"
+    },
+    {
+     "prompt": "well",
+     "text": "Grant writing program, seminars are functional well, and I really enjoy these."
+    },
+    {
+     "prompt": "changes",
+     "text": "Is it possible to hire staff for different research cores so that it can charge users for a fee for the service in the core?"
+    },
+    {
+     "prompt": "other",
+     "text": "Overall, I enjoy CNAP as one of my affiliations and hope to continue with CNAP as long as possible. I enjoy communicate with researchers in CNAP. I enjoy interact with the administrative staffs."
+    }
+   ]
+  },
+  {
+   "grant_year": 9,
+   "year": 2026,
+   "month": 1,
+   "respondents": 8,
+   "source": "drafted",
+   "source_file": "Team Science User Survey Data - Y9.1 2025 - 2026.xlsx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "The team pulled together well despite many new members.",
+     "topic": "meetings"
+    },
+    {
+     "kind": "well",
+     "text": "The Administrative Core is supportive and always willing to help.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "The move to new leadership has been smooth, and the workshops are valued.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Build a “what can I do for others” mindset across the team.",
+     "topic": "communication"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "with so many new CNAP members, admin core members, etc. I am happy with how well the team has pulled together this semester"
+    },
+    {
+     "prompt": "well",
+     "text": "workshops offered, help from Morgan is great"
+    },
+    {
+     "prompt": "well",
+     "text": "The Admin Core are rockstars. Thank you for keeping everything afloat, and teaching me about many things that make me better at my job!"
+    },
+    {
+     "prompt": "changes",
+     "text": "Team synergy: I think we'd benefit from more of a \"what can I do for other people\" mindset, instead of \"what can other people/CNAP do for me/my research\""
+    },
+    {
+     "prompt": "well",
+     "text": "I look forward to connecting more with the new Admin"
+    },
+    {
+     "prompt": "other",
+     "text": "I have not interacted much with the Admin or Grant writing program during this reporting period."
+    },
+    {
+     "prompt": "well",
+     "text": "The Administrative Core is very supportive. In particular, Morgan is always willing to help with everything that comes her way."
+    },
+    {
+     "prompt": "well",
+     "text": "Appears to be a smooth transition with new leadership"
+    }
+   ]
+  },
+  {
+   "grant_year": 9,
+   "year": 2026,
+   "month": 6,
+   "respondents": 7,
+   "source": "site_visit",
+   "source_file": "Team Science Survey Data - Year 9 Site Visit.docx",
+   "note": "",
+   "themes": [
+    {
+     "kind": "well",
+     "text": "Meetings are well organized and useful.",
+     "topic": "meetings"
+    },
+    {
+     "kind": "well",
+     "text": "The new leadership solves problems, plans for the Center's long-term growth, and advocates for it with K-State.",
+     "topic": "admin_core"
+    },
+    {
+     "kind": "well",
+     "text": "Grantsmanship training is a strength.",
+     "topic": "grant_writing"
+    },
+    {
+     "kind": "suggestion",
+     "text": "Accept an invoice alone instead of a purchase order followed by an invoice.",
+     "topic": "admin_core"
+    }
+   ],
+   "comments": [
+    {
+     "prompt": "well",
+     "text": "Meetings and Neurosync are well organized and provide useful information."
+    },
+    {
+     "prompt": "well",
+     "text": "The organization within CNAP is great, communication is always prompt and clear."
+    },
+    {
+     "prompt": "well",
+     "text": "New CNAP leadership is doing very well, stepping in and keeping things running, problem solving and being strategic to assist with long-term growth of the center. Advocating for the center to upper admin and asking for long-term center institutional support. GREAT JOB!!"
+    },
+    {
+     "prompt": "well",
+     "text": "Opportunities available to enhance grantsmanship"
+    },
+    {
+     "prompt": "well",
+     "text": "Support with grants, seminars about grant writing"
+    },
+    {
+     "prompt": "changes",
+     "text": "Don't require a PO just an invoice."
+    },
+    {
+     "prompt": "other",
+     "text": "Thankful to still be here!"
+    },
+    {
+     "prompt": "other",
+     "text": "Piestar reporting takes a lot of time."
+    }
+   ]
+  }
+ ]
+}

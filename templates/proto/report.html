@@ -62,6 +62,7 @@
     {% if period.assignments.exists and not is_report %}
     <div class="r90-themes">
       <h3 class="px-h3">Themes</h3>
+      {% with g=fd.code|earlier_group %}{% if g %}<p class="px-note"><a href="{% url 'portal:earlier_feedback' g %}">Earlier feedback</a>: what members wrote in past sessions, before the Hub.</p>{% endif %}{% endwith %}
       {% if can_edit_themes %}
         <form method="post" action="{% url 'manage:save_themes' period.short_label fd.code %}">{% csrf_token %}
           <label class="px-sr" for="r90-themes">Themes, one per line</label>
