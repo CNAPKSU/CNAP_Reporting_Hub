@@ -7,7 +7,7 @@ addEventListener('pageshow',function(e){if(e.persisted)top();});})();
 (function(){
   var key='cnap-guide-'+document.body.dataset.guide,store={};
   try{store=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
-  var steps=[].slice.call(document.querySelectorAll('.step')),links=[].slice.call(document.querySelectorAll('.spine a'));
+  var steps=[].slice.call(document.querySelectorAll('.step')).filter(function(s){return !s.closest('.ff-band');}),/* Your first month is not one of the guide's steps (MW 2026-12-02: "0 of 8") */links=[].slice.call(document.querySelectorAll('.spine a'));
   var ring=document.querySelector('.who .ring-p'),count=document.getElementById('read-n');
   function paint(){var n=0;steps.forEach(function(s,i){var on=!!store[s.id];if(on)n++;var b=s.querySelector('.read');if(b){b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Read':'Mark as read';}links[i]&&links[i].classList.toggle('done',on);document.querySelectorAll('.hs a[href="#'+s.id+'"]').forEach(function(a){a.classList.toggle('done',on);});});
     if(ring)ring.style.strokeDasharray=n+' '+steps.length;if(count)count.textContent=n+' of '+steps.length;}
