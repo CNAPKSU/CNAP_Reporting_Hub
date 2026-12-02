@@ -2452,3 +2452,7 @@ body.proto .si-card > .px-eyebrow::before { margin-left: 0; }
 body.proto .si-photo, body.proto .si-photo img{height:auto!important;max-height:none!important}
 body.proto .si-photo img{aspect-ratio:auto!important;object-fit:contain!important}
 body.proto .si{align-items:center!important}
+
+/* The "i" sits right after its label's words (MW 2026-12-01) */
+body.proto .lab-i{display:inline-flex;align-items:center;gap:6px}
+body.proto .lab-i .whyq{margin:0}
