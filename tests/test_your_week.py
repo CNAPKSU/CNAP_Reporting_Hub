@@ -88,3 +88,11 @@ def test_third_card_when_no_talk_is_scheduled():
     assert wk["due_next"]["title"] == "Higuchi awards"
     wk = your_week(TODAY, None, {"days": 2}, [], {"next": None}, _cal(ev))
     assert wk["wk"] == ["ev", "center", "interests"]
+
+
+def test_new_project_leader_sees_first_month():
+    """MW 2026-12-01: Your first month moved to the guide; a new project leader gets a card for it."""
+    wk = your_week(TODAY, None, None, [], {"next": None}, _cal(), first_month=5)
+    assert wk["wk"][0] == "first"
+    wk = your_week(TODAY, None, None, [], {"next": None}, _cal())
+    assert "first" not in wk["wk"]

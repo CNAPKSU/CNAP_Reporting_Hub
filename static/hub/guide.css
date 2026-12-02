@@ -3183,3 +3183,8 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* NeuroSync title never breaks inside the word (MW 2026-12-01: "half page issue") */
 .ns-hg h1{overflow-wrap:normal;word-break:keep-all;hyphens:none}
 @media (max-width:1180px){.ns-hg h1{font-size:clamp(44px,6.2vw,80px)}}
+
+/* Your first month, on the Project leader guide (MW 2026-12-01) */
+.ff-band{padding:48px 0 8px}
+.ff-band .step.cs{margin:0}
+.ff-band h2{font:400 32px/38px var(--serif);margin:0 0 6px}
