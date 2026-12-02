@@ -55,7 +55,7 @@
           <div class="act"><a class="btn" href="{% url 'portal:history' %}">See what you submitted</a></div>
         </article>{% endif %}{% elif k == "center" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--purple)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12.5h10M3.5 10V6M7 10V3.5M10.5 10V7.5"/></svg>Center reporting</span>
-          <h3><a href="{% url 'manage:dashboard' %}">{{ center.finished }} of {{ center.people }} people have finished</a></h3>
+          <h3><a href="{% url 'manage:dashboard' %}">{{ center.finished }} of {{ center.people }} {% if center.people == 1 %}person has{% else %}people have{% endif %} finished</a></h3>
           <div class="body"><p>{{ center.period.name }} closes {{ center.due_words }}. {{ center.forms_done }} of {{ center.forms }} surveys and reports are in.</p></div>
           <div class="act"><a class="btn" href="{% url 'manage:dashboard' %}">Open the dashboard</a></div>
         </article>{% elif k == "match" %}<article class="bi" role="listitem">
@@ -73,6 +73,16 @@
           <h3><a href="{{ ev_next.url }}">{{ ev_next.title }}</a></h3>
           <div class="body"><p>{{ ev_next.day_words }}{% if ev_next.time %}, {{ ev_next.time }}{% endif %}{% if ev_next.where %}, {{ ev_next.where }}{% endif %}.</p></div>
           <div class="act"><a class="btn" href="#cal-h">See the calendar</a></div>
+        </article>{% elif k == "due" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--amber)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12.5V1.5M3 2h7.5l-1.6 2.6L10.5 7.2H3"/></svg>Next deadline</span>
+          <h3><a href="{{ due_next.url|default:'#cal-h' }}">{{ due_next.title }}</a></h3>
+          <div class="body"><p>Due {{ due_next.day_words }}.</p></div>
+          <div class="act"><a class="btn" href="{{ due_next.url|default:'#cal-h' }}">See the details</a></div>
+        </article>{% elif k == "interests" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>Help us pick for you</span>
+          <h3><a href="{% url 'portal:profile' %}">Check your research interests</a></h3>
+          <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. It takes two minutes.</p></div>
+          <div class="act"><a class="btn" href="{% url 'portal:profile' %}">Open your profile</a></div>
         </article>{% endif %}{% endfor %}
       </div>
     </div>
@@ -348,13 +358,13 @@
         <p>May 27 and 28 in Manhattan, Kansas: core tours, the keynote, project presentations, and the poster session.</p>
         <p class="sv-next"><b>Next: May 25 and 26, 2027.</b> <a href="{% url 'portal:sitevisit_rsvp' %}">RSVP for the 2027 Site Visit</a> · <a href="{% url 'portal:hub_sitevisit' %}">Plan your visit</a></p>
       </header>
-      <p class="sample-note">Sample content. This section isn’t connected to the Hub yet.</p>
+      {# Real 2026 photographs (MW 2026-12-01: "pick three") #}
       <div class="mosaic" id="reel" tabindex="-1">
-        <a class="ph lead" href="{% url 'portal:hub_sitevisit_2026' %}#pg-poster-session"><span class="im"><img src="{% static 'hub/img/reel-1.jpg' %}" alt="Placeholder for a photo of the poster session" loading="lazy"><span class="tag">Photo placeholder</span></span><span class="cap2"><b>Poster session</b><span>Students and investigators present their work. Day 2, May 28.</span></span></a>
-        <a class="ph" href="{% url 'portal:hub_sitevisit_2026' %}#pg-core-tours"><span class="im"><img src="{% static 'hub/img/reel-2.jpg' %}" alt="Placeholder for a photo of a core tour" loading="lazy"><span class="tag">Photo placeholder</span></span><span class="cap2"><b>Core tours</b><span>Day 1, May 27.</span></span></a>
-        <a class="ph" href="{% url 'portal:hub_sitevisit_2026' %}#pg-keynote-address"><span class="im"><img src="{% static 'hub/img/reel-3.jpg' %}" alt="Placeholder for a photo of the keynote address" loading="lazy"><span class="tag">Photo placeholder</span></span><span class="cap2"><b>Keynote address</b><span>Day 1, before the banquet.</span></span></a>
+        <a class="ph lead" href="{% url 'portal:hub_sitevisit_2026' %}#pg-poster-session"><span class="im"><img src="{% static 'hub/img/sv2026/sv-50-full.jpg' %}" alt="A presenter explains his poster, tablet in hand" loading="lazy"></span><span class="cap2"><b>Poster session</b><span>Students and investigators present their work. Day 2, May 28.</span></span></a>
+        <a class="ph" href="{% url 'portal:hub_sitevisit_2026' %}#pg-eac"><span class="im"><img src="{% static 'hub/img/sv2026/sv-17.jpg' %}" alt="Three members of the External Advisory Committee on the atrium steps" loading="lazy"></span><span class="cap2"><b>External Advisory Committee</b><span>Day 1, May 27.</span></span></a>
+        <a class="ph" href="{% url 'portal:hub_sitevisit_2026' %}#pg-everyone"><span class="im"><img src="{% static 'hub/img/sv2026/sv-01.jpg' %}" alt="The CNAP Site Visit group, about forty people, on the atrium steps" loading="lazy"></span><span class="cap2"><b>Everyone</b><span>The group photograph. Day 1, May 27.</span></span></a>
       </div>
-      <footer class="sf"><a class="btn" href="{% url 'portal:hub_sitevisit_2026' %}">View the full gallery</a><p class="meta">Showing 3 of 48 photographs. The rest include the banquet and every project presentation.</p><a class="share" href="mailto:cnap@ksu.edu?subject=Photographs%20from%20the%202026%20Site%20Visit&amp;body=Name%3A%0A%0AWhat%20the%20photographs%20show%3A%0A%0AA%20link%20to%20the%20photographs%2C%20or%20attach%20them%3A%0A"><span class="plus" aria-hidden="true"></span>Share your photographs</a></footer>
+      <footer class="sf"><a class="btn" href="{% url 'portal:hub_sitevisit_2026' %}">View the full gallery</a><p class="meta">Showing 3 of 56 photographs. The rest include the small groups and the whole poster session.</p><a class="share" href="mailto:cnap@ksu.edu?subject=Photographs%20from%20the%202026%20Site%20Visit&amp;body=Name%3A%0A%0AWhat%20the%20photographs%20show%3A%0A%0AA%20link%20to%20the%20photographs%2C%20or%20attach%20them%3A%0A"><span class="plus" aria-hidden="true"></span>Share your photographs</a></footer>
     </div>
   </section>
 

@@ -241,3 +241,9 @@
 .ev-cal.ev-cal .ym-mk{bottom:3px;gap:3px}
 .ev-cal.ev-cal .ym-mk svg{width:7px;height:7px}
 .ev-cal.ev-cal .ym-d.today::before{top:1px;width:28px;height:28px;margin-left:-14px}
+
+/* Events after the hero (MW 2026-12-01: "everything after the hero needs serious help") */
+.ev-main{row-gap:20px!important}
+.ev-mode{margin-bottom:0!important}
+.ev-fa-cal{margin:14px 0 0;font-size:14.5px;line-height:22px;color:var(--muted)}
+.ev-fa-cal a{color:var(--purple-ink,#3c1d66);font-weight:600;text-decoration:underline;text-decoration-color:rgba(81,40,136,.35);text-underline-offset:3px}
