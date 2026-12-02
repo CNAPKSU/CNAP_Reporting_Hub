@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Earlier feedback · {{ group_name }} · {{ platform_name }}{% endblock %}
+{% block content %}
+{# Earlier feedback (MW 2026-12-01): approved in the chat sample on December 1. Years in lavender boxes, one card per
+   session, one quiet row of menus. Members see approved themes only; admins also see sources, comments, and what to check. #}
+<style>
+.ef{max-width:980px;margin:0 auto;color:#221d2b}
+.ef h1{font:500 32px/38px "Lora",Georgia,serif;margin:0 0 6px}
+.ef .lead{color:#5c5566;font-size:15px;line-height:23px;margin:0 0 18px;max-width:62ch}
+.ef-adm{font-weight:600;font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:#6b6475;margin:0 0 8px}
+.ef-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.ef-bar select{padding:7px 32px 7px 12px;border:1px solid #d9d4e0;border-radius:10px;font:inherit;font-size:14px;color:#3d3646;background:#fff}
+.ef-ord{margin-left:auto;font-size:14px;color:#3d1f66;font-weight:600;text-decoration:none}
+.ef-chk{margin:14px 0 0;padding:10px 14px;background:#fbf5ea;border-radius:10px;font-size:14px;color:#5a4320;display:flex;align-items:center;gap:8px}
+.ef-chk a{color:#3d1f66;font-weight:600}
+.ef-dot{width:8px;height:8px;border-radius:50%;background:#d9922e;flex:none}
+.ef-yg{padding:24px 0 28px;border-top:1px solid #bfb6ca}
+.ef-top{border-bottom:1px solid #dcd7e2;padding-bottom:20px}
+.ef-top + .ef-yg,.ef-chk + .ef-yg{border-top:0}
+.ef-yr{display:inline-flex;align-items:baseline;gap:10px;margin:0;padding:8px 16px;background:#f3eef9;border:1px solid #e0d6ee;border-radius:10px;font:600 20px/26px "Lora",Georgia,serif;color:#3d1f66}
+.ef-yr small{font-weight:500;font-size:14px;line-height:20px;color:#6b6475}
+.ef-yb{margin:16px 0 0 17px}
+.ef-s{padding:18px 22px;background:#fff;border:1px solid #ebe6f0;border-radius:12px;box-shadow:0 1px 2px rgba(40,20,70,.05),0 6px 18px rgba(40,20,70,.06)}
+.ef-s + .ef-s{margin-top:14px}
+.ef-s > summary{list-style:none;cursor:pointer}
+.ef-s > summary::-webkit-details-marker{display:none}
+.ef-s h2{font-weight:600;font-size:16px;line-height:22px;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ef-s h2::after{content:"";width:7px;height:7px;border-right:1.5px solid #3d1f66;border-bottom:1.5px solid #3d1f66;transform:rotate(45deg);margin:-4px 0 0 auto}
+.ef-s[open] h2::after{transform:rotate(-135deg);margin-top:4px}
+.ef-src{font-weight:500;font-size:12px;line-height:18px;padding:2px 8px;border-radius:999px;background:#e5f4e4;color:#24563a}
+.ef-src.draft{background:#f9eeda;color:#7a4a10}
+.ef-meta{font-size:13px;color:#6b6475;margin:2px 0 0}
+.ef-k > div{padding:14px 0}
+.ef-k > div + div{border-top:1px solid #f0edf3}
+.ef-k > div:last-child{padding-bottom:4px}
+.ef-k h3{font-weight:600;font-size:13px;line-height:18px;color:#3d1f66;margin:0 0 6px}
+.ef-k ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:22px}
+.ef-k li{margin:0 0 4px;padding-left:16px;position:relative}
+.ef-k li::before{content:"";position:absolute;left:1px;top:9px;width:5px;height:5px;border-radius:50%;background:#221d2b}
+.ef-v{border-top:1px solid #f0edf3;padding-top:12px;margin-top:6px;font-size:13.5px}
+.ef-v summary{color:#3d1f66;font-weight:600;cursor:pointer}
+.ef-v ol{margin:10px 0 0;padding-left:20px;line-height:21px}
+.ef-v li{margin:0 0 8px}
+.ef-v .pr{color:#6b6475;font-size:12px}
+.ef-note{font-size:14px;color:#5c5566;background:#f7f5fa;border-radius:8px;padding:10px 12px;margin:12px 0 0}
+.ef-ok{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+.ef-none{margin:24px 0;color:#5c5566}
+@media (max-width:640px){.ef-yb{margin-left:0}.ef-s{padding:16px}}
+</style>
+<div class="ef">
+  {% if admin %}<p class="ef-adm">Admin view · members don’t see the source tags, the comments, or themes still to check</p>{% endif %}
+  <h1>Earlier feedback: {{ group_name }}</h1>
+  <p class="lead">What members wrote in past {{ group_name }} surveys, before the Hub, by session. Themes describe roles, not people.</p>
+  <div class="ef-top">
+    <form class="ef-bar" method="get">
+      <select name="year" aria-label="Year" onchange="this.form.submit()"><option value="">All years</option>{% for y in all_years %}<option value="{{ y }}"{% if f.year == y|stringformat:"s" %} selected{% endif %}>Year {{ y }}</option>{% endfor %}</select>
+      <select name="topic" aria-label="Topic" onchange="this.form.submit()"><option value="">All topics</option>{% for v, l in topics %}<option value="{{ v }}"{% if f.topic == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+      <select name="show" aria-label="Show" onchange="this.form.submit()"><option value="">All feedback</option><option value="well"{% if f.show == "well" %} selected{% endif %}>Working well</option><option value="suggestion"{% if f.show == "suggestion" %} selected{% endif %}>Suggestions</option></select>
+      {% if f.check %}<input type="hidden" name="check" value="1">{% endif %}
+      <input type="hidden" name="order" value="{{ f.order }}">
+      <noscript><button class="btn small" type="submit">Show</button></noscript>
+      <a class="ef-ord" href="?year={{ f.year }}&amp;topic={{ f.topic }}&amp;show={{ f.show }}&amp;check={{ f.check }}&amp;order={% if f.order == 'old' %}new{% else %}old{% endif %}">{% if f.order == 'old' %}Oldest first{% else %}Newest first{% endif %} ⇅</a>
+    </form>
+  </div>
+  {% if admin and to_check %}<p class="ef-chk"><span class="ef-dot" aria-hidden="true"></span>{% if f.check %}Showing the {{ to_check }} session{{ to_check|pluralize }} with themes to check. <a href="?">Show everything</a>{% else %}{{ to_check }} session{{ to_check|pluralize }} {{ to_check|pluralize:"has,have" }} themes Claude drafted from the comments. <a href="?check=1">Show only those</a>{% endif %}</p>{% endif %}
+  {% for y in years %}
+  <section class="ef-yg">
+    <h2 class="ef-yr">Year {{ y.n }} <small>{{ y.span }}</small></h2>
+    <div class="ef-yb">
+      {% for r in y.rows %}
+      <details class="ef-s"{% if forloop.parentloop.counter == 1 or f.year or f.topic or f.show or f.check %} open{% endif %}>
+        <summary><h2>{{ r.label }}{% if admin %} <span class="ef-src{% if r.s.needs_check %} draft{% endif %}">{% if r.s.needs_check %}Drafted from comments · check before members see it{% elif r.s.source == "drafted" %}Drafted from comments · approved{% else %}{{ r.s.get_source_display }}{% endif %}</span>{% endif %}</h2>
+          {% if r.s.respondents %}<p class="ef-meta">{{ r.s.respondents }} respondent{{ r.s.respondents|pluralize }}</p>{% endif %}</summary>
+        {% if r.well or r.sugg %}<div class="ef-k">
+          {% if r.well %}<div><h3>Working well</h3><ul>{% for t in r.well %}<li>{{ t.text }}</li>{% endfor %}</ul></div>{% endif %}
+          {% if r.sugg %}<div><h3>Suggestions</h3><ul>{% for t in r.sugg %}<li>{{ t.text }}</li>{% endfor %}</ul></div>{% endif %}
+        </div>{% endif %}
+        {% if admin and r.s.note %}<p class="ef-note">{{ r.s.note }}</p>{% endif %}
+        {% if admin and r.s.needs_check %}<form method="post" class="ef-ok">{% csrf_token %}<input type="hidden" name="session" value="{{ r.s.pk }}"><button class="btn small" type="submit">Approve these themes</button><span class="small muted">Members see them once approved.</span></form>{% endif %}
+        {% if admin and r.comments %}<details class="ef-v"><summary>Comments ({{ r.comments|length }}) <span class="small muted">· CNAP team only</span></summary><ol>{% for c in r.comments %}<li>{{ c.text }} <span class="pr">· {{ c.get_prompt_display }}</span></li>{% endfor %}</ol></details>{% endif %}
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% empty %}
+  <p class="ef-none">{% if f.year or f.topic or f.show or f.check %}Nothing matches these choices. <a href="?">Show everything</a>{% else %}No earlier feedback is on file yet.{% endif %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

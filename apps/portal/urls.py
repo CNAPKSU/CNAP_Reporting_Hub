@@ -1,5 +1,7 @@
 from django.urls import path
 
+from apps.analytics import feedback_views
+
 from . import clicks, hub_pages, sitevisit_views, views
 from . import funding_views as fv
 from . import outcome_views as ov
@@ -7,6 +9,11 @@ from . import outcome_views as ov
 app_name = "portal"
 
 urlpatterns = [
+    path(
+        "results/earlier/<slug:group>/",
+        feedback_views.earlier_feedback,
+        name="earlier_feedback",
+    ),
     path("tasks/", views.tasks, name="tasks"),
     path("tasks/<int:pk>/", views.form, name="form"),
     path("tasks/<int:pk>/preview/", views.preview, name="preview"),
