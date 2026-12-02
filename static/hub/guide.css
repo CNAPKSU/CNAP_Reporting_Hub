@@ -3144,14 +3144,13 @@ dialog.fbk .fbk-proto{margin:0!important}
   .year .evs{margin-top:14px}
 }
 
-/* Guide hero (MW 2026-12-01: "align this with seven steps", then "the white space is all a mess"). The intro runs
-   and the steps box fill the left column. The person card sits off to the right and runs from the top of the title
-   to the bottom of the steps box (MW 2026-12-01: "spans the height of the mentoring and bottom of the five steps"). */
+/* Guide hero (MW 2026-12-02: "make this the height of this"). The intro runs across the left column; below it the
+   steps box and the person card sit side by side, the same height, tops and bottoms lined up. */
 @media (min-width:981px){
-  .open-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px;row-gap:28px;align-items:start}
-  .open-g > .open-i{grid-column:1}
-  .open-g > .hs{grid-column:1;margin-top:0;max-width:520px;width:100%}
-  .open-g > .who{grid-column:2;grid-row:1 / span 2;margin-top:0!important;align-self:stretch!important;justify-self:end;width:min(100%,440px)}
+  .open-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px;row-gap:28px;align-items:stretch}
+  .open-g > .open-i{grid-column:1;grid-row:1;align-self:end}
+  .open-g > .hs{grid-column:1;grid-row:2;margin-top:0;max-width:520px;width:100%;align-self:stretch}
+  .open-g > .who{grid-column:2;grid-row:2;margin-top:0!important;align-self:stretch!important;justify-self:end;width:min(100%,440px)}
 }
 @media (max-width:980px){.open-g > .hs{margin-top:0}}
 
