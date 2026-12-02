@@ -3211,3 +3211,7 @@ dialog.fbk .fbk-proto{margin:0!important}
   .sv-page .sv-askf .pp-i{width:44px;height:44px;font-size:15px}
 }
 .sv-page .sv-askf > *{padding-right:0!important;margin-left:0;margin-right:0}
+
+/* Share an achievement: the reporting reminder (MW 2026-12-01) */
+.cm-rep{margin-top:8px!important;padding:10px 12px;border-radius:8px;background:#fbf5ea;color:#5a4320}
+.cm-rep a{color:var(--purple-ink);font-weight:600}
