@@ -3183,3 +3183,9 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* NeuroSync title never breaks inside the word (MW 2026-12-01: "half page issue") */
 .ns-hg h1{overflow-wrap:normal;word-break:keep-all;hyphens:none}
 @media (max-width:1180px){.ns-hg h1{font-size:clamp(44px,6.2vw,80px)}}
+
+/* Your profile, private rows: the lavender band sits inside the card with room on both sides, instead of bleeding
+   to the card's edges with the words against them (MW 2026-12-01) */
+.pz-priv{margin:0!important;padding-inline:16px!important}
+.pz-privs{border-radius:10px;background:linear-gradient(90deg,#f6f1fc 0%,#fbf9fd 100%)}
+.pz-privs .pz-priv{background:none}
