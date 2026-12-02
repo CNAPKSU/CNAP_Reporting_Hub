@@ -3144,6 +3144,16 @@ dialog.fbk .fbk-proto{margin:0!important}
   .year .evs{margin-top:14px}
 }
 
+/* Guide hero (MW 2026-12-01: "align this with seven steps"): the mentor card sits beside the Seven steps box, its
+   top and bottom lined up with the box's */
+@media (min-width:981px){
+  .open-g{row-gap:0!important;align-items:start}
+  .open-g > div:first-child{display:contents}
+  .open-g > div:first-child > *{grid-column:1}
+  .open-g > div:first-child > .hs{grid-row:4;max-width:none;width:100%;align-self:stretch;margin-top:28px}
+  .open-g > .who{grid-column:2;grid-row:4;align-self:stretch!important;margin-top:28px}
+}
+
 /* Photo viewer (MW 2026-12-01) */
 .pv{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(14,12,18,.94)}
 .pv[hidden]{display:none}
