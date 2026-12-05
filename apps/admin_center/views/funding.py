@@ -376,6 +376,7 @@ def opportunity_post(request, pk=None):
         counts_toward_milestone=ms if ms in FundingMilestone.values else FundingMilestone.NO,
         audience=aud if aud in FundingAudience.values else FundingAudience.MATCHED,
         esi_only=bool(request.POST.get("esi_only")),
+        url_is_program_page=bool(request.POST.get("url_is_program_page")),
         deadline=_date(request.POST.get("deadline")),
         checked_on=_date(request.POST.get("checked_on")),
         bulletin=_bulletin(request),

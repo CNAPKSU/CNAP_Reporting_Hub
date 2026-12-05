@@ -1,6 +1,6 @@
 {# One opportunity as a card in the Member Hub design (MW 2026-11-14). Same fields as proto/portal/_funding_row.html: the key facts on the left, what to know on the right, and the next steps along the bottom. #}
 <li class="fp-op">
-  <div class="fp-op-h">{% if r.o.url %}<a class="fp-name" href="{{ r.o.url }}" target="_blank" rel="noopener" title="Opens the sponsor’s announcement in a new tab.">{{ r.o.name }}</a>{% else %}<span class="fp-name fp-name-t">{{ r.o.name }}</span>{% endif %}
+  <div class="fp-op-h">{% if r.o.url %}<a class="fp-name" href="{{ r.o.url }}" target="_blank" rel="noopener" title="{% if r.o.url_is_program_page %}Opens the sponsor’s page about the program in a new tab.{% else %}Opens the sponsor’s announcement in a new tab.{% endif %}">{{ r.o.name }}</a>{% else %}<span class="fp-name fp-name-t">{{ r.o.name }}</span>{% endif %}
   <span class="fp-chips"><span class="fp-st{% if r.state == 'ok' %} ok{% elif r.state == 'warn' %} warn{% elif r.state == 'alert' %} alert{% endif %}">{{ r.words }}</span><a class="fp-st fp-st-l{% if r.milestone_state == 'ok' %} ok{% endif %}" href="{% url 'portal:funding_resources' %}{% if acting_for_other %}?for={{ owner.pk }}{% endif %}#s-milestones" title="Opens what this label means, in Grant resources.">{{ r.milestone }}</a>{% if r.o.esi_only %}<span class="fp-st">Early Stage Investigators only</span>{% endif %}</span></div>
   <div class="fp-op-b">
     <dl class="fp-facts2">
@@ -16,7 +16,7 @@
     </div>
   </div>
   <div class="fp-op-f">
-    {% if r.o.url %}<a class="fp-btn" href="{{ r.o.url }}" target="_blank" rel="noopener" title="Opens the sponsor’s announcement in a new tab.">Read the announcement</a>{% endif %}
+    {% if r.o.url %}{% if r.o.url_is_program_page %}<a class="fp-btn" href="{{ r.o.url }}" target="_blank" rel="noopener" title="Opens the sponsor’s page about the program in a new tab.">Read about the program</a>{% else %}<a class="fp-btn" href="{{ r.o.url }}" target="_blank" rel="noopener" title="Opens the sponsor’s announcement in a new tab.">Read the announcement</a>{% endif %}{% endif %}
     <a class="fp-lnk" href="mailto:{{ evaluator_email }}?subject={{ 'Question about '|add:r.o.name|urlencode }}&amp;body={{ 'Name:%0A%0AMy question about this opportunity:%0A'|safe }}" title="Opens an email to the Assistant Director for Grants and Contracts.">Ask about this opportunity</a>
   </div>
 </li>

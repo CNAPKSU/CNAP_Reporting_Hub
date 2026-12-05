@@ -763,6 +763,11 @@ class FundingOpportunity(ArchivableModel):
         help_text="Shown when there is no single date, such as early March each year.",
     )
     url = models.URLField(max_length=500, blank=True)
+    url_is_program_page = models.BooleanField(
+        default=False,
+        help_text="The link goes to a page about the program, not a funding announcement. "
+        "The button then says Read about the program (MW 2026-12-05).",
+    )
     summary = models.TextField(
         blank=True, help_text="One or two plain sentences. One sentence per line."
     )
