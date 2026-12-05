@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from django.apps import apps as django_apps
 from django.core.management import call_command
+from django.test import override_settings
 
 from apps.outcomes.models import FundingOpportunity
 
@@ -28,9 +29,12 @@ def test_every_opportunity_in_the_starting_list_has_a_link():
     assert not missing, missing
 
 
+# The Member Hub design, where the cards have buttons; tests default to the older list.
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
 def test_cofunding_links_the_program_page_and_others_the_announcement(client, center):
     assert client.login(username="okafor", password=PW)
     html = unescape(client.get("/funding/").content.decode())
+    assert 'class="fp-ops"' in html  # the Member Hub cards, not the older list
     cofund = FundingOpportunity.objects.get(tracker_id="cofund")
     assert cofund.url_is_program_page
     assert f'href="{cofund.url}"' in html
