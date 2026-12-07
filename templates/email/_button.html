@@ -1,6 +1,9 @@
-{# An email button that also looks like a button in desktop Outlook (MW 2026-12-01: "we can hardly tell that open your reporting session is a button").
-   Outlook on Windows draws email with Word, which ignores padding and rounded corners on links, so it gets a drawn (VML) button;
-   every other app gets the usual rounded link. Pass url, label, and w (the button's width in Outlook, in px). #}
+{% comment %}
+An email button that also looks like a button in desktop Outlook (MW 2026-12-01: "we can hardly tell that open your reporting session is a button").
+Outlook on Windows draws email with Word, which ignores padding and rounded corners on links, so it gets a drawn (VML) button;
+every other app gets the usual rounded link. Pass url, label, and w (the button's width in Outlook, in px).
+Django's {# #} comments must fit on one line, so longer notes use this comment tag (tests/test_template_comments.py checks).
+{% endcomment %}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 6px 0 16px;"><tr><td>
 <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ url }}" style="height:46px;v-text-anchor:middle;width:{{ w|default:280 }}px;" arcsize="18%" stroke="f" fillcolor="#512888"><w:anchorlock/><center style="color:#ffffff;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:bold;">{{ label }}</center></v:roundrect><![endif]-->
 <!--[if !mso]><!-- --><a href="{{ url }}" style="display: inline-block; background: #512888; color: #ffffff; text-decoration: none; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600; padding: 12px 22px; border-radius: 8px;">{{ label }}</a><!--<![endif]-->
