@@ -19,6 +19,8 @@ Every CNAP person has exactly one row here, whether or not they ever log in.
 | institution | CharField | no |  |
 | department | CharField | no |  |
 | position_title | CharField | no |  |
+| center_roles | JSONField | no | How the person describes their part in CNAP (any of CENTER_ROLES). It does not decide which forms they receive. |
+| center_role_other | CharField | no | Filled in when the role is Other. |
 | is_active | BooleanField | no |  |
 | rich_profile_override | BooleanField | yes | Leave empty to derive the rich profile from relationships; set to force it on or off. |
 | era_commons_id | CharField | no | NIH eRA Commons user name. Needed for RPPR D.1 for everyone in a personnel role. |
@@ -279,6 +281,27 @@ Sign-in link requests by address of origin, for throttling (kept 1 day).
 | id | BigAutoField | no | unique |
 | ip | GenericIPAddressField | no |  |
 | at | DateTimeField | no |  |
+
+### `access_requests` — AccessRequest
+
+Someone asking to join the Member Hub (MW 2026-11-24). Nothing is created until an administrator approves; approving makes the person and e-mails a sign-in link. The request is kept as the record of who decided.
+
+| Column | Type | Null | Notes |
+| --- | --- | --- | --- |
+| id | BigAutoField | no | unique |
+| created_at | DateTimeField | no |  |
+| updated_at | DateTimeField | no |  |
+| first_name | CharField | no |  |
+| last_name | CharField | no |  |
+| email | CharField | no |  |
+| department | CharField | no |  |
+| connection | CharField | no |  |
+| note | TextField | no |  |
+| ip | GenericIPAddressField | yes |  |
+| status | CharField | no | pending, approved, declined |
+| decided_at | DateTimeField | yes |  |
+| decided_by_id | FK → users | yes |  |
+| person_id | FK → people | yes |  |
 
 ## Forms_Engine (`forms_engine`)
 
@@ -734,8 +757,8 @@ Constraints: `roster_link_once`
 | id | BigAutoField | no | unique |
 | created_at | DateTimeField | no |  |
 | updated_at | DateTimeField | no |  |
-| link_id | FK → roster_check_links | no |  |
-| kind | CharField | no | left, new, core_user, other |
+| link_id | FK → roster_check_links | yes | Empty when a member asked from their own profile (MW 2026-11-24). |
+| kind | CharField | no | left, new, core_user, other, own |
 | person_id | FK → people | yes |  |
 | name | CharField | no |  |
 | role | CharField | no |  |
@@ -907,6 +930,49 @@ How often each Home link is selected, per day (MW 2026-11-15, approved). Counts 
 | count | PositiveIntegerField | no |  |
 
 Constraints: `one_count_per_link_per_day`
+
+### `past_feedback_sessions` — PastFeedbackSession
+
+What members wrote in one past session of a survey group, before the Hub (MW 2026-12-01: "Earlier feedback"). Themes describe roles, not people. Comments are verbatim and only admins see them. Themes drafted by Claude stay hidden from members until an admin approves the session.
+
+| Column | Type | Null | Notes |
+| --- | --- | --- | --- |
+| id | BigAutoField | no | unique |
+| created_at | DateTimeField | no |  |
+| updated_at | DateTimeField | no |  |
+| group | CharField | no | Survey group, such as team_science. |
+| grant_year | PositiveSmallIntegerField | no |  |
+| year | PositiveSmallIntegerField | no |  |
+| month | PositiveSmallIntegerField | no | 1 for January, 6 for June. |
+| respondents | PositiveSmallIntegerField | yes |  |
+| source | CharField | no | report, site_visit, drafted |
+| source_file | CharField | no |  |
+| note | TextField | no |  |
+| approved_at | DateTimeField | yes |  |
+| approved_by_id | FK → users | yes |  |
+
+Constraints: `past_feedback_one_per_session`
+
+### `past_feedback_themes` — PastFeedbackTheme
+
+| Column | Type | Null | Notes |
+| --- | --- | --- | --- |
+| id | BigAutoField | no | unique |
+| session_id | FK → past_feedback_sessions | no |  |
+| kind | CharField | no | well, suggestion |
+| topic | CharField | no | admin_core, grant_writing, communication, meetings, reporting, funding |
+| text | TextField | no |  |
+| sort | PositiveSmallIntegerField | no |  |
+
+### `past_feedback_comments` — PastFeedbackComment
+
+| Column | Type | Null | Notes |
+| --- | --- | --- | --- |
+| id | BigAutoField | no | unique |
+| session_id | FK → past_feedback_sessions | no |  |
+| prompt | CharField | no | well, changes, other |
+| text | TextField | no |  |
+| sort | PositiveSmallIntegerField | no |  |
 
 ## Outcomes (`outcomes`)
 
@@ -1466,6 +1532,22 @@ One person's RSVP for one year's Site Visit (MW 2026-11-15, approved build with 
 
 Constraints: `one_rsvp_per_person_per_year`
 
+### `photo_tags` — PhotoTag
+
+A member's own name on a Site Visit photograph, at the spot where they stand (MW 2026-12-14, approved build with its migration). Only the person can add, move, or remove their own name; the CNAP team can take one off. Names show to signed-in members only, because the photographs page is behind sign-in.
+
+| Column | Type | Null | Notes |
+| --- | --- | --- | --- |
+| id | BigAutoField | no | unique |
+| created_at | DateTimeField | no |  |
+| updated_at | DateTimeField | no |  |
+| photo | CharField | no | The gallery and the photograph's file name without its ending, such as sv2026/sv-03. |
+| person_id | FK → people | no |  |
+| x | DecimalField | no | Where the person stands, from the photograph's left edge (0) to its right edge (1). |
+| y | DecimalField | no | Where the person stands, from the photograph's top edge (0) to its bottom edge (1). |
+
+Constraints: `one_tag_per_person_per_photo`, `photo_tag_inside_photo`
+
 ## Audit log (`audit`)
 
 ### `audit_log` — AuditLog
@@ -1475,7 +1557,7 @@ Constraints: `one_rsvp_per_person_per_year`
 | id | BigAutoField | no | unique |
 | actor_id | FK → users | yes |  |
 | at | DateTimeField | no |  |
-| action | CharField | no | create, update, archive, unarchive, status_change, submit, reopen, exempt, assign, import, activate_version, correction, grant_permission, revoke_permission, export, snapshot, login |
+| action | CharField | no | create, update, archive, unarchive, status_change, submit, reopen, exempt, assign, import, activate_version, correction, grant_permission, revoke_permission, export, snapshot, login, view_as_start, view_as_stop |
 | entity_type | CharField | no | app_label.ModelName |
 | entity_id | BigIntegerField | yes |  |
 | entity_repr | CharField | no |  |

@@ -59,6 +59,11 @@ def page(request, key):
         today = timezone.localdate()
         person = ctx["person"]
         ctx["cal"] = hub.calendar(person, today, funding.picked_for(person, today))
+    if key == "sitevisit-2026":
+        # Names members put on the photographs (MW 2026-12-14)
+        from . import photo_views
+
+        ctx.update(photo_views.page_context(request))
     return render(request, f"hub/pages/{key}.html", ctx)
 
 

@@ -2130,3 +2130,7 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* The "i" sits right after its label's words, not on a line of its own (MW 2026-12-01) */
 .lab-i{display:inline-flex;align-items:center;gap:6px}
 .lab-i .whyq{margin:0}
+
+/* Names on photographs, staff list (MW 2026-12-14) */
+.pt-thumb { display: block; width: 96px; height: 64px; object-fit: cover; border-radius: 6px; }
+.pt-tbl td, .pt-tbl th { vertical-align: middle; }

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Names on photographs · {{ platform_name }}{% endblock %}
+{% block content %}
+{# MW 2026-12-14, approved build: members put their own names on the Site Visit photographs; the CNAP team can take one off. #}
+<div class="head"><div><h1>Names on photographs</h1><p>Members add their own names to the <a href="{{ page }}">2026 Site Visit photographs</a>. Only the person can add or move their name. Names show to members, and to nobody once they leave CNAP. {{ tags|length }} name{{ tags|length|pluralize }} from {{ people }} {{ people|pluralize:"person,people" }} so far.</p></div></div>
+<div class="panel"><table class="tbl pt-tbl"><thead><tr><th scope="col">Photograph</th><th scope="col">Name</th><th scope="col">Added</th><th scope="col"><span class="sr-only">Take off</span></th></tr></thead><tbody>
+{% for t in tags %}<tr><td><a href="{{ page }}#{{ t.anchor }}" title="Opens the photograph on the members’ page."><img class="pt-thumb" src="{{ t.thumb }}" alt="Photograph {{ t.anchor }}" width="96" height="64" loading="lazy"></a></td><th scope="row">{{ t.person.full_name }}</th><td>{{ t.created_at|date:"F j, Y" }}</td>
+<td>{% if can_remove %}<form method="post">{% csrf_token %}<input type="hidden" name="tag" value="{{ t.pk }}"><button class="btn" type="submit" onclick="return confirm('Take {{ t.person.full_name|escapejs }}’s name off this photograph?')">Take off</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">No names yet. Members add them from the photographs page.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

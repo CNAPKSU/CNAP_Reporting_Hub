@@ -1072,3 +1072,40 @@ class SiteVisitRSVP(TimestampedModel):
 
     def __str__(self):
         return f"{self.person} · {self.year} · {self.get_attend_display()}"
+
+
+class PhotoTag(TimestampedModel):
+    """A member's own name on a Site Visit photograph, at the spot where they stand (MW 2026-12-14, approved build
+    with its migration). Only the person can add, move, or remove their own name; the CNAP team can take one off.
+    Names show to signed-in members only, because the photographs page is behind sign-in."""
+
+    photo = models.CharField(
+        max_length=60,
+        help_text="The gallery and the photograph's file name without its ending, such as sv2026/sv-03.",
+    )
+    person = models.ForeignKey(Person, on_delete=models.CASCADE, related_name="photo_tags")
+    x = models.DecimalField(
+        max_digits=5,
+        decimal_places=4,
+        help_text="Where the person stands, from the photograph's left edge (0) to its right edge (1).",
+    )
+    y = models.DecimalField(
+        max_digits=5,
+        decimal_places=4,
+        help_text="Where the person stands, from the photograph's top edge (0) to its bottom edge (1).",
+    )
+
+    class Meta:
+        db_table = "photo_tags"
+        ordering = ["photo", "x"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["photo", "person"], name="one_tag_per_person_per_photo"
+            ),
+            models.CheckConstraint(
+                condition=Q(x__gte=0, x__lte=1, y__gte=0, y__lte=1), name="photo_tag_inside_photo"
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.person} · {self.photo}"

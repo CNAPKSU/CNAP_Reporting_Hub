@@ -64,6 +64,11 @@ working in, this repository is sufficient on its own.
 - Never fabricate row-level data from aggregates. Imported Year 6–9 aggregates are stored as
   aggregates with provenance `historical` and have no drill-down.
 
+## Latest (2026-12-14)
+
+Names on the Site Visit photographs: members put their own name where they stand on a photograph; administrators see
+and can remove names. New table `photo_tags` (migration `outcomes/0021_photo_tags`). See `docs/decisions.md`, 2026-12-14.
+
 ## Next up (2026-11-15)
 
 Going live: `docs/go-live.md` lists what is ready, what K-State IT must settle first, the decisions for MW, and

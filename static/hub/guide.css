@@ -3156,16 +3156,67 @@ dialog.fbk .fbk-proto{margin:0!important}
 
 
 /* Photo viewer (MW 2026-12-01) */
-.pv{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(14,12,18,.94)}
+.pv{position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;background:rgba(14,12,18,.97)}
 .pv[hidden]{display:none}
-.pv-f{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100vh;padding:48px 0 24px}
-.pv-f img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:4px}
-.pv-f figcaption{display:flex;gap:16px;font:400 14.5px/21px var(--sans,system-ui);color:#e9e5ee}
-.pv-n{color:#b4adbd;white-space:nowrap}
-.pv button{width:52px;height:52px;margin:auto;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:300 34px/1 var(--sans,system-ui);cursor:pointer}
-.pv button:hover,.pv button:focus-visible{background:rgba(255,255,255,.24);outline:none}
+.pv-f{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100vh;padding:48px 0 20px;min-width:0}
+.pv-stage{position:relative;line-height:0;max-width:100%;outline:none}
+.pv-f img{display:block;max-width:100%;max-height:calc(100vh - 140px);border-radius:4px}
+.pv-f figcaption{display:grid;justify-items:center;gap:10px;max-width:min(100%,880px);font:400 14.5px/21px var(--sans,system-ui);color:#e9e5ee;text-align:center}
+.pv-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.pv .pv-n{margin:0;font:inherit;color:#b4adbd;white-space:nowrap}
+.pv>button{width:52px;height:52px;margin:auto;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:300 34px/1 var(--sans,system-ui);cursor:pointer}
+.pv>button:hover,.pv>button:focus-visible{background:rgba(255,255,255,.24);outline:none}
 .pv-x{position:absolute;top:14px;right:14px;margin:0!important;width:44px!important;height:44px!important;font-size:28px!important}
-@media (max-width:640px){.pv{grid-template-columns:44px minmax(0,1fr) 44px}.pv button{width:40px;height:40px;font-size:28px}}
+@media (max-width:640px){.pv{grid-template-columns:44px minmax(0,1fr) 44px}.pv>button{width:40px;height:40px;font-size:28px}}
+/* Names on the photographs (MW 2026-12-14). A dot where each person stands; the name shows on hover, focus, a tap,
+   or "Show names". Under the photograph: the names left to right, and This is me. */
+.pv:has(.pv-who) .pv-f img{max-height:calc(100vh - 232px)}
+.pv-pins{position:absolute;inset:0}
+.pv-pin,.pv-ghost{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-dot{position:absolute;left:9px;top:9px;width:18px;height:18px;border-radius:50%;background:rgba(81,40,136,.55);box-shadow:0 0 0 2px #fff,0 1px 6px rgba(0,0,0,.55);transition:transform .15s}
+.pv-mine .pv-dot{background:#e8c98a}
+.pv-pin:focus-visible{outline:none}
+.pv-pin:focus-visible .pv-dot,.pv-pin.on .pv-dot,.pv-pin.tap .pv-dot,.pv-pin:hover .pv-dot{transform:scale(1.25);background:var(--purple,#512888)}
+.pv-mine.on .pv-dot,.pv-mine.tap .pv-dot,.pv-mine:hover .pv-dot,.pv-mine:focus-visible .pv-dot{background:#d9a945}
+.pv-lab{position:absolute;left:50%;bottom:calc(50% + 14px);transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:#fff;color:var(--ink,#1d1b21);font:600 13px/18px var(--sans,system-ui);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .12s}
+.pv-l .pv-lab{transform:translateX(-14px)}
+.pv-r .pv-lab{transform:translateX(calc(-100% + 14px))}
+.pv-b .pv-lab{bottom:auto;top:calc(50% + 14px)}
+.pv-pin:hover .pv-lab,.pv-pin:focus-visible .pv-lab,.pv-pin.on .pv-lab,.pv-pin.tap .pv-lab,.pv-showall .pv-lab,.pv-ghost .pv-lab{opacity:1}
+.pv-pin.on,.pv-pin.tap,.pv-pin:hover,.pv-pin:focus-visible{z-index:2}
+.pv-showall .pv-lab{font-size:12px;padding:2px 8px;bottom:calc(50% + 11px)}
+.pv-showall .pv-b .pv-lab{top:calc(50% + 11px)}
+.pv-showall .pv-pin.on .pv-lab,.pv-showall .pv-pin.tap .pv-lab{font-size:13px;padding:4px 10px}
+.pv-placing .pv-stage{cursor:crosshair}
+.pv-placing .pv-pin{opacity:.35;pointer-events:none}
+.pv-ghost{z-index:3;pointer-events:none}
+.pv-ghost .pv-dot{background:#e8c98a;box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(232,201,138,.45),0 1px 6px rgba(0,0,0,.55)}
+.pv-ghost .pv-lab{background:#e8c98a}
+.pv-placing .pv-stage::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 3px #e8c98a;pointer-events:none}
+.pv-who{display:grid;gap:4px;justify-items:center}
+.pv-wl{margin:0;color:#b4adbd;font-size:13.5px}
+.pv-names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
+.pv-names li+li::before{content:"·";margin-right:6px;color:#7d7586}
+.pv-names a,.pv-names span[data-pid]{color:#fff;font-weight:600;text-decoration:none;border-radius:4px;padding:1px 3px;outline:none}
+.pv-names a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.pv-names .on,.pv-names a:focus-visible,.pv-names span:focus-visible{background:rgba(255,255,255,.16);text-decoration-color:#fff}
+.pv-you{font-weight:400;color:#e8c98a}
+.pv-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pv-acts [hidden]{display:none}
+.pv-btn{min-height:36px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 13.5px/20px var(--sans,system-ui);cursor:pointer}
+.pv-btn:hover,.pv-btn:focus-visible{background:rgba(255,255,255,.12);border-color:#fff;outline:none}
+.pv-me{background:#fff;border-color:#fff;color:var(--purple-ink,#3c1d66)}
+.pv-me:hover,.pv-me:focus-visible{background:#efe6fc;color:var(--purple-ink,#3c1d66)}
+.pv-placing .pv-me{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.pv-btn[aria-pressed="true"]{background:rgba(255,255,255,.16);border-color:#fff}
+.pv-hint{margin:0;min-height:20px;max-width:60ch;color:#e8c98a;font-size:13.5px}
+.pv-busy .pv-acts,.pv-busy .pv-stage{opacity:.7;pointer-events:none}
+.pg-real .pv-badge{position:absolute;left:8px;bottom:8px;padding:2px 9px;border-radius:10px;background:rgba(20,11,26,.78);color:#fff;font:600 11.5px/17px var(--sans,system-ui);pointer-events:none}
+.pg-real a{position:relative}
+.pg-hero .pg-tagnote{margin:16px 0 0;max-width:52ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.82)}
+.pg-hero .pg-tagnote b{color:#fff;font-weight:600}
+@media (max-width:640px){.pv-f{padding:56px 0 14px}.pv:has(.pv-who) .pv-f img{max-height:calc(100vh - 270px)}.pv-pin,.pv-ghost{width:44px;height:44px;margin:-22px 0 0 -22px}.pv-dot{left:14px;top:14px;width:16px;height:16px}.pv-showall .pv-lab{font-size:11px;padding:1px 6px}}
+@media (prefers-reduced-motion:reduce){.pv-dot,.pv-lab{transition:none}}
 
 /* Gallery: the big photograph's top lines up with the small ones (MW 2026-12-01). The hero's .pg-lead paragraph
    rule was giving the big tile a top margin. */

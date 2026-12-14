@@ -24,6 +24,7 @@
         <p class="pg-kick">May 27 and 28, 2026 · Manhattan, Kansas</p>
         <h1 id="t">The 2026 Site Visit, in photographs</h1>
         <p class="pg-lead">56 photographs from the 2026 Site Visit: the whole Center on the atrium steps, smaller groups, and the poster session.</p>
+        {% if photo_names %}<p class="pg-tagnote">Are you in a photograph? Open it, choose <b>This is me</b>, and tap where you are. Your name shows to signed-in CNAP members, and you can take it off anytime.</p>{% endif %}
         <div class="pg-act"><a class="btn pg-pri" href="{% url 'portal:hub_sitevisit' %}">Plan for the 2027 Site Visit</a><a class="btn pg-sec" href="mailto:cnap@ksu.edu?subject=Photographs%20from%20the%202026%20Site%20Visit&amp;body=Name%3A%0A%0AWhat%20the%20photographs%20show%3A%0A%0AA%20link%20to%20the%20photographs%2C%20or%20attach%20them%3A%0A">Share your photographs</a></div>
       </div>
       <div class="pg-collage" aria-hidden="true">
@@ -44,6 +45,7 @@ function spy(){var y=innerHeight*.35,cur=-1;ss.forEach(function(h,i){if(h&&h.get
 addEventListener('scroll',spy,{passive:true});spy();})();</script>
 {% include "_feedback.html" %}
 <script src="{% static 'hub/page.js' %}" defer></script>
+{% if photo_names %}{{ photo_names|json_script:"pv-names" }}{% endif %}
 <script src="{% static 'hub/photoview.js' %}" defer></script>
 <script src="{% static 'js/dropclose.js' %}" defer></script>
 <script src="{% static 'js/bubbles.js' %}" defer></script>
