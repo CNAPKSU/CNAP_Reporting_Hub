@@ -267,6 +267,91 @@ def test_preview_and_opt_out_need_the_code_too(client, center):
     assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
 
 
+def _open_mentoring(person, period):
+    """A confidential mentoring form this person can still change."""
+    from apps.reporting.services import responses as rs
+
+    return next(
+        x
+        for x in Assignment.objects.filter(
+            person=person,
+            form_definition__confidentiality_class="mentoring",
+            reporting_period=period,
+        )
+        if rs.is_editable(x, person.user)
+    )
+
+
+def _enter_code(client, a):
+    client.get(f"/accounts/code/?next=/tasks/{a.pk}/")
+    code = re.search(r"code is (\d{6})", mail.outbox[-1].body).group(1)
+    client.post("/accounts/code/", {"code": code, "next": f"/tasks/{a.pk}/"})
+
+
+def test_every_confidential_form_address_needs_the_code(client, center):
+    """MW 2026-12-15: autosave, the Excel template and Edit again ran without the code check. Each address that
+    reads or changes a confidential mentoring form asks for the code first, and changes nothing without it."""
+    santos = User.objects.get(username="santos").person
+    a = _open_mentoring(santos, center)
+    done = (
+        Assignment.objects.filter(
+            person=santos,
+            form_definition__confidentiality_class="mentoring",
+            reporting_period=center,
+        )
+        .exclude(pk=a.pk)
+        .first()
+    )
+    Assignment.objects.filter(pk=done.pk).update(status="submitted")
+    _link_session(client, santos)
+    before = (a.responses.count(), a.status, a.updated_at)
+
+    r = client.post(f"/tasks/{a.pk}/autosave/", {"q-item_01": "agree"})
+    assert r.status_code == 403 and r.json() == {"ok": False, "reason": "code"}
+    r = client.post(f"/tasks/{a.pk}/", {"action": "draft"})
+    assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
+    r = client.post(f"/tasks/{a.pk}/", {"action": "submit"})
+    assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
+    r = client.post(f"/tasks/{done.pk}/edit/", {})  # reopening a submitted form changes it
+    assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
+    r = client.get(f"/tasks/{a.pk}/sheet/anything/")
+    assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
+    r = client.get(f"/tasks/{a.pk}/print/")
+    assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
+
+    a.refresh_from_db()
+    done.refresh_from_db()
+    assert (a.responses.count(), a.status, a.updated_at) == before
+    assert done.status == "submitted"
+
+    _enter_code(client, a)
+    r = client.post(f"/tasks/{a.pk}/autosave/", {})
+    assert r.status_code == 200 and r.json()["ok"] is True
+
+
+def test_code_check_leaves_other_forms_and_password_sessions_alone(client, center):
+    """The check is only for confidential mentoring forms opened from a link session."""
+    santos = User.objects.get(username="santos")
+    from apps.reporting.services import responses as rs
+
+    other = next(
+        x
+        for x in Assignment.objects.filter(person=santos.person, reporting_period=center).exclude(
+            form_definition__confidentiality_class="mentoring"
+        )
+        if rs.is_editable(x, santos)
+    )
+    _link_session(client, santos.person)
+    r = client.post(f"/tasks/{other.pk}/autosave/", {})
+    assert r.status_code == 200 and r.json()["ok"] is True
+
+    client.logout()
+    client.force_login(santos)  # not a link session
+    a = _open_mentoring(santos.person, center)
+    r = client.post(f"/tasks/{a.pk}/autosave/", {})
+    assert r.status_code == 200 and r.json()["ok"] is True
+
+
 def test_admin_login_goes_through_the_throttled_page(client, center):
     r = client.get("/admin/login/?next=/admin/")
     assert r.status_code == 302 and r["Location"].startswith("/accounts/login/")
