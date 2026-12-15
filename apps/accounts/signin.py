@@ -253,6 +253,68 @@ def send_link_for(person, by):
     return True, f"Sign-in link sent to {email}. It works once and lasts {LINK_DAYS} days."
 
 
+SET_PASSWORD_HOURS = 24
+SET_PASSWORDS_PER_HOUR = 3
+
+
+def send_set_password_for(person, by):
+    """An administrator emails another administrator a link to choose their own password (MW 2026-12-15).
+    Administrators never get sign-in links, and the Hub had no other way for one to set a first password.
+    Django's password-reset token: it works once (it stops working as soon as the password changes) and
+    expires after PASSWORD_RESET_TIMEOUT (24 hours). Returns (sent, message)."""
+    from django.contrib.auth.tokens import default_token_generator
+    from django.utils.encoding import force_bytes
+    from django.utils.http import urlsafe_base64_encode
+
+    user = getattr(person, "user", None)
+    email = person.primary_email
+    if user is None or link_refusal(person) != "password":
+        return False, "Set-password links are only for administrators. Send a sign-in link instead."
+    if not user.is_enabled or not user.is_active:
+        return False, "Their sign-in is turned off. Turn it back on first."
+    if user == by:
+        return False, "Use Change password in your own account menu."
+    if not email:
+        return False, f"{person} has no email on file. Add one under Email first."
+    recent = AuditLog.objects.filter(
+        entity_type="people.Person",
+        entity_id=person.pk,
+        at__gte=timezone.now() - timedelta(hours=1),
+        new_value__has_key="set_password_link_sent",
+    ).count()
+    if recent >= SET_PASSWORDS_PER_HOUR:
+        return (
+            False,
+            f"{person} has had {SET_PASSWORDS_PER_HOUR} set-password links in the last hour. Try later.",
+        )
+    uid = urlsafe_base64_encode(force_bytes(user.pk))
+    token = default_token_generator.make_token(user)
+    url = f"{settings.SITE_URL}/accounts/set-password/{uid}/{token}/"
+    _send(
+        subject="Choose your CNAP Member Hub password",
+        message=render_to_string(
+            "email/set_password.txt",
+            {
+                "person": person,
+                "url": url,
+                "hours": SET_PASSWORD_HOURS,
+                "username": user.username,
+                "site": settings.SITE_URL,
+                "by": by.person,
+            },
+        ),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[email],
+    )
+    record_event(
+        by, AuditLog.Action.UPDATE, person, new={"set_password_link_sent": "by administrator"}
+    )
+    return (
+        True,
+        f"Set-password link sent to {email}. It works once and lasts {SET_PASSWORD_HOURS} hours.",
+    )
+
+
 def find_link(token):
     """The usable link for a token, or None (unknown, used or expired)."""
     link = SignInLink.objects.filter(token_hash=_hash(token or "")).select_related("person").first()

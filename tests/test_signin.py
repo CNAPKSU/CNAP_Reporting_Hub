@@ -465,3 +465,95 @@ def test_only_full_administrators_can_send_links(client, center):
     mail.outbox.clear()
     assert client.post(f"/manage/people/{p.pk}/send-link/").status_code == 403
     assert not mail.outbox
+
+
+# ---------------------------------------------------------------- set-password links for administrators (MW 2026-12-15)
+
+
+def _set_password_url(msg):
+    return re.search(r"http://testserver(/accounts/set-password/[^\s]+/)", msg.body).group(1)
+
+
+def _other_admin():
+    from apps.accounts.models import ApplicationRole, UserRole
+
+    p = Person.objects.create(first_name="Heather", last_name="Director")
+    PersonEmail.objects.create(person=p, email="hd@example.org", is_primary=True)
+    u = User.objects.create_user("hdirector", "hd@example.org", None, person=p)
+    u.set_unusable_password()
+    u.save()
+    UserRole.objects.create(user=u, role=ApplicationRole.objects.get(code="center_leadership"))
+    return u
+
+
+def test_administrator_chooses_own_password_from_an_emailed_link(client, center):
+    heather = _other_admin()
+    client.login(username="mwills", password="Demo-Password-2026")
+    page = client.get(f"/manage/people/{heather.person.pk}/").content.decode()
+    assert "Heather has no password yet." in page and "Send a set-password link" in page
+    assert "Send a sign-in link" not in page
+    mail.outbox.clear()
+    client.post(f"/manage/people/{heather.person.pk}/send-set-password/")
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["hd@example.org"]
+    assert "username, hdirector" in mail.outbox[0].body
+    url = _set_password_url(mail.outbox[0])
+
+    other = type(client)()
+    r = other.get(url)  # Django moves the token into the session and redirects
+    assert r.status_code == 302
+    form_url = r["Location"]
+    assert "Choose your password" in other.get(form_url).content.decode()
+    r = other.post(form_url, {"new_password1": "short", "new_password2": "short"})
+    assert "_auth_user_id" not in other.session and r.status_code == 200
+    good = "Plasticity-Brain-2027!"
+    r = other.post(form_url, {"new_password1": good, "new_password2": good})
+    assert r.status_code == 302 and r["Location"] == "/accounts/login/"
+    assert "_auth_user_id" not in other.session  # not signed in by the link
+    heather.refresh_from_db()
+    assert heather.check_password(good)
+    assert other.login(username="hdirector", password=good)
+
+    # the link works once
+    third = type(client)()
+    r = third.get(url, follow=True)
+    assert "already been used or has expired" in r.content.decode()
+    from apps.audit.models import AuditLog
+
+    assert AuditLog.objects.filter(
+        entity_id=heather.person.pk, new_value__set_password_link_sent="by administrator"
+    ).exists()
+    assert AuditLog.objects.filter(
+        entity_id=heather.person.pk, new_value__password_set="from emailed link"
+    ).exists()
+
+
+def test_set_password_links_only_for_administrators(client, center):
+    p = outside_person()
+    client.login(username="mwills", password="Demo-Password-2026")
+    mail.outbox.clear()
+    r = client.post(f"/manage/people/{p.pk}/send-set-password/", follow=True)
+    assert not mail.outbox and "only for administrators" in r.content.decode()
+    me = User.objects.get(username="mwills").person
+    r = client.post(f"/manage/people/{me.pk}/send-set-password/", follow=True)
+    assert not mail.outbox and "Change password" in r.content.decode()
+
+
+def test_set_password_link_expires(client, center, settings):
+    heather = _other_admin()
+    client.login(username="mwills", password="Demo-Password-2026")
+    client.post(f"/manage/people/{heather.person.pk}/send-set-password/")
+    url = _set_password_url(mail.outbox[-1])
+    settings.PASSWORD_RESET_TIMEOUT = -1
+    other = type(client)()
+    assert "already been used or has expired" in other.get(url, follow=True).content.decode()
+
+
+def test_view_only_administrators_cannot_send_set_password_links(client, center):
+    heather = _other_admin()
+    heather.set_password("x-Password-2026!")
+    heather.save()
+    client.login(username="hdirector", password="x-Password-2026!")
+    me = User.objects.get(username="mwills").person
+    mail.outbox.clear()
+    assert client.post(f"/manage/people/{me.pk}/send-set-password/").status_code == 403
+    assert not mail.outbox

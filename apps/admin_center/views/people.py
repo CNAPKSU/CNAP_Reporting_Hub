@@ -644,6 +644,15 @@ def person_send_link(request, pk):
     return redirect("manage:person", pk)
 
 
+@manage_action
+def person_send_set_password(request, pk):
+    """Email an administrator a link to choose their own password (MW 2026-12-15)."""
+    p = get_object_or_404(Person, pk=pk)
+    sent, text = signin.send_set_password_for(p, request.user)
+    (messages.success if sent else messages.error)(request, text)
+    return redirect("manage:person", pk)
+
+
 PERSON_DOC_TYPES = (".pdf", ".docx", ".doc")
 
 

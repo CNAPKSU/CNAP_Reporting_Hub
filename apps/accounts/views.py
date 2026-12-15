@@ -149,3 +149,30 @@ def request_access(request):
         prototype.template(request, "access", "proto/registration/access_request.html"),
         {"sent": sent},
     )
+
+
+class SetPasswordView(auth_views.PasswordResetConfirmView):
+    """Choose a password from an emailed set-password link (MW 2026-12-15). Django checks the token, keeps it
+    out of the address bar, and the link stops working once the password is set. Signs no one in: the person
+    then signs in on the regular page."""
+
+    template_name = "registration/set_password.html"
+    post_reset_login = False
+
+    def get_success_url(self):
+        return "/accounts/login/"
+
+    def form_valid(self, form):
+        from apps.audit.models import AuditLog, record_event
+
+        response = super().form_valid(form)
+        record_event(
+            form.user,
+            AuditLog.Action.UPDATE,
+            form.user.person,
+            new={"password_set": "from emailed link"},
+        )
+        messages.success(
+            self.request, "Your password is set. Sign in with your username and new password."
+        )
+        return response

@@ -182,6 +182,8 @@ EVALUATOR_EMAIL = env("EVALUATOR_EMAIL")
 # Emailed sign-in links (decisions.md 2026-10-24). K-State people may use links only until single sign-on is on.
 SIGNIN_LINK_DAYS = 7
 SIGNIN_CODE_MINUTES = 15
+# Set-password links for administrators (MW 2026-12-15) are Django password-reset tokens: 24 hours, then they stop.
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
 SIGNIN_LINKS_FOR_KSTATE = env.bool("SIGNIN_LINKS_FOR_KSTATE", default=not SSO_ENABLED)
 
 # Publications and grants (decisions.md 2026-10-26).
