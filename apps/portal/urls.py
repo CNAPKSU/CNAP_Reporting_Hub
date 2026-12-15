@@ -2,7 +2,7 @@ from django.urls import path
 
 from apps.analytics import feedback_views
 
-from . import clicks, hub_pages, sitevisit_views, views
+from . import clicks, hub_pages, phototags, sitevisit_views, views
 from . import funding_views as fv
 from . import outcome_views as ov
 
@@ -32,6 +32,8 @@ urlpatterns = [
     path("hub/link-counts/", clicks.report, name="home_link_counts"),
     path("site-visit/rsvp/", sitevisit_views.rsvp, name="sitevisit_rsvp"),  # MW 2026-11-15
     path("site-visit/rsvps/", sitevisit_views.staff_list, name="sitevisit_rsvps"),
+    path("site-visit/photos/tag/", phototags.tag, name="photo_tag"),  # MW 2026-12-15
+    path("site-visit/photos/untag/", phototags.untag, name="photo_untag"),
     path("results/", views.center_results, name="center_results"),
     path("core-reports/", views.core_reports, name="core_reports"),
     path("core-reports/<int:pk>/", views.core_report, name="core_report"),

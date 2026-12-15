@@ -579,6 +579,7 @@ def profile(request):
             "gy": gy,
             "gy_start": 2016 + gy,
             "effort": effort,
+            "photo_tags": person.photo_tags.order_by("photo"),  # MW 2026-12-15
         },
     )
 
