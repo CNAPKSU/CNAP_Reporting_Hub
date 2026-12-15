@@ -21,6 +21,11 @@ CORES = [
     ("BN", "Behavioral Neuroscience Core", 1),
     ("NI", "Neuroinformatics Core", 2),
     ("CN", "Cognitive Neuroscience Core", 3),
+    (
+        "ADMIN",
+        "Administrative Core",
+        4,
+    ),  # MW 2026-12-15: a full core, like the three research cores
 ]
 
 RESOURCES = [

@@ -102,7 +102,8 @@ def test_gaps_and_two_reports_for_a_two_director_core(client, center):
 def test_admin_core_is_left_out(center):
     from apps.people.models import Core
 
-    Core.objects.create(code="ADMIN", name="Administrative Core", sort_order=0)
+    # reference data now seeds the Administrative Core (MW 2026-12-15)
+    Core.objects.get_or_create(code="ADMIN", defaults={"name": "Administrative Core"})
     assert "ADMIN" not in [c["core"].code for c in rppr.table2(center.grant_year)["cores"]]
 
 
