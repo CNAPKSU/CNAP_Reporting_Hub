@@ -57,6 +57,7 @@ urlpatterns = [
     path("people/<int:pk>/effort/", people.person_effort, name="person_effort"),
     path("people/<int:pk>/apply-docs/", people.person_apply_docs, name="person_apply_docs"),
     path("people/<int:pk>/account/", people.person_account, name="person_account"),
+    path("people/<int:pk>/send-link/", people.person_send_link, name="person_send_link"),
     path("people/<int:pk>/roster/", people.person_roster, name="person_roster"),
     path("people/<int:pk>/emails/add/", people.person_email_add, name="person_email_add"),
     path("people/<int:pk>/documents/add/", people.person_doc_add, name="person_doc_add"),

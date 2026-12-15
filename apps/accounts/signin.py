@@ -215,6 +215,44 @@ def request_link(email, ip=None):
     return None
 
 
+REFUSAL_TEXT = {
+    "off": "Their sign-in is turned off, or they're marked inactive. Turn it back on first.",
+    "password": "Administrators never get sign-in links. They sign in with their password.",
+    "kstate": "K-State people sign in with K-State single sign-on, not a link.",
+}
+
+
+def send_link_for(person, by):
+    """An administrator sends a person a fresh sign-in link from their page (MW 2026-12-15).
+    Same link, same email, same hourly limit as when the person asks for one. Returns (sent, message)."""
+    email = person.primary_email
+    if not email:
+        return False, f"{person} has no email on file. Add one under Email first."
+    reason = link_refusal(person)
+    if reason:
+        return False, REFUSAL_TEXT.get(reason, "This person can't use a sign-in link.")
+    recent = SignInLink.objects.filter(
+        email__iexact=email, created_at__gte=timezone.now() - timedelta(hours=1)
+    ).count()
+    if recent >= LINKS_PER_HOUR:
+        return False, (
+            f"{person} has had {LINKS_PER_HOUR} sign-in links in the last hour. "
+            "Ask them to use the newest one, or try again later."
+        )
+    url = make_link(person, email, "admin")
+    _send(
+        subject="Your CNAP Member Hub sign-in link",
+        message=render_to_string(
+            "email/signin_link.txt",
+            {"person": person, "url": url, "days": LINK_DAYS, "site": settings.SITE_URL},
+        ),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[email],
+    )
+    record_event(by, AuditLog.Action.UPDATE, person, new={"signin_link_sent": "by administrator"})
+    return True, f"Sign-in link sent to {email}. It works once and lasts {LINK_DAYS} days."
+
+
 def find_link(token):
     """The usable link for a token, or None (unknown, used or expired)."""
     link = SignInLink.objects.filter(token_hash=_hash(token or "")).select_related("person").first()

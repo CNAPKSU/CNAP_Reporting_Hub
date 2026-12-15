@@ -397,3 +397,71 @@ def test_link_opened_while_signed_in_is_never_blank(client, center):
     path3 = signin.make_link(other, "bo@example.org").replace("http://testserver", "").split("?")[0]
     r = client.get(path3)
     assert "Signing in as" in r.content.decode()
+
+
+# ---------------------------------------------------------------- an administrator sends a link (MW 2026-12-15)
+
+
+def test_administrator_sends_a_sign_in_link_from_the_person_page(client, center):
+    p = outside_person()
+    client.login(username="mwills", password="Demo-Password-2026")
+    page = client.get(f"/manage/people/{p.pk}/").content.decode()
+    assert "Send a sign-in link" in page
+    mail.outbox.clear()
+    r = client.post(f"/manage/people/{p.pk}/send-link/")
+    assert r.status_code == 302
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["ada@example.org"]
+    m = link_from(mail.outbox[0])
+    assert m and SignInLink.objects.get(person=p).purpose == "admin"
+    from apps.audit.models import AuditLog
+
+    assert AuditLog.objects.filter(
+        entity_id=p.pk, new_value__signin_link_sent="by administrator"
+    ).exists()
+    # the link signs the person in, once
+    other = type(client)()
+    other.post(m.group(1))
+    assert other.get("/tasks/").status_code == 200
+
+
+def test_sending_links_keeps_the_same_limits(client, center):
+    p = outside_person()
+    client.login(username="mwills", password="Demo-Password-2026")
+    mail.outbox.clear()
+    for _ in range(3):
+        client.post(f"/manage/people/{p.pk}/send-link/")
+    r = client.post(f"/manage/people/{p.pk}/send-link/", follow=True)
+    assert len(mail.outbox) == 3 and "in the last hour" in r.content.decode()
+
+
+def test_no_link_for_administrators_or_people_without_email(client, center):
+    client.login(username="mwills", password="Demo-Password-2026")
+    admin = User.objects.get(username="mwills").person
+    other_admin = (
+        User.objects.filter(user_roles__role__code__in=["administrator", "center_leadership"])
+        .exclude(username="mwills")
+        .first()
+    )
+    target = other_admin.person if other_admin else admin
+    page = client.get(f"/manage/people/{target.pk}/").content.decode()
+    assert "Send a sign-in link" not in page
+    mail.outbox.clear()
+    r = client.post(f"/manage/people/{target.pk}/send-link/", follow=True)
+    assert not mail.outbox and "never get sign-in links" in r.content.decode()
+
+    nobody = Person.objects.create(first_name="No", last_name="Email")
+    assert "Send a sign-in link" not in client.get(f"/manage/people/{nobody.pk}/").content.decode()
+    r = client.post(f"/manage/people/{nobody.pk}/send-link/", follow=True)
+    assert not mail.outbox and "no email on file" in r.content.decode()
+
+
+def test_only_full_administrators_can_send_links(client, center):
+    p = outside_person()
+    viewer = User.objects.filter(user_roles__role__code="center_leadership").first()
+    viewer.set_password("x-Password-2026!")
+    viewer.save()
+    client.login(username=viewer.username, password="x-Password-2026!")
+    assert "Send a sign-in link" not in client.get(f"/manage/people/{p.pk}/").content.decode()
+    mail.outbox.clear()
+    assert client.post(f"/manage/people/{p.pk}/send-link/").status_code == 403
+    assert not mail.outbox
