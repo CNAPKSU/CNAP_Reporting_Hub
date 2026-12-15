@@ -323,3 +323,16 @@ def test_person_edit_fields_explain_themselves(client, evaluator, reference):
     assert "Foreign organization(s)" in page and "Job title" in page and "eRA Commons ID" in page
     assert "eRA’s guide to creating and managing an eRA Commons account" in page
     assert 'class="whyq whyi"' in page
+
+
+def test_administrative_core_is_a_core(client, evaluator):
+    """MW 2026-12-15: the Administrative Core is a full core, offered wherever a core is chosen."""
+    from apps.people.models import Core
+
+    admin_core = Core.objects.get(code="ADMIN")
+    assert admin_core.name == "Administrative Core" and admin_core.is_active
+    assert [c.code for c in Core.objects.all()] == ["BN", "NI", "CN", "ADMIN"]
+    client.force_login(evaluator)
+    p = Person.objects.create(first_name="Kim", last_name="Admin")
+    page = client.get(reverse("manage:person", args=[p.pk])).content.decode()
+    assert f'<option value="{admin_core.pk}">Administrative Core</option>' in page
