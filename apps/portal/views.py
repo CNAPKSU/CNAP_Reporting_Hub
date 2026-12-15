@@ -234,6 +234,9 @@ def autosave(request, pk):
     from django.utils import timezone as _tz
 
     a = _own_assignment(request, pk)
+    # Same code check as opening the form (MW 2026-12-15). A JSON caller can't follow the redirect, so refuse.
+    if presenters.confidential_gate(request, a):
+        return JsonResponse({"ok": False, "reason": "code"}, status=403)
     if not rs.is_editable(a, request.user) or a.reporting_period.in_preview:
         return JsonResponse({"ok": False, "reason": "locked"}, status=409)
     try:
@@ -305,6 +308,9 @@ def sheet_template(request, pk, section):
     from apps.reporting.services import sheets
 
     a = _own_assignment(request, pk)
+    gate = presenters.confidential_gate(request, a)
+    if gate:
+        return gate
     sec = next(
         (s for s in FormSchema(a.form_version).sections if s.code == section and s.is_repeatable),
         None,
@@ -354,6 +360,9 @@ def opt_out(request, pk):
 def edit_again(request, pk):
     """The respondent reopens their own submitted form while the period is open; the submitted copy is kept."""
     a = _own_assignment(request, pk)
+    gate = presenters.confidential_gate(request, a)
+    if gate:
+        return gate
     if not rs.can_self_reopen(a, request.user):
         messages.error(
             request, "This survey or report can’t be changed now. Ask the evaluator if you need to."
