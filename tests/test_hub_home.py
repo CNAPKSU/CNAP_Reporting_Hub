@@ -215,3 +215,21 @@ def test_ribbon_menus_list_only_pages_the_app_has(client, django_user_model):
         for href in set(re.findall(r'<div class="rb-p"[^>]*>(.*?)</div>', html, re.S)):
             for u in re.findall(r'href="([^"#]+)"', href):
                 assert client.get(u).status_code == 200, u
+
+
+@override_settings(**ON)
+def test_account_menu_shows_the_name_linked_to_profile_on_every_page(client, center):
+    """MW 2026-12-15: hovering or clicking the initials shows the full name, which opens Profile, and Log out.
+    The menu's script travels with the header, so it works on Administration pages too."""
+    u = _login(client, "mwills")
+    for url in ("/", "/manage/"):
+        html = client.get(url).content.decode()
+        assert (
+            f'<a class="acct-who" href="/profile/" title="Opens your profile.">{u.person.full_name}'
+            in html
+        ), url
+        assert f'aria-label="Signed in as {u.person.full_name}: profile and log out"' in html, url
+        assert ">Log out</button>" in html, url
+        assert html.count("am.classList.toggle('open'") == 1, (
+            url
+        )  # wired once, so a click isn't undone

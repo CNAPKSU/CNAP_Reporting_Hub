@@ -140,3 +140,38 @@ def test_role_cells_are_matched_loosely():
         "center_role_other": "Visiting scholar",
     }
     assert roster_import.center_role_fields("") == {}
+
+
+def test_after_adding_someone_the_page_offers_add_another(client, evaluator, settings):
+    """MW 2026-12-15: adding people one by one, the next "Add a person" is one click from the new person's page."""
+    settings.SSO_ENABLED = False
+    client.force_login(evaluator)
+    r = client.post(
+        reverse("manage:person_new"),
+        {"first_name": "Lee", "last_name": "Next", "institution": "Kansas State University"},
+    )
+    p = Person.objects.get(last_name="Next")
+    assert (
+        r.status_code == 302 and r["Location"] == f"{reverse('manage:person', args=[p.pk])}?added=1"
+    )
+    page = client.get(r["Location"]).content.decode()
+    assert "Add another person" in page and reverse("manage:person_new") in page
+    # single sign-on is off, so the page doesn't claim K-State people use it
+    assert "signs in with an emailed link until K-State single sign-on is turned on" in page
+    # an ordinary visit to the page doesn't show it
+    assert (
+        "Add another person"
+        not in client.get(reverse("manage:person", args=[p.pk])).content.decode()
+    )
+
+
+def test_add_another_needs_someone_who_can_add_people(client, reference):
+    viewer = make_user(
+        make_person("Heather", "Bailey"),
+        username="hb",
+        role=reference["roles"]["center_leadership"],
+    )
+    p = make_person("Lee", "Next")
+    client.force_login(viewer)
+    page = client.get(f"{reverse('manage:person', args=[p.pk])}?added=1").content.decode()
+    assert "Add another person" not in page

@@ -178,3 +178,13 @@
 .hdr .hn-app .rb-secs .rb-top2{position:relative;margin-top:17px}
 .hdr .hn-app .rb-secs .rb-top2::before{content:"";position:absolute;left:12px;right:12px;top:-9px;border-top:1px solid var(--line)}
 html body .hdr .brand{padding:0!important;margin:0;border:0!important;font:inherit!important;letter-spacing:normal!important;color:inherit}html body .hdr .brand small{margin:0!important;font-family:inherit!important;font-weight:400!important;opacity:1}html body .hdr .avatar{width:34px!important;height:34px!important;padding:1px 6px!important;font:600 12px/12px var(--sans)!important;letter-spacing:.24px!important}
+
+/* Account menu (MW 2026-12-15): hovering the initials opens it, with the full name (a link to Profile) and Log out.
+   A click or Enter opens it too, for touch screens and keyboards. The initials sit in the exact middle: no side
+   padding or letter spacing to push them off center. */
+html body .hdr .avatar{padding:0!important;letter-spacing:0!important;line-height:1!important;text-align:center}
+@media (hover:hover){html body .hdr .acct:hover .acct-menu{display:block}}
+html body .hdr .acct-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+html body .hdr .acct-menu a.acct-who{display:block;padding:6px 10px 10px;margin-bottom:6px;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;line-height:20px;color:var(--ink)}
+html body .hdr .acct-menu a.acct-who:hover{background:var(--band);text-decoration:underline}
+html body .hdr .acct-menu a.acct-who span{display:block;font-weight:400;font-size:13px;color:var(--muted)}

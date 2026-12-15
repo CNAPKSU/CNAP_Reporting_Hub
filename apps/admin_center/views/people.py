@@ -1,5 +1,6 @@
 """People, CNAP relationships, projects and cores (Milestone 2)."""
 
+from django.conf import settings
 from django.contrib import messages
 from django.db.models import Count, Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -113,7 +114,8 @@ def person_new(request):
             if request.POST.get("roster"):
                 services.add_to_roster(request.user, person)
             messages.success(request, f"{person} added. Give them CNAP relationships below.")
-            return redirect("manage:person", person.pk)
+            # ?added=1 shows "Add another person" on their page (MW 2026-12-15)
+            return redirect(f"{reverse('manage:person', args=[person.pk])}?added=1")
     return render(
         request, "manage/person_new.html", {"form": form, "upload_form": RosterUploadForm()}
     )
@@ -143,6 +145,8 @@ def person(request, pk):
         "handoff_form": HandoffForm(initial={"start": timezone.localdate()}),
         "end_form": EndForm(initial={"end": timezone.localdate()}),
         "external": services.is_external(p),
+        "sso_enabled": settings.SSO_ENABLED,
+        "just_added": request.GET.get("added") == "1" and access.can_manage(request.user),
         "on_roster": services.is_on_roster(p),
         "user_account": getattr(p, "user", None),
         "can_view_as": bool(getattr(p, "user", None)) and viewas.may_view_as(request.user, p.user),
