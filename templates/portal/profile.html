@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load cnap %}
+{% extends "base.html" %}{% load cnap static %}
 {% block title %}Profile · {{ platform_name }}{% endblock %}
 {% block content %}
 <header class="profhero">
@@ -77,6 +77,13 @@
     <a class="btn small ghost" href="{% url 'portal:my_document' d.pk %}" title="Downloads your copy of {{ d.title }}, as the PDF or Word file on record.">Download</a>
   </div>
   {% endfor %}
+</div>
+{% endif %}
+{% if photo_tags %}
+<div class="panel rollsec" id="photos">
+  <h2 class="sectionhead" title="Site Visit photographs you’re tagged in. Click to see them.">Photos you’re in</h2>
+  <p class="small muted">Site Visit photographs where you, or an administrator, marked you. Open one to move or remove your tag.</p>
+  <ul class="phototag-list">{% for t in photo_tags %}<li><a href="{% url 'portal:hub_sitevisit_2026' %}#photo-{{ t.photo|cut:'sv2026/' }}" title="Opens this photograph in the 2026 Site Visit gallery."><img src="{% static 'hub/img/'|add:t.photo|add:'.jpg' %}" alt="A 2026 Site Visit photograph you’re tagged in" loading="lazy" width="160"></a></li>{% endfor %}</ul>
 </div>
 {% endif %}
 </div>

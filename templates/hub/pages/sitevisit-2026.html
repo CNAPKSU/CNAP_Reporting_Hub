@@ -44,6 +44,9 @@ function spy(){var y=innerHeight*.35,cur=-1;ss.forEach(function(h,i){if(h&&h.get
 addEventListener('scroll',spy,{passive:true});spy();})();</script>
 {% include "_feedback.html" %}
 <script src="{% static 'hub/page.js' %}" defer></script>
+{{ photo_tags|json_script:"photo-tags" }}
+<script>window.PHOTO_TAG_URLS={tag:"{% url 'portal:photo_tag' %}",untag:"{% url 'portal:photo_untag' %}"};</script>
+<script src="{% static 'hub/phototags.js' %}" defer></script>
 <script src="{% static 'hub/photoview.js' %}" defer></script>
 <script src="{% static 'js/dropclose.js' %}" defer></script>
 <script src="{% static 'js/bubbles.js' %}" defer></script>

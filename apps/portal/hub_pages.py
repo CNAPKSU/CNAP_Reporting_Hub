@@ -59,6 +59,18 @@ def page(request, key):
         today = timezone.localdate()
         person = ctx["person"]
         ctx["cal"] = hub.calendar(person, today, funding.picked_for(person, today))
+    if key == "sitevisit-2026":
+        # Tags on the photographs (MW 2026-12-15): who is where, and who may tag whom
+        from apps.accounts import access
+
+        from . import phototags
+
+        ctx["photo_tags"] = {
+            "tags": phototags.tags_for_page(request.user),
+            "me": {"id": request.user.person_id, "name": request.user.person.full_name},
+            "admin": access.can_manage(request.user),
+            "people": phototags.people_for_admin() if access.can_manage(request.user) else [],
+        }
     return render(request, f"hub/pages/{key}.html", ctx)
 
 

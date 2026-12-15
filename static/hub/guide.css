@@ -3167,6 +3167,24 @@ dialog.fbk .fbk-proto{margin:0!important}
 .pv-x{position:absolute;top:14px;right:14px;margin:0!important;width:44px!important;height:44px!important;font-size:28px!important}
 @media (max-width:640px){.pv{grid-template-columns:44px minmax(0,1fr) 44px}.pv button{width:40px;height:40px;font-size:28px}}
 
+/* Tags on the photographs (MW 2026-12-15): a dot on each tagged person, the name on hover, focus, or a tap */
+.pt-stage{position:relative;display:inline-block;line-height:0;max-width:100%}
+.pt-stage img{display:block;max-height:calc(100vh - 230px)!important}
+.pt-stage.pt-picking{cursor:crosshair;outline:2px dashed rgba(255,255,255,.7);outline-offset:4px}
+.pv .pt-dot{position:absolute;width:18px!important;height:18px!important;margin:0!important;padding:0;transform:translate(-50%,-50%);border:2px solid #fff!important;border-radius:50%;background:rgba(81,40,136,.75)!important;box-shadow:0 0 0 2px rgba(0,0,0,.35);cursor:default}
+.pv .pt-dot.pt-mine{background:rgba(10,102,112,.85)!important}
+.pt-name{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:#fff;color:#1d1726;font:600 13px/18px var(--sans,system-ui);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.pt-dot:hover .pt-name,.pt-dot:focus-visible .pt-name,.pt-all .pt-name{opacity:1}
+.pt-panel{width:min(100%,760px);display:grid;gap:6px;font:400 14.5px/21px var(--sans,system-ui);color:#e9e5ee;text-align:center}
+.pt-panel p{margin:0}
+.pt-in b{font-weight:600;color:#fff}
+.pt-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.pv .pt-btn{width:auto!important;height:auto!important;margin:0!important;padding:7px 14px;border-radius:999px!important;font:600 13.5px/18px var(--sans,system-ui)!important;background:#fff!important;color:#3b1d63!important}
+.pv .pt-ghost{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.pv .pt-link{width:auto!important;height:auto!important;margin:0!important;padding:0;border-radius:0!important;background:none!important;color:#d9c9f2!important;font:inherit!important;text-decoration:underline}
+.pt-admin input{margin-left:4px;padding:6px 10px;border:0;border-radius:8px;font:inherit;width:14em;max-width:60vw}
+.pt-msg{min-height:21px;color:#f3d38a}
+
 /* Gallery: the big photograph's top lines up with the small ones (MW 2026-12-01). The hero's .pg-lead paragraph
    rule was giving the big tile a top margin. */
 .pg-grid .pg-lead{margin:0;aspect-ratio:auto}

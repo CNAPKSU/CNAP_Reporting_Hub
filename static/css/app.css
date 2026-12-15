@@ -2130,3 +2130,7 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* The "i" sits right after its label's words, not on a line of its own (MW 2026-12-01) */
 .lab-i{display:inline-flex;align-items:center;gap:6px}
 .lab-i .whyq{margin:0}
+
+/* Profile: photos you're in (MW 2026-12-15) */
+.phototag-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.phototag-list img{display:block;width:160px;height:110px;object-fit:cover;border-radius:8px}
