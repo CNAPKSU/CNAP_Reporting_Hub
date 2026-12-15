@@ -15,10 +15,7 @@
 })();
 
 /* the avatar menu, as on the homepage */
-(function(){try{var am=document.querySelector('.acct'),ab=am.querySelector('.avatar');function amOpen(v){am.classList.toggle('open',v);ab.setAttribute('aria-expanded',v);}
-  ab.addEventListener('click',function(e){e.stopPropagation();amOpen(!am.classList.contains('open'));});
-  document.addEventListener('click',function(e){if(!am.contains(e.target))amOpen(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&am.classList.contains('open')){amOpen(false);ab.focus();}});}catch(e){}})();
+/* The account menu is wired in hub/_header.html (MW 2026-12-15). */
 
 /* Funding and proposals (MW 2026-11-14): the dot rail follows the reader, as on the guides */
 (function(){

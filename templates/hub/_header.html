@@ -37,9 +37,9 @@
       {% if is_admin %}<a class="mywork" href="{% url 'manage:home' %}" style="border-style:dashed">Administration</a>{% endif %}
       <a class="mywork" href="{% url 'portal:tasks' %}">My reporting{% if rep %} <span class="count"{% if not rep.todo %} style="background:var(--green)"{% endif %}>{{ rep.todo }}</span>{% endif %}</a>
       <div class="acct">
-        <button type="button" class="avatar" aria-expanded="false" aria-controls="acct-menu" aria-label="{{ person.full_name }}: profile and settings" title="Signed in as {{ person.full_name }}. Click for your profile and settings.">{{ initials }}</button>
+        <button type="button" class="avatar" aria-expanded="false" aria-controls="acct-menu" aria-label="Signed in as {{ person.full_name }}: profile and log out">{{ initials }}</button>
         <div class="acct-menu" id="acct-menu">
-          <p class="acct-who">{{ person.full_name }}{% if roles %}<span>{{ roles.0 }}</span>{% endif %}</p>
+          <a class="acct-who" href="{% url 'portal:profile' %}" title="Opens your profile.">{{ person.full_name }}{% if roles %}<span>{{ roles.0 }}</span>{% endif %}</a>
           <a href="{% url 'portal:profile' %}">Profile</a>
           <a href="{% url 'portal:history' %}">My history</a>
           {% if is_admin %}<a href="{% url 'manage:home' %}">Administration</a>{% endif %}
@@ -51,6 +51,13 @@
   </div>
 </header>
 <script>
+/* Account menu (MW 2026-12-15): here with the header, so it opens on every page that shows the header, including
+   My reporting and Administration (they don't load hub.js or page.js). Hover opens it too (CSS). */
+(function(){var am=document.querySelector('.hdr .acct');if(!am)return;var ab=am.querySelector('.avatar');
+function amOpen(v){am.classList.toggle('open',v);ab.setAttribute('aria-expanded',String(v));}
+ab.addEventListener('click',function(e){e.stopPropagation();amOpen(!am.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!am.contains(e.target))amOpen(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&am.classList.contains('open')){amOpen(false);ab.focus();}});})();
 /* Ribbon menus (MW 2026-11-15): open on click or Enter, close on a click anywhere else or Escape. */
 (function(){var its=[].slice.call(document.querySelectorAll('.hn-app .rb-it'));if(!its.length)return;
 function shut(except){its.forEach(function(it){if(it===except)return;it.querySelector('.rb-b').setAttribute('aria-expanded','false');it.querySelector('.rb-p').hidden=true;});}

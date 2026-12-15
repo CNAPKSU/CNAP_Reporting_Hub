@@ -1944,3 +1944,13 @@ a.ce-a:focus-visible{outline:2px solid #512888;outline-offset:2px;border-radius:
 .ym-d.today .ym-mk{bottom:auto}
 .ym-d.today::before{top:2px;width:34px;height:34px;margin-left:-17px}
 .ym-d.today .ym-mk svg{fill:#fff;stroke:#fff}
+
+/* Account menu (MW 2026-12-15): hovering the initials opens it, with the full name (a link to Profile) and Log out.
+   A click or Enter opens it too, for touch screens and keyboards. The initials sit in the exact middle: no side
+   padding or letter spacing to push them off center. */
+html body .hdr .avatar{padding:0!important;letter-spacing:0!important;line-height:1!important;text-align:center}
+@media (hover:hover){html body .hdr .acct:hover .acct-menu{display:block}}
+html body .hdr .acct-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+html body .hdr .acct-menu a.acct-who{display:block;padding:6px 10px 10px;margin-bottom:6px;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;line-height:20px;color:var(--ink)}
+html body .hdr .acct-menu a.acct-who:hover{background:var(--band);text-decoration:underline}
+html body .hdr .acct-menu a.acct-who span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
