@@ -215,3 +215,13 @@ def test_ribbon_menus_list_only_pages_the_app_has(client, django_user_model):
         for href in set(re.findall(r'<div class="rb-p"[^>]*>(.*?)</div>', html, re.S)):
             for u in re.findall(r'href="([^"#]+)"', href):
                 assert client.get(u).status_code == 200, u
+
+
+@override_settings(**ON)
+def test_hovering_the_initials_shows_whose_they_are(client, center):
+    """MW 2026-12-15: "CC" alone doesn't say who is signed in."""
+    u = _login(client, "okafor")
+    html = client.get("/").content.decode()
+    assert (
+        f'title="Signed in as {u.person.full_name}. Click for your profile and settings."' in html
+    )

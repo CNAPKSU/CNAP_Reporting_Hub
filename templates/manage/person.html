@@ -4,7 +4,8 @@
 <div class="head">
   <div><h1>{{ p }}</h1>
     <p>{{ p.institution|default:"No institution recorded" }}{% if p.department %} · {{ p.department }}{% endif %}{% if p.position_title %} · {{ p.position_title }}{% endif %}{% if p.center_roles %} · {{ p.center_role_label }}{% endif %}</p>
-    <p class="small">{% if external %}Outside K-State: signs in with an emailed link.{% else %}K-State: signs in with K-State single sign-on.{% endif %}</p>
+    <p class="small">{% if external %}Outside K-State: signs in with an emailed link.{% elif sso_enabled %}K-State: signs in with K-State single sign-on.{% else %}K-State: signs in with an emailed link until K-State single sign-on is turned on.{% endif %}</p>
+    {% if just_added %}<p class="small"><a class="btn small" href="{% url 'manage:person_new' %}" title="Opens a blank Add a person form, so you can add the next person.">Add another person</a></p>{% endif %}
   </div>
   <div class="rosterbox {% if on_roster %}on{% endif %}">
     <span class="rb-chip">{% if on_roster %}On the CNAP roster{% else %}Not on the CNAP roster{% endif %}</span>

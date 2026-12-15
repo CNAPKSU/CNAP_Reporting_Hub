@@ -38,7 +38,8 @@ class CenterRoleMixin(forms.Form):
 
 class PersonForm(CenterRoleMixin, forms.ModelForm):
     email = forms.EmailField(
-        required=False, help_text="The person’s main email. Sign-in links go here."
+        required=False,
+        help_text="The person’s main email. The Hub sends their sign-in links and survey emails here.",
     )
 
     class Meta:
