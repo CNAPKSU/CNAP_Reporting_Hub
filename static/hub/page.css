@@ -675,3 +675,7 @@ p,li,dd,figcaption,blockquote{text-wrap:pretty}
 /* Funding section introductions get room to breathe (MW 2026-12-01): taller lines, and a space between paragraphs. */
 .fp-sh p{line-height:24px}
 .fp-sh p+p{margin-top:10px}
+
+/* After an RSVP (MW 2026-12-16): what to do next in the Hub */
+.sv-next{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sv-next p{margin:0 0 10px}.sv-next p:last-child{margin:0;display:flex;flex-wrap:wrap;gap:8px}
