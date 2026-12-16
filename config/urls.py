@@ -39,6 +39,11 @@ urlpatterns = [
     path("accounts/request-access/", account_views.request_access, name="request_access"),
     path("accounts/link/<str:token>/", account_views.link_login, name="link_login"),
     path("accounts/code/", account_views.link_code, name="link_code"),
+    path(
+        "accounts/set-password/<uidb64>/<token>/",
+        account_views.SetPasswordView.as_view(),
+        name="set_password",
+    ),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
     path(
         "accounts/password/",

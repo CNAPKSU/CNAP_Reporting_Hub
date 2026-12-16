@@ -482,3 +482,163 @@ def test_link_opened_while_signed_in_is_never_blank(client, center):
     path3 = signin.make_link(other, "bo@example.org").replace("http://testserver", "").split("?")[0]
     r = client.get(path3)
     assert "Signing in as" in r.content.decode()
+
+
+# ---------------------------------------------------------------- an administrator sends a link (MW 2026-12-15)
+
+
+def test_administrator_sends_a_sign_in_link_from_the_person_page(client, center):
+    p = outside_person()
+    client.login(username="mwills", password="Demo-Password-2026")
+    page = client.get(f"/manage/people/{p.pk}/").content.decode()
+    assert "Send a sign-in link" in page
+    mail.outbox.clear()
+    r = client.post(f"/manage/people/{p.pk}/send-link/")
+    assert r.status_code == 302
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["ada@example.org"]
+    m = link_from(mail.outbox[0])
+    assert m and SignInLink.objects.get(person=p).purpose == "admin"
+    from apps.audit.models import AuditLog
+
+    assert AuditLog.objects.filter(
+        entity_id=p.pk, new_value__signin_link_sent="by administrator"
+    ).exists()
+    # the link signs the person in, once
+    other = type(client)()
+    other.post(m.group(1))
+    assert other.get("/tasks/").status_code == 200
+
+
+def test_sending_links_keeps_the_same_limits(client, center):
+    p = outside_person()
+    client.login(username="mwills", password="Demo-Password-2026")
+    mail.outbox.clear()
+    for _ in range(3):
+        client.post(f"/manage/people/{p.pk}/send-link/")
+    r = client.post(f"/manage/people/{p.pk}/send-link/", follow=True)
+    assert len(mail.outbox) == 3 and "in the last hour" in r.content.decode()
+
+
+def test_no_link_for_administrators_or_people_without_email(client, center):
+    client.login(username="mwills", password="Demo-Password-2026")
+    admin = User.objects.get(username="mwills").person
+    other_admin = (
+        User.objects.filter(user_roles__role__code__in=["administrator", "center_leadership"])
+        .exclude(username="mwills")
+        .first()
+    )
+    target = other_admin.person if other_admin else admin
+    page = client.get(f"/manage/people/{target.pk}/").content.decode()
+    assert "Send a sign-in link" not in page
+    mail.outbox.clear()
+    r = client.post(f"/manage/people/{target.pk}/send-link/", follow=True)
+    assert not mail.outbox and "never get sign-in links" in r.content.decode()
+
+    nobody = Person.objects.create(first_name="No", last_name="Email")
+    assert "Send a sign-in link" not in client.get(f"/manage/people/{nobody.pk}/").content.decode()
+    r = client.post(f"/manage/people/{nobody.pk}/send-link/", follow=True)
+    assert not mail.outbox and "no email on file" in r.content.decode()
+
+
+def test_only_full_administrators_can_send_links(client, center):
+    p = outside_person()
+    viewer = User.objects.filter(user_roles__role__code="center_leadership").first()
+    viewer.set_password("x-Password-2026!")
+    viewer.save()
+    client.login(username=viewer.username, password="x-Password-2026!")
+    assert "Send a sign-in link" not in client.get(f"/manage/people/{p.pk}/").content.decode()
+    mail.outbox.clear()
+    assert client.post(f"/manage/people/{p.pk}/send-link/").status_code == 403
+    assert not mail.outbox
+
+
+# ---------------------------------------------------------------- set-password links for administrators (MW 2026-12-15)
+
+
+def _set_password_url(msg):
+    return re.search(r"http://testserver(/accounts/set-password/[^\s]+/)", msg.body).group(1)
+
+
+def _other_admin():
+    from apps.accounts.models import ApplicationRole, UserRole
+
+    p = Person.objects.create(first_name="Heather", last_name="Director")
+    PersonEmail.objects.create(person=p, email="hd@example.org", is_primary=True)
+    u = User.objects.create_user("hdirector", "hd@example.org", None, person=p)
+    u.set_unusable_password()
+    u.save()
+    UserRole.objects.create(user=u, role=ApplicationRole.objects.get(code="center_leadership"))
+    return u
+
+
+def test_administrator_chooses_own_password_from_an_emailed_link(client, center):
+    heather = _other_admin()
+    client.login(username="mwills", password="Demo-Password-2026")
+    page = client.get(f"/manage/people/{heather.person.pk}/").content.decode()
+    assert "Heather has no password yet." in page and "Send a set-password link" in page
+    assert "Send a sign-in link" not in page
+    mail.outbox.clear()
+    client.post(f"/manage/people/{heather.person.pk}/send-set-password/")
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["hd@example.org"]
+    assert "username, hdirector" in mail.outbox[0].body
+    url = _set_password_url(mail.outbox[0])
+
+    other = type(client)()
+    r = other.get(url)  # Django moves the token into the session and redirects
+    assert r.status_code == 302
+    form_url = r["Location"]
+    assert "Choose your password" in other.get(form_url).content.decode()
+    r = other.post(form_url, {"new_password1": "short", "new_password2": "short"})
+    assert "_auth_user_id" not in other.session and r.status_code == 200
+    good = "Plasticity-Brain-2027!"
+    r = other.post(form_url, {"new_password1": good, "new_password2": good})
+    assert r.status_code == 302 and r["Location"] == "/accounts/login/"
+    assert "_auth_user_id" not in other.session  # not signed in by the link
+    heather.refresh_from_db()
+    assert heather.check_password(good)
+    assert other.login(username="hdirector", password=good)
+
+    # the link works once
+    third = type(client)()
+    r = third.get(url, follow=True)
+    assert "already been used or has expired" in r.content.decode()
+    from apps.audit.models import AuditLog
+
+    assert AuditLog.objects.filter(
+        entity_id=heather.person.pk, new_value__set_password_link_sent="by administrator"
+    ).exists()
+    assert AuditLog.objects.filter(
+        entity_id=heather.person.pk, new_value__password_set="from emailed link"
+    ).exists()
+
+
+def test_set_password_links_only_for_administrators(client, center):
+    p = outside_person()
+    client.login(username="mwills", password="Demo-Password-2026")
+    mail.outbox.clear()
+    r = client.post(f"/manage/people/{p.pk}/send-set-password/", follow=True)
+    assert not mail.outbox and "only for administrators" in r.content.decode()
+    me = User.objects.get(username="mwills").person
+    r = client.post(f"/manage/people/{me.pk}/send-set-password/", follow=True)
+    assert not mail.outbox and "Change password" in r.content.decode()
+
+
+def test_set_password_link_expires(client, center, settings):
+    heather = _other_admin()
+    client.login(username="mwills", password="Demo-Password-2026")
+    client.post(f"/manage/people/{heather.person.pk}/send-set-password/")
+    url = _set_password_url(mail.outbox[-1])
+    settings.PASSWORD_RESET_TIMEOUT = -1
+    other = type(client)()
+    assert "already been used or has expired" in other.get(url, follow=True).content.decode()
+
+
+def test_view_only_administrators_cannot_send_set_password_links(client, center):
+    heather = _other_admin()
+    heather.set_password("x-Password-2026!")
+    heather.save()
+    client.login(username="hdirector", password="x-Password-2026!")
+    me = User.objects.get(username="mwills").person
+    mail.outbox.clear()
+    assert client.post(f"/manage/people/{me.pk}/send-set-password/").status_code == 403
+    assert not mail.outbox

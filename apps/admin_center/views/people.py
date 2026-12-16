@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.accounts import access, viewas
+from apps.accounts import access, signin, viewas
 from apps.audit.models import AuditLog, record_event
 from apps.people import services
 from apps.people.models import Core, Person, PersonEmail, PersonRelationship, Project
@@ -148,6 +148,7 @@ def person(request, pk):
         "sso_enabled": settings.SSO_ENABLED,
         "just_added": request.GET.get("added") == "1" and access.can_manage(request.user),
         "on_roster": services.is_on_roster(p),
+        "link_refusal": signin.link_refusal(p),
         "user_account": getattr(p, "user", None),
         "can_view_as": bool(getattr(p, "user", None)) and viewas.may_view_as(request.user, p.user),
         "assignments": p.assignments.select_related(
@@ -635,6 +636,24 @@ def person_account(request, pk):
         user.save(update_fields=["is_enabled"])
         record_event(request.user, AuditLog.Action.UPDATE, user, new={"is_enabled": enable})
         messages.success(request, f"Sign-in turned {'back on' if enable else 'off'} for {p}.")
+    return redirect("manage:person", pk)
+
+
+@manage_action
+def person_send_link(request, pk):
+    """Email this person a fresh sign-in link (MW 2026-12-15)."""
+    p = get_object_or_404(Person, pk=pk)
+    sent, text = signin.send_link_for(p, request.user)
+    (messages.success if sent else messages.error)(request, text)
+    return redirect("manage:person", pk)
+
+
+@manage_action
+def person_send_set_password(request, pk):
+    """Email an administrator a link to choose their own password (MW 2026-12-15)."""
+    p = get_object_or_404(Person, pk=pk)
+    sent, text = signin.send_set_password_for(p, request.user)
+    (messages.success if sent else messages.error)(request, text)
     return redirect("manage:person", pk)
 
 
