@@ -2144,3 +2144,19 @@ dialog.fbk .fbk-proto{margin:0!important}
 .aa-opt input{margin-top:3px}
 .aa-opt small{display:block;margin-top:2px;font-size:13px;line-height:19px;color:var(--muted,#5f5b66)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* MW 2026-12-16: pages not yet in the new design (Profile, for one) fold the sidebar behind a Menu button too,
+   at the same width where it stops sitting beside the page, so the whole menu never stacks above the page. */
+body:not(.proto) .px-menu { display: none; }
+@media (max-width: 860px) {
+  body:not(.proto) .side { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; padding: 12px 16px; }
+  body:not(.proto) .side .brand { padding: 0; margin: 0; border: 0; display: flex; align-items: center; gap: 10px; }
+  body:not(.proto) .side .brand-logo { width: 108px; }
+  body:not(.proto) .side .brand small { display: none; }
+  body:not(.proto) .side .brand-hub { margin: 0; font-size: .875rem; }
+  body:not(.proto) .px-menu { display: inline-flex; align-items: center; grid-column: 2; grid-row: 1; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface, #fff); color: inherit; font: 600 .875rem/1 "Public Sans", system-ui, sans-serif; cursor: pointer; }
+  body:not(.proto) .side .who, body:not(.proto) .side nav, body:not(.proto) .side .foot { display: none; grid-column: 1 / -1; }
+  body:not(.proto) .side.px-open .who { display: block; margin-top: 12px; }
+  body:not(.proto) .side.px-open nav { display: flex; flex-direction: column; margin-top: 12px; }
+  body:not(.proto) .side.px-open .foot { display: block; margin-top: 12px; }
+}
