@@ -4,7 +4,7 @@
   <div class="wrap">
     <a class="brand" href="{% url 'home' %}"><img class="brand-mark" src="{% static 'img/cnap-mark.png' %}" width="36" height="36" alt=""><span><b>{{ platform_name }}</b><small>Kansas State University</small></span></a>
     {# MW 2026-11-15, approved build: the prototype ribbon. Menus list only pages the app has. Research, Events, and Community have their own pages (MW 2026-11-25). Each menu lists its page's sections, and Resources lists the cores and guides (MW 2026-11-27). #}
-    <nav class="nav hn-app" aria-label="Main">
+    <nav class="nav hn-app" id="main-nav" aria-label="Main">
       <a href="{% url 'home' %}"{% if active == 'home' %} aria-current="page"{% endif %}>Home</a>
       <div class="rb-it{% if active == 'reporting' %} is-here{% endif %}">
         <button type="button" class="rb-b" aria-expanded="false" aria-controls="rb-rep">Reporting<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
@@ -34,6 +34,7 @@
       <div class="rb-it{% if active == 'resources' %} is-here{% endif %}"><button type="button" class="rb-b" aria-expanded="false" aria-controls="rb-rsc">Resources<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="rb-p" id="rb-rsc" hidden><a href="{% url 'home' %}#cores-h"><b>Research cores</b><small>Services from the three cores</small></a><a href="{% url 'home' %}#onb-h"><b>Getting started</b><small>Guides for new mentors and project leaders</small></a><a href="{% url 'portal:hub_mentor' %}"><b>Mentor guide</b><small>Your role, the agreement, and the year ahead</small></a><a href="{% url 'portal:hub_mentee' %}"><b>Project leader guide</b><small>Starting your project award</small></a></div></div>
     </nav>
     <div class="tools">
+      <button type="button" class="hn-menu" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14"/></svg>Menu</button>
       {% if is_admin %}<a class="mywork" href="{% url 'manage:home' %}" style="border-style:dashed">Administration</a>{% endif %}
       <a class="mywork" href="{% url 'portal:tasks' %}">My reporting{% if rep %} <span class="count"{% if not rep.todo %} style="background:var(--green)"{% endif %}>{{ rep.todo }}</span>{% endif %}</a>
       <div class="acct">
@@ -51,6 +52,15 @@
   </div>
 </header>
 <script>
+/* Menu button (MW 2026-12-16): below 1024px wide the main menu hides to make room, so this button opens it as a
+   panel under the header, with each section's links listed in place. */
+(function(){var h=document.querySelector('header.hdr'),b=h&&h.querySelector('.hn-menu');if(!b)return;
+function set(o){h.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',String(o));}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('nav-open'));});
+document.addEventListener('click',function(e){if(h.classList.contains('nav-open')&&!h.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('nav-open')){set(false);b.focus();}});
+h.querySelectorAll('#main-nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+addEventListener('resize',function(){if(innerWidth>=1024)set(false);});})();
 /* Account menu (MW 2026-12-15): here with the header, so it opens on every page that shows the header, including
    My reporting and Administration (they don't load hub.js or page.js). Hover opens it too (CSS). */
 (function(){var am=document.querySelector('.hdr .acct');if(!am)return;var ab=am.querySelector('.avatar');
