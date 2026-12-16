@@ -97,7 +97,8 @@ def test_header_opens_research_events_and_community(client, member):
     for anchor in ("ns-h", "sv-h", "ev-keys"):
         assert f'href="{events}#{anchor}"' in nav, anchor
     assert f'href="{reverse("portal:hub_community")}#cm-dir"' in nav
-    assert f'href="{reverse("portal:hub_research")}#feat-h"' in nav
+    assert f'href="{reverse("portal:hub_research")}#feat"' in nav
+    assert 'id="feat"' in client.get(reverse("portal:hub_research")).content.decode()
     assert f'href="{reverse("portal:hub_mentor")}"' in nav
 
 
