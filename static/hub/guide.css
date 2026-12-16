@@ -3240,10 +3240,11 @@ a.pt-name:hover,a.pt-name:focus-visible{text-decoration:underline;outline:none}
 .cm-rep a{color:var(--purple-ink);font-weight:600}
 
 /* Guides at half screen (MW 2026-12-01: "who to ask is awkwardly down here"): Who to ask moves to the top of the
-   guide as one row of circles, instead of falling below the last step */
+   guide as one row of circles, instead of falling below the last step. Only pages with that strip push their
+   content down a row (MW 2026-12-16: Community, which has none, was left with an empty band beside its profile card). */
 @media (min-width:981px) and (max-width:1280px){
   .guide .wrap>.rail{grid-row:1;grid-column:1/-1;width:auto;justify-self:start;margin-bottom:8px;position:static}
-  .guide .wrap>.steps,.guide .wrap>.spine{grid-row:2}
+  .guide .wrap:has(>.rail)>.steps,.guide .wrap:has(>.rail)>.spine{grid-row:2}
   .guide .wrap>.rail .ask{width:auto;flex-direction:row;align-items:center;gap:14px;padding:8px 16px 8px 18px;border-radius:999px}
   .guide .wrap>.rail .ask h2{margin:0!important;white-space:nowrap!important;max-width:none!important}
   .guide .wrap>.rail .ask .pp-row{flex-direction:row}
