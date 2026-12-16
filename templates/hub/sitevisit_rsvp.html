@@ -57,7 +57,7 @@
         </div></fieldset>
         <fieldset><legend>Traveling from out of town? Please select the nights that will require a hotel room. CNAP will book the room on your behalf and provide you with the confirmation and details.</legend><div class="sv-ops">
           {% for k, l in nights %}<label class="sv-op"><input type="checkbox" name="hotel_nights" value="{{ k }}"{% if k in r.hotel_nights %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
-        </div><p class="sv-hint">Please leave both unchecked if you don’t need a room. Roxana Ortiz confirms each room by email.</p></fieldset>
+        </div><p class="sv-hint">Please leave both unchecked if you don’t need a room.</p></fieldset>
       </div>
       <div data-show="person zoom">
         <fieldset><legend>Would you like to register for the poster session on Wednesday?</legend><div class="sv-ops">
