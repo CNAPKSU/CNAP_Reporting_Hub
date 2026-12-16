@@ -230,6 +230,68 @@ def status_of(o, today=None):
     return ("ok", f"Open, {days}")
 
 
+# Where strong applicants usually are, by days before the deadline (MW 2026-12-16). A general guide for a federal
+# research grant; each card says to check the announcement and the grants office's internal deadline.
+PREP_STEPS = [
+    # (from this many days out, step, what strong applicants are doing)
+    (
+        90,
+        "Plan and reach out",
+        "reading the announcement closely, confirming eligibility, and emailing the program officer a one-page summary",
+    ),
+    (
+        60,
+        "Specific Aims",
+        "drafting the Specific Aims page, sharing it for feedback, and lining up collaborators and letters of support",
+    ),
+    (
+        30,
+        "Draft and budget",
+        "writing the research strategy and building the budget with their grants office",
+    ),
+    (
+        10,
+        "Polish and route",
+        "getting internal feedback, finishing biosketches and forms, and routing the application through their grants office, whose internal deadline is often about a week before the sponsor’s",
+    ),
+    (
+        0,
+        "Submit",
+        "checking every form, submitting early, and fixing any errors the submission system flags",
+    ),
+]
+
+
+def prep_stage(o, today=None):
+    """Where strong applicants usually are right now, or None when there is no deadline or it has passed."""
+    n = days_left(o, today)
+    if n is None or n < 0:
+        return None
+    i = next(k for k, (start, _, _) in enumerate(PREP_STEPS) if n >= start)
+    days = f"{n} day{'' if n == 1 else 's'}"
+    now = (
+        "It’s the deadline day. Strong applicants have submitted, or are checking their submission went through."
+        if n == 0
+        else f"With {days} left, strong applicants are {PREP_STEPS[i][2]}."
+    )
+    return {
+        "now": now,
+        "step": i,
+        "steps": [
+            {
+                "name": name,
+                "when": "90 days or more" if start == 90 else f"{start} to {prev - 1} days",
+                "doing": doing[0].upper() + doing[1:] + ".",
+                "here": k == i,
+                "done": k < i,
+            }
+            for k, ((start, name, doing), prev) in enumerate(
+                zip(PREP_STEPS, [None] + [x[0] for x in PREP_STEPS[:-1]])
+            )
+        ],
+    }
+
+
 def _sort_key(o):
     n = days_left(o)
     return (n is None or n < 0, n if n is not None else 10**6, o.name.lower())
@@ -248,6 +310,7 @@ def row(o, why="", today=None):
         if o.deadline and not o.deadline_text
         else (o.deadline_text or "Not listed"),
         "why": why,
+        "prep": prep_stage(o, today),
     }
 
 

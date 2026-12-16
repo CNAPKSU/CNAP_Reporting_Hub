@@ -15,6 +15,15 @@
       {% elif not r.why or mode != 'picked' %}<p class="fp-know-h">What to know</p><p class="fp-why">The sponsor’s announcement has the eligibility rules and the full instructions.</p>{% endif %}
     </div>
   </div>
+  {% if r.prep %}{# Where strong applicants usually are by now, and a suggested timeline (MW 2026-12-16) #}
+  <div class="fp-prep">
+    <p class="fp-prep-now"><span class="fp-prep-k">Where applicants are now</span>{{ r.prep.now }}</p>
+    <details class="fp-prep-tl"><summary>See the suggested timeline</summary>
+      <ol class="fp-tl">{% for s in r.prep.steps %}<li class="{% if s.here %}here{% elif s.done %}done{% endif %}"><b>{{ s.name }}{% if s.here %} <em>now</em>{% endif %}</b><small>{{ s.when }} before the deadline</small><span>{{ s.doing }}</span></li>{% endfor %}</ol>
+      <p class="fp-tl-note">A general guide for a federal research grant. Please check the announcement for its own steps, and your grants office for its internal deadline.</p>
+    </details>
+  </div>
+  {% endif %}
   <div class="fp-op-f">
     {% if r.o.url %}<a class="fp-btn" href="{{ r.o.url }}" target="_blank" rel="noopener" title="Opens the sponsor’s announcement in a new tab.">Read the announcement</a>{% endif %}
     <a class="fp-lnk" href="mailto:{{ evaluator_email }}?subject={{ 'Question about '|add:r.o.name|urlencode }}&amp;body={{ 'Name:%0A%0AMy question about this opportunity:%0A'|safe }}" title="Opens an email to the Assistant Director for Grants and Contracts.">Ask about this opportunity</a>
