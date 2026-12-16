@@ -3,7 +3,7 @@
   function wire(tick) {
     var form = tick.form;
     if (!form) return;
-    var box = form.querySelector('[name="center_role_other"]');
+    var box = form.querySelector('[name="' + (tick.name === "research_topics" ? "research_topic_other" : "center_role_other") + '"]');
     if (!box) return;
     var wrap = box.closest(".field") || box.parentNode;
     function sync(focus) {
@@ -16,7 +16,7 @@
     sync(false);
   }
   function init() {
-    document.querySelectorAll('input[name="center_roles"][value="other"]').forEach(wire);
+    document.querySelectorAll('input[name="center_roles"][value="other"], input[name="research_topics"][value="other"]').forEach(wire);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

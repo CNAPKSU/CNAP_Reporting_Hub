@@ -42,6 +42,7 @@ RESEARCH_TOPICS = [
     ("motor", "Motor learning and control"),
     ("imaging_eeg", "Imaging and EEG"),
     ("computational", "Computational and data science"),
+    ("other", "Other"),
 ]
 
 
@@ -87,6 +88,12 @@ class Person(ArchivableModel):
         default=list,
         blank=True,
         help_text="Any of RESEARCH_TOPICS, picked on Profile.",
+    )
+    research_topic_other = models.CharField(
+        "Research topic (other)",
+        max_length=200,
+        blank=True,
+        help_text="Filled in when the topic is Other.",
     )
     is_active = models.BooleanField(default=True)
     rich_profile_override = models.BooleanField(
@@ -178,7 +185,11 @@ class Person(ArchivableModel):
     def research_topic_labels(self):
         names = dict(RESEARCH_TOPICS)
         chosen = set(self.research_topics or [])
-        return [names[c] for c, _ in RESEARCH_TOPICS if c in chosen]
+        return [
+            (self.research_topic_other or "Other") if c == "other" else names[c]
+            for c, _ in RESEARCH_TOPICS
+            if c in chosen
+        ]
 
     @property
     def research_summary(self):

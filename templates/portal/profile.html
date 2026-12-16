@@ -53,7 +53,14 @@
   </div>
   <div class="panel rollsec" id="interests">
     <h2 class="sectionhead" title="What you work on, in your own words, and the topics that fit. The CNAP team reads them when picking funding and speakers for you. Click to check or update them.">Your research interests</h2>
-    <p class="small muted">The CNAP team reads these when picking funding opportunities and NeuroSync speakers for you. Only the CNAP team sees them.</p>
+    <div class="small muted interests-use">
+      <p><b>How the CNAP team uses this:</b></p>
+      <ul>
+        <li>To pick funding opportunities for you. Picks appear under “Picked for you” on your Home page and your Funding page, each with a sentence on why it fits.</li>
+        <li>To choose NeuroSync speakers and topics members want to hear.</li>
+      </ul>
+      <p>Only the CNAP team sees what you write here. It isn’t shown to other members, and it isn’t used in NIH reports. You can change or clear it at any time.</p>
+    </div>
     <form method="post">{% csrf_token %}<input type="hidden" name="action" value="interests">
       <div class="field"><label for="research_interests">In a sentence or two, what are you working on, and what funding or talks would help?</label>
         <textarea id="research_interests" name="research_interests" rows="3" maxlength="1500" placeholder="For example: I study how sleep shapes memory in older adults, and I'm looking for an R01 mechanism and talks on EEG analysis.">{{ person.research_interests }}</textarea></div>
@@ -62,6 +69,7 @@
         <div class="help">Optional. Choose any that apply.</div>
         <div class="checkgrid crole">{% for c, l in research_topic_choices %}<label><input type="checkbox" name="research_topics" value="{{ c }}"{% if c in person.research_topics %} checked{% endif %}> {{ l }}</label>{% endfor %}</div>
       </fieldset>
+      <div class="field"><label>Your topic, if Other<input type="text" name="research_topic_other" maxlength="200" placeholder="For example: pain, auditory processing, or neuroethics" value="{{ person.research_topic_other }}"></label></div>
       <div class="actions"><button class="btn" type="submit">Save</button></div>
     </form>
   </div>

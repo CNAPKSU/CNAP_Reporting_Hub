@@ -510,11 +510,17 @@ def profile(request):
         if request.POST.get("action") == "interests":
             from apps.people.models import clean_research_topics
 
+            topics = clean_research_topics(request.POST.getlist("research_topics"))
+            other = request.POST.get("research_topic_other", "").strip()[:200]
+            if "other" in topics and not other:
+                messages.error(request, "Write your topic in the box under Other, or untick Other.")
+                return redirect(reverse("portal:profile") + "#interests")
             update_person(
                 request.user,
                 person,
                 research_interests=request.POST.get("research_interests", "")[:1500],
-                research_topics=clean_research_topics(request.POST.getlist("research_topics")),
+                research_topics=topics,
+                research_topic_other=other if "other" in topics else "",
             )
             messages.success(request, "Thanks. The CNAP team will use these when picking for you.")
             return redirect(reverse("portal:profile") + "#interests")

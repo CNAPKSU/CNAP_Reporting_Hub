@@ -58,6 +58,32 @@ def test_saving_keeps_words_and_known_topics_only(client, member):
     assert p.department == member.person.department
 
 
+def test_other_topic_needs_its_own_words(client, member):
+    client.force_login(member)
+    url = reverse("portal:profile")
+    client.post(url, {"action": "interests", "research_topics": ["other"]})
+    assert Person.objects.get(pk=member.person.pk).research_topics == []
+    client.post(
+        url,
+        {"action": "interests", "research_topics": ["other"], "research_topic_other": "Pain"},
+    )
+    p = Person.objects.get(pk=member.person.pk)
+    assert p.research_topics == ["other"] and p.research_topic_labels == ["Pain"]
+    # unticking Other clears the words
+    client.post(
+        url, {"action": "interests", "research_topics": ["sleep"], "research_topic_other": "Pain"}
+    )
+    p = Person.objects.get(pk=member.person.pk)
+    assert p.research_topic_other == "" and p.research_topic_labels == ["Sleep"]
+
+
+def test_profile_says_how_interests_are_used(client, member):
+    client.force_login(member)
+    html = client.get(reverse("portal:profile")).content.decode()
+    assert "How the CNAP team uses this" in html
+    assert "Only the CNAP team sees what you write here" in html
+
+
 def test_admin_sees_interests_on_people_page_and_match_picker(client, member, evaluator):
     p = member.person
     p.research_interests = "EEG during sleep."
