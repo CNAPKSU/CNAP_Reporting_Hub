@@ -252,7 +252,7 @@ PREP_STEPS = [
     (
         10,
         "Polish and route",
-        "getting internal feedback, finishing biosketches and forms, and routing the application through their grants office, whose internal deadline is often about a week before the sponsor’s",
+        "getting internal feedback, finishing biosketches and forms, and routing the application through their grants office, whose internal deadline is at least 5 working days before the sponsor’s",
     ),
     (
         0,
