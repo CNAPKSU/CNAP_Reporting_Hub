@@ -265,9 +265,10 @@
         </div>
         <div class="talk">
           <h3>Gather peer input and perspective</h3>
-          <form class="ask" novalidate>
+          {# MW 2026-12-16: the button reloaded Home. It now opens Threads with the new-thread form open and the question filled in. #}
+          <form class="ask" method="get" action="{% url 'portal:hub_threads' %}" novalidate>
             <label for="ask-q" class="ask-l">What are you stuck on?</label>
-            <textarea id="ask-q" rows="2" placeholder="Example: Has anyone run actigraphy with older adults?"></textarea>
+            <textarea id="ask-q" name="ask" rows="2" placeholder="Example: Has anyone run actigraphy with older adults?"></textarea>
             <div class="ask-row"><button type="submit" class="btn pri">Start a conversation thread</button><span class="ask-msg" role="status"></span></div>
           </form>
           <p class="mt-h">Matched to you</p>

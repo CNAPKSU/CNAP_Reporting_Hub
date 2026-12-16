@@ -22,6 +22,10 @@ YEAR = 2027
 DATES = "Tuesday and Wednesday, May 25 and 26, 2027"
 CLOSES = date(2027, 3, 25)
 POSTER_BY = "Friday, April 23, 2027"
+# The poster session, as the email to a graduate student gives it (MW 2026-12-16). The 2027 room isn't set yet.
+POSTER_WHEN = ("Wednesday, May 26, 2027", "11:30 a.m. to 12:30 p.m.", "To come")
+# When presenters can hang their posters (MW 2026-12-16: to be added later). Blank shows "To come".
+POSTER_SETUP = ""
 PARTS = [
     (
         "tue-am",
@@ -66,6 +70,44 @@ def _words(text):
     return len(text.split())
 
 
+def _student_mail(me):
+    """A ready-to-send email from a member to their graduate student about registering a poster (MW 2026-12-16).
+    The member adds the student's address; the email says what the Site Visit is, when and where the poster
+    session is, the deadline, and where to register."""
+    from urllib.parse import quote
+
+    day, time, place = POSTER_WHEN
+    body = (
+        "Hi,\n\n"
+        "I'm registering for CNAP's annual Site Visit. As part of the Site Visit, the Center hosts a poster "
+        "session for its graduate students and staff, and I'd like you to present a poster.\n\n"
+        "Poster session\n"
+        f"Date: {day}\n"
+        f"Time: {time}\n"
+        f"Location: {place}\n\n"
+        f"Please register your poster by {POSTER_BY} on the CNAP Member Hub:\n"
+        f"{settings.SITE_URL}/site-visit/rsvp/\n\n"
+        "The same form asks for your poster's title, authors, and a short abstract (up to 150 words). "
+        "If the Hub asks you to sign in, enter your name and email address at "
+        f"{settings.SITE_URL}/accounts/request-access/ . If you're already in the Hub, it sends you a "
+        "sign-in link right away. If you're new, it sends your request to the Center, and you'll get an "
+        "email once you're added.\n\n"
+        f"Questions about the Site Visit can go to Morgan Wills at {settings.EVALUATOR_EMAIL}.\n\n"
+        "Thank you,\n"
+        f"{me.full_name}"
+    )
+    subject = "Please register a poster for the CNAP Site Visit poster session"
+    return f"mailto:?subject={quote(subject)}&body={quote(body)}"
+
+
+def _connection_parts(r):
+    """The connection as the form shows it: the choice, and for Other, what they wrote."""
+    c = getattr(r, "connection", "") or ""
+    if c.startswith("Other: "):
+        return {"conn_choice": "Other", "conn_other": c[len("Other: ") :]}
+    return {"conn_choice": c, "conn_other": ""}
+
+
 @login_required
 def rsvp(request):
     me = getattr(request.user, "person", None)
@@ -79,30 +121,63 @@ def rsvp(request):
         attend = p.get("attend", "")
         if attend not in SiteVisitRSVP.Attend.values:
             errors.append("Please choose how you will attend.")
+        # Hotel (MW 2026-12-16): someone coming in person picks the nights, or "I don't need a hotel room", so CNAP
+        # knows they answered. "No room" is stored as no nights, as before.
+        if (
+            attend == "person"
+            and not any(k in p.getlist("hotel_nights") for k, _ in NIGHTS)
+            and "none" not in p.getlist("hotel_nights")
+        ):
+            errors.append(
+                "Please choose the nights you need a hotel room, or “I don’t need a hotel room.”"
+            )
+        # Meals (MW 2026-12-16): the meals, or "Neither", for the caterers' headcount. Neither is stored as no meals.
+        if (
+            attend == "person"
+            and not any(k in p.getlist("meals") for k, _ in MEALS)
+            and "neither" not in p.getlist("meals")
+        ):
+            errors.append("Please choose the meals you plan to attend, or “Neither.”")
+        # "Other" connection (MW 2026-12-16): they say what it is, stored as "Other: ..." in the same field
+        conn = p.get("connection", "") if p.get("connection") in CONNECTIONS else ""
+        conn_other = " ".join(p.get("connection_other", "").split())
+        if conn == "Other":
+            if not conn_other:
+                errors.append("Please write your connection to CNAP in the box under Other.")
+            conn = f"Other: {conn_other}"[:80]
         abstract = p.get("poster_abstract", "").strip()
         if _words(abstract) > 150:
             errors.append(
                 f"Please shorten the abstract to 150 words. It has {_words(abstract)} now."
             )
+        poster_only = attend == "poster"  # MW 2026-12-16: only Day 2's poster session
         if not errors:
             here = attend == "person"
             data = dict(
                 attend=attend,
-                parts=[k for k, _, _ in PARTS if here and k in p.getlist("parts")],
+                parts=["wed-posters"]
+                if poster_only
+                else [k for k, _, _ in PARTS if here and k in p.getlist("parts")],
                 meals=[k for k, _ in MEALS if here and k in p.getlist("meals")],
                 diet=p.get("diet", "").strip() if here else "",
-                photo_ok=_yesno(p.get("photo_ok")) if here else None,
-                parking={"drive": True, "nodrive": False}.get(p.get("parking")) if here else None,
+                photo_ok=_yesno(p.get("photo_ok")) if here or poster_only else None,
+                parking={"drive": True, "nodrive": False}.get(p.get("parking"))
+                if here or poster_only
+                else None,
                 hotel_nights=[k for k, _ in NIGHTS if here and k in p.getlist("hotel_nights")],
-                poster=p.get("poster", "")
-                if attend != "no" and p.get("poster") in SiteVisitRSVP.Poster.values
-                else "",
+                poster="yes"
+                if poster_only
+                else (
+                    p.get("poster", "")
+                    if attend != "no" and p.get("poster") in SiteVisitRSVP.Poster.values
+                    else ""
+                ),
                 poster_title=p.get("poster_title", "").strip(),
                 poster_authors=p.get("poster_authors", "").strip()[:500],
                 poster_affiliation=p.get("poster_affiliation", "").strip()[:300],
                 poster_abstract=abstract,
                 name_tag=p.get("name_tag", "").strip()[:80] if attend != "no" else "",
-                connection=p.get("connection", "") if p.get("connection") in CONNECTIONS else "",
+                connection=conn,
                 note=p.get("note", "").strip(),
             )
             if data["poster"] not in ("yes", "done"):
@@ -145,6 +220,8 @@ def rsvp(request):
             "meals": MEALS,
             "nights": NIGHTS,
             "connections": CONNECTIONS,
+            **_connection_parts(existing),
+            "student_mail": _student_mail(me),
         },
     )
 
@@ -158,6 +235,7 @@ def _summary(r):
         )
         lines.append("Meals: " + (", ".join(dict(MEALS)[k] for k in r.meals) or "Neither"))
         lines.append("Dietary needs: " + (r.diet or "None"))
+    if r.attend in ("person", "poster"):
         lines.append(
             "Photographs: "
             + {
@@ -170,6 +248,7 @@ def _summary(r):
             "Parking: "
             + {True: "Needs parking", False: "No parking needed", None: "Not answered"}[r.parking]
         )
+    if r.attend == "person":
         lines.append(
             "Hotel nights: " + (", ".join(dict(NIGHTS)[k] for k in r.hotel_nights) or "None")
         )
@@ -200,7 +279,10 @@ def calendar_file(r):
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
     ]
-    for i, (start, end, title) in enumerate(ICS_DAYS, start=1):
+    days = list(enumerate(ICS_DAYS, start=1))
+    if r.attend == "poster":  # poster session only: just that hour on Day 2
+        days = [(2, ("20270526T113000", "20270526T123000", "2027 CNAP Site Visit poster session"))]
+    for i, (start, end, title) in days:
         lines += [
             "BEGIN:VEVENT",
             f"UID:cnap-site-visit-{r.year}-day{i}-person{r.person_id}@cnap.k-state.edu",
@@ -231,6 +313,23 @@ def _confirm(r):
                 "poster_by": POSTER_BY,
                 "url": settings.SITE_URL + reverse("portal:sitevisit_rsvp"),
                 "ics": r.attend != "no",
+                # MW 2026-12-16: the program, the Site Visit page, and the Hub itself, in the same email
+                # the whole program, so poster-only registrants see what comes before; their hour is marked
+                "program": [
+                    (
+                        d,
+                        t
+                        + (
+                            " (your session)" if r.attend == "poster" and k == "wed-posters" else ""
+                        ),
+                    )
+                    for k, d, t in PARTS
+                ],
+                "poster_setup": POSTER_SETUP or "To come",
+                "presenting": r.poster in ("yes", "done"),
+                "page_url": settings.SITE_URL + reverse("portal:hub_sitevisit"),
+                "profile_url": settings.SITE_URL + reverse("portal:profile"),
+                "home_url": settings.SITE_URL + "/",
             },
         ),
         to=[email],
@@ -296,6 +395,7 @@ def staff_list(request):
     counts = {
         "person": sum(r.attend == "person" for r in rs),
         "zoom": sum(r.attend == "zoom" for r in rs),
+        "poster_only": sum(r.attend == "poster" for r in rs),
         "no": sum(r.attend == "no" for r in rs),
         "lunch": sum("lunch" in r.meals for r in rs),
         "dinner": sum("dinner" in r.meals for r in rs),

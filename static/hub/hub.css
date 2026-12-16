@@ -1661,12 +1661,14 @@ p.ns-getmail a{color:var(--ink-2);text-decoration-thickness:1px;text-underline-o
   .foot .g > nav:first-of-type{grid-column:1 / span 3!important;grid-row:1;align-items:flex-start;text-align:left}
   .foot .g > nav:last-of-type{grid-column:10 / span 3!important;grid-row:1;align-items:flex-end;text-align:right}
 }
-/* Narrower windows, such as a browser snapped to half the screen (MW 2026-12-15): the description stays centered,
-   on its own line, with About on the left and Help on the right below it */
+/* Narrower windows, such as a browser snapped to half the screen (MW 2026-12-15, then 2026-12-16: "would it be
+   better if this was all aligned?"): everything on one center line. The description, then the four links in one
+   centered row under it, so nothing sits out at the edges. */
 @media (max-width:980px){
-  .foot .g > p{grid-column:1 / -1!important;grid-row:1;justify-self:center;max-width:62ch;text-align:center}
-  .foot .g > nav:first-of-type{grid-column:1 / span 6!important;grid-row:2;align-items:flex-start;text-align:left}
-  .foot .g > nav:last-of-type{grid-column:7 / span 6!important;grid-row:2;align-items:flex-end;text-align:right}
+  .foot .g{display:flex;flex-wrap:wrap;justify-content:center;column-gap:28px;row-gap:6px}
+  .foot .g > p{order:-1;flex:0 0 100%;max-width:none!important;box-sizing:border-box;padding-inline:max(0px,calc((100% - 62ch) / 2));margin:0 0 12px;text-align:center}
+  .foot .g > nav{flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:2px 28px;align-items:center!important;text-align:center!important}
+}
 }
 
 /* Footer a quarter smaller (MW 2026-11-24), held at 11px so it stays readable */
@@ -1974,4 +1976,15 @@ html body .hdr .hn-menu{display:none}
   html body .hdr.nav-open .nav > a,html body .hdr.nav-open .nav .rb-b{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 4px;border-bottom:1px solid var(--line,#e6e1ea);box-shadow:none!important;font-size:16px}
   html body .hdr.nav-open .nav .rb-it{display:flex;flex-direction:column}
   html body .hdr.nav-open .nav .rb-p{position:static;min-width:0;margin:0;padding:4px 0 10px 12px;border:0;border-radius:0;background:none;box-shadow:none}
+/* Community numbers (MW 2026-12-16, redesigned): four tiles in a row, each centered, with a thin line between
+   them, so the spacing reads as intentional whatever the length of each label. Labels may wrap inside their tile.
+   Two by two, with the lines between columns, wherever the row is narrow. */
+.cm-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:22px}
+.cm-stats li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px 12px;text-align:center;text-wrap:balance}
+.cm-stats li + li{border-left:1px solid var(--line)}
+.cm-stats b{margin-bottom:8px}
+@media (min-width:981px) and (max-width:1399px),(max-width:640px){
+  .cm-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .cm-stats li + li{border-left:0}
+  .cm-stats li:nth-child(2n){border-left:1px solid var(--line)}
 }

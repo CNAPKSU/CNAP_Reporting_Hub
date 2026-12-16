@@ -156,3 +156,14 @@ def test_julio_hernandez_pavon_profile_is_real_and_listed(client, member):
     assert 'href="mailto:juliohpavon@ksu.edu"' in page and "Sample content" not in page
     directory = client.get(reverse("portal:hub_community")).content.decode()
     assert reverse("portal:hub_member_hp") in directory
+
+
+@override_settings(**ON)
+def test_home_ask_box_opens_a_new_thread_on_threads(client, member):
+    """MW 2026-12-16: "Start a conversation thread" on Home reloaded Home. It goes to Threads, carrying the question."""
+    from apps.portal.hub_pages import PAGES
+
+    home = client.get("/").content.decode()
+    assert f'action="/{PAGES["threads"]}"' in home and 'name="ask"' in home
+    threads = client.get("/" + PAGES["threads"] + "?ask=Who+has+run+actigraphy%3F").content.decode()
+    assert "searchParams.get('ask')" in threads and "#cmc-t" in threads
