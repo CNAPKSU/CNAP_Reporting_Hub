@@ -156,3 +156,21 @@ def test_julio_hernandez_pavon_profile_is_real_and_listed(client, member):
     assert 'href="mailto:juliohpavon@ksu.edu"' in page and "Sample content" not in page
     directory = client.get(reverse("portal:hub_community")).content.decode()
     assert reverse("portal:hub_member_hp") in directory
+
+
+@override_settings(**ON)
+def test_thread_pages_load_the_thread_email_helpers(client, member):
+    """MW 2026-12-16: Follow said "one email a day" whatever the email setting. The pages called helpers that lived
+    only in the design prototype; every thread page now loads them, before its own script uses them."""
+    from django.contrib.staticfiles import finders
+
+    from apps.portal.hub_pages import PAGES
+
+    js = open(finders.find("hub/threadmail.js")).read()
+    assert "window.hubThreadPref" in js and "window.hubThreadMsg" in js and "data-bubble" in js
+    keys = ["threads"] + [k for k in PAGES if k.startswith("thread-")]
+    assert len(keys) > 5
+    for k in keys:
+        html = client.get("/" + PAGES[k]).content.decode()
+        assert "hub/threadmail" in html, k
+        assert html.index("hub/threadmail") < html.index("hubThreadMsg"), k
