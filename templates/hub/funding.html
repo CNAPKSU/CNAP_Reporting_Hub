@@ -214,7 +214,7 @@
           {% else %}<div class="fp-empty"><p>No messages yet.</p><p>A message from the CNAP team appears here after the team sends the message.</p></div>{% endif %}
         </section>
         <section class="fp-sec" id="s-suggest" aria-labelledby="s-suggest-h">
-          <div class="fp-sh"><h2 id="s-suggest-h">Suggest an opportunity</h2><p>Please send the CNAP team a funding opportunity worth a look.</p><p>The team reviews each suggestion before the opportunity appears on any page.</p></div>
+          <div class="fp-sh"><h2 id="s-suggest-h">Suggest an opportunity</h2><p>Please send the CNAP team a funding opportunity worth a look.</p><p>The team reviews each suggestion before publishing it to the CNAP Member Hub.</p></div>
           <form class="fp-form" method="post" action="{% url 'portal:funding_suggest' %}">{% csrf_token %}<input type="hidden" name="for" value="{{ owner.pk }}">
             <div class="fp-field"><label for="s-name">Opportunity name</label><input id="s-name" name="name" type="text" maxlength="300" required></div>
             <div class="fp-field"><label for="s-sponsor">Sponsor <span class="fp-opt">(optional)</span></label><input id="s-sponsor" name="sponsor" type="text" maxlength="300"></div>

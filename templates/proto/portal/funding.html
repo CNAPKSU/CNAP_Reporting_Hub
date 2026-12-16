@@ -92,7 +92,7 @@
     <details class="px-roll" id="s-suggest" open>
       <summary title="Send the CNAP team a funding opportunity worth a look. Click to open or close."><span class="px-roll-t"><h2 class="px-h2 px-roll-h"><svg class="px-roll-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.6.5 1 1.2 1 2v.6h4.6v-.6c0-.8.4-1.5 1-2A5.5 5.5 0 0 0 12 3.5z"/></svg>Suggest an opportunity</h2><span class="px-roll-figs"><span><b>{{ suggestions|length }}</b> suggestion{{ suggestions|length|pluralize }} sent</span></span></span><span class="px-roll-cue" aria-hidden="true"></span></summary>
       <div class="px-roll-body">
-        <p class="fv-lead">Send the CNAP team a funding opportunity worth a look.<br>The team reviews each suggestion before the opportunity appears on any page.</p>
+        <p class="fv-lead">Send the CNAP team a funding opportunity worth a look.<br>The team reviews each suggestion before publishing it to the CNAP Member Hub.</p>
         <form class="fv-form" method="post" action="{% url 'portal:funding_suggest' %}">{% csrf_token %}<input type="hidden" name="for" value="{{ owner.pk }}">
           <div class="fv-field"><label for="s-name">Opportunity name</label><input id="s-name" name="name" type="text" maxlength="300" required></div>
           <div class="fv-field"><label for="s-sponsor">Sponsor <span class="fv-opt">(optional)</span></label><input id="s-sponsor" name="sponsor" type="text" maxlength="300"></div>
