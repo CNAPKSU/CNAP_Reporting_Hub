@@ -79,6 +79,16 @@ def rsvp(request):
         attend = p.get("attend", "")
         if attend not in SiteVisitRSVP.Attend.values:
             errors.append("Please choose how you will attend.")
+        # Hotel (MW 2026-12-16): someone coming in person picks the nights, or "I don't need a hotel room", so CNAP
+        # knows they answered. "No room" is stored as no nights, as before.
+        if (
+            attend == "person"
+            and not any(k in p.getlist("hotel_nights") for k, _ in NIGHTS)
+            and "none" not in p.getlist("hotel_nights")
+        ):
+            errors.append(
+                "Please choose the nights you need a hotel room, or “I don’t need a hotel room.”"
+            )
         abstract = p.get("poster_abstract", "").strip()
         if _words(abstract) > 150:
             errors.append(

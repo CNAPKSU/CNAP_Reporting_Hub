@@ -57,7 +57,8 @@
         </div></fieldset>
         <fieldset><legend>Traveling from out of town? Please select the nights that will require a hotel room. CNAP will book the room on your behalf and provide you with the confirmation and details.</legend><div class="sv-ops">
           {% for k, l in nights %}<label class="sv-op"><input type="checkbox" name="hotel_nights" value="{{ k }}"{% if k in r.hotel_nights %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
-        </div><p class="sv-hint">Please leave both unchecked if you don’t need a room.</p></fieldset>
+          <label class="sv-op"><input type="checkbox" name="hotel_nights" value="none" data-none{% if r and r.attend == "person" and not r.hotel_nights %} checked{% endif %}><span>I don’t need a hotel room</span></label>
+        </div></fieldset>
       </div>
       <div data-show="person zoom">
         <fieldset><legend>Would you like to register for the poster session on Wednesday?</legend><div class="sv-ops">
@@ -89,6 +90,9 @@ function sync(){var a=(f.querySelector('input[name=attend]:checked')||{}).value|
   f.querySelectorAll('[data-show]').forEach(function(el){el.hidden=el.dataset.show.split(' ').indexOf(a)<0;});
   var p=(f.querySelector('input[name=poster]:checked')||{}).value;var pf=f.querySelector('[data-show-poster]');if(pf)pf.hidden=!(p==='yes'||p==='done');}
 f.addEventListener('change',sync);sync();
+/* Hotel (MW 2026-12-16): "I don't need a hotel room" and the nights exclude each other */
+f.addEventListener('change',function(e){var t=e.target;if(t.name!=='hotel_nights'||!t.checked)return;
+  f.querySelectorAll('input[name=hotel_nights]').forEach(function(x){if(x!==t&&(t.hasAttribute('data-none')||x.hasAttribute('data-none')))x.checked=false;});});
 var ab=f.querySelector('[data-wc]');if(ab){var out=ab.parentNode.querySelector('.sv-wc');function wc(){var n=ab.value.trim()?ab.value.trim().split(/\s+/).length:0;out.textContent=n+' of 150 words';out.classList.toggle('over',n>150);}ab.addEventListener('input',wc);wc();}})();
 </script>
 <script src="{% static 'js/dropclose.js' %}" defer></script>

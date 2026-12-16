@@ -90,3 +90,29 @@ def test_only_administrators_see_the_rsvp_list(center, client):
     assert client.get("/site-visit/rsvps/").status_code == 200
     csv = client.get("/site-visit/rsvps/?format=csv")
     assert csv.status_code == 200 and csv["Content-Type"] == "text/csv"
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_in_person_rsvp_answers_the_hotel_question(center, client):
+    """MW 2026-12-16: "I don't need a hotel room" replaces the fine print, and someone coming in person answers it
+    one way or the other, so CNAP knows who needs a room. No room is stored as no nights."""
+    u = _login(client, "okafor")
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert "I don’t need a hotel room" in page and "Please leave both unchecked" not in page
+    assert "CNAP will book the room on your behalf" in page and "Roxana" not in page
+
+    r = client.post("/site-visit/rsvp/", BASE | {"hotel_nights": []})
+    assert r.status_code == 200 and "I don’t need a hotel room" in r.content.decode()
+    assert not SiteVisitRSVP.objects.filter(person=u.person).exists()
+
+    assert client.post("/site-visit/rsvp/", BASE | {"hotel_nights": ["none"]}).status_code == 302
+    rsvp = SiteVisitRSVP.objects.get(person=u.person, year=2027)
+    assert rsvp.hotel_nights == []
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert 'value="none" data-none checked' in page  # shown as answered when they come back
+
+    # Zoom needs no hotel answer
+    assert (
+        client.post("/site-visit/rsvp/", BASE | {"attend": "zoom", "hotel_nights": []}).status_code
+        == 302
+    )
