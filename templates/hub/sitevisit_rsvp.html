@@ -68,7 +68,12 @@
           <label class="sv-op"><input type="radio" name="poster" value="done"{% if r.poster == "done" %} checked{% endif %}><span>I’ve already registered</span></label>
           <label class="sv-op"><input type="radio" name="poster" value="later"{% if r.poster == "later" %} checked{% endif %}><span>I plan to register later</span></label>
           <label class="sv-op"><input type="radio" name="poster" value="maybe"{% if r.poster == "maybe" %} checked{% endif %}><span>Maybe. Please send more information first.</span></label>
+          <label class="sv-op"><input type="radio" name="poster" value="student"{% if r.poster == "student" %} checked{% endif %}><span>I would like my graduate student to register themselves</span></label>
         </div></fieldset>
+        <div class="sv-pfields" data-show-student{% if r.poster != "student" %} hidden{% endif %}>
+          <p class="sv-hint">An email to your student opens in your email program, with the poster session’s date, time, and place and the link to register. Add their address and send it. Nothing is sent from the Hub.</p>
+          <p><a class="fp-btn" href="{{ student_mail }}" data-student-mail>Open the email to my student again</a></p>
+        </div>
         <div class="sv-pfields" data-show-poster>
           <p class="sv-hint">Please add your poster by {{ poster_by }}. You can leave these blank and come back.</p>
           <label class="sv-tx"><span>Poster title</span><textarea name="poster_title" rows="2">{{ r.poster_title }}</textarea></label>
@@ -90,8 +95,11 @@
 (function(){var f=document.querySelector('.sv-appform');if(!f)return;
 function sync(){var a=(f.querySelector('input[name=attend]:checked')||{}).value||'person';
   f.querySelectorAll('[data-show]').forEach(function(el){el.hidden=el.dataset.show.split(' ').indexOf(a)<0;});
-  var p=(f.querySelector('input[name=poster]:checked')||{}).value;var pf=f.querySelector('[data-show-poster]');if(pf)pf.hidden=!(p==='yes'||p==='done');}
+  var p=(f.querySelector('input[name=poster]:checked')||{}).value;var pf=f.querySelector('[data-show-poster]');if(pf)pf.hidden=!(p==='yes'||p==='done');
+  var ps=f.querySelector('[data-show-student]');if(ps)ps.hidden=p!=='student';}
 f.addEventListener('change',sync);sync();
+/* "My graduate student will register" (MW 2026-12-16): choosing it opens the email to the student right away */
+f.addEventListener('change',function(e){if(e.target.name==='poster'&&e.target.value==='student'&&e.target.checked){var m=f.querySelector('[data-student-mail]');if(m)window.location.href=m.href;}});
 /* "Other" connection (MW 2026-12-16): a box to write it in */
 var cs=f.querySelector('[data-conn]'),co=f.querySelector('[data-conn-other]');if(cs&&co){var cot=co.querySelector('input');
   cs.addEventListener('change',function(){var o=cs.value==='Other';co.hidden=!o;if(o)cot.focus();});}

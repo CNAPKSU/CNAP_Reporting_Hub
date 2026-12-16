@@ -1036,6 +1036,7 @@ class SiteVisitRSVP(TimestampedModel):
         DONE = "done", "Already registered"
         LATER = "later", "Plans to register later"
         MAYBE = "maybe", "Maybe, wants more information"
+        STUDENT = "student", "Their graduate student will register"  # MW 2026-12-16
 
     person = models.ForeignKey(Person, on_delete=models.CASCADE, related_name="site_visit_rsvps")
     year = models.PositiveSmallIntegerField(

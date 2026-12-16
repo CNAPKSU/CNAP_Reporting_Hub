@@ -152,3 +152,32 @@ def test_in_person_rsvp_answers_the_meals_question(center, client):
     rsvp = SiteVisitRSVP.objects.get(person=u.person, year=2027)
     assert rsvp.meals == []
     assert 'value="neither" data-none checked' in client.get("/site-visit/rsvp/").content.decode()
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_a_member_can_have_their_graduate_student_register_a_poster(center, client):
+    """MW 2026-12-16: "I would like my graduate student to register themselves" opens a ready email to the student
+    with what the Site Visit is, the poster session's date, time and place, the deadline, and the link."""
+    from urllib.parse import unquote
+
+    u = _login(client, "okafor")
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert "I would like my graduate student to register themselves" in page
+    mail_link = page.split('href="mailto:', 1)[1].split('"', 1)[0]
+    body = unquote(mail_link.replace("&amp;", "&"))
+    for words in (
+        "CNAP's annual Site Visit",
+        "Date: Wednesday, May 26, 2027",
+        "Time: 11:30 a.m. to 12:30 p.m.",
+        "Location: To come",
+        "by Friday, April 23, 2027",
+        "/site-visit/rsvp/",
+        u.person.full_name,
+    ):
+        assert words in body, words
+    assert client.post("/site-visit/rsvp/", BASE | {"poster": "student"}).status_code == 302
+    rsvp = SiteVisitRSVP.objects.get(person=u.person, year=2027)
+    assert (
+        rsvp.poster == "student" and rsvp.poster_title == ""
+    )  # the student registers their own poster
+    assert "Their graduate student will register" in mail.outbox[-1].body

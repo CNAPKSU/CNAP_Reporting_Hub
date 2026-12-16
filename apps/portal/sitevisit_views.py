@@ -22,6 +22,8 @@ YEAR = 2027
 DATES = "Tuesday and Wednesday, May 25 and 26, 2027"
 CLOSES = date(2027, 3, 25)
 POSTER_BY = "Friday, April 23, 2027"
+# The poster session, as the email to a graduate student gives it (MW 2026-12-16). The 2027 room isn't set yet.
+POSTER_WHEN = ("Wednesday, May 26, 2027", "11:30 a.m. to 12:30 p.m.", "To come")
 PARTS = [
     (
         "tue-am",
@@ -64,6 +66,34 @@ def _yesno(v):
 
 def _words(text):
     return len(text.split())
+
+
+def _student_mail(me):
+    """A ready-to-send email from a member to their graduate student about registering a poster (MW 2026-12-16).
+    The member adds the student's address; the email says what the Site Visit is, when and where the poster
+    session is, the deadline, and where to register."""
+    from urllib.parse import quote
+
+    day, time, place = POSTER_WHEN
+    body = (
+        "Hi,\n\n"
+        "I'm registering for CNAP's annual Site Visit. As part of the Site Visit, the Center hosts a poster "
+        "session for its graduate students and staff, and I'd like you to present a poster.\n\n"
+        "Poster session\n"
+        f"Date: {day}\n"
+        f"Time: {time}\n"
+        f"Location: {place}\n\n"
+        f"Please register your poster by {POSTER_BY} on the CNAP Member Hub:\n"
+        f"{settings.SITE_URL}/site-visit/rsvp/\n\n"
+        "The same form asks for your poster's title, authors, and a short abstract (up to 150 words). "
+        f"If the Hub asks you to sign in, enter your email address at {settings.SITE_URL}/accounts/link/ "
+        "and it will send you a sign-in link.\n\n"
+        f"Questions about the Site Visit can go to Morgan Wills at {settings.EVALUATOR_EMAIL}.\n\n"
+        "Thank you,\n"
+        f"{me.full_name}"
+    )
+    subject = "Please register a poster for the CNAP Site Visit poster session"
+    return f"mailto:?subject={quote(subject)}&body={quote(body)}"
 
 
 def _connection_parts(r):
@@ -178,6 +208,7 @@ def rsvp(request):
             "nights": NIGHTS,
             "connections": CONNECTIONS,
             **_connection_parts(existing),
+            "student_mail": _student_mail(me),
         },
     )
 
