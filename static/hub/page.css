@@ -698,3 +698,10 @@ p,li,dd,figcaption,blockquote{text-wrap:pretty}
 /* After an RSVP (MW 2026-12-16): what to do next in the Hub */
 .sv-next{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sv-next p{margin:0 0 10px}.sv-next p:last-child{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+
+/* Grant resources (MW 2026-12-16): "Talk through a draft" sits in the side column under "Ask the community", so both
+   ways to get help are together and the eight questions use the full width of the page. Same words and button. */
+.fp-weigh{grid-template-columns:minmax(0,1fr)!important}
+.fp-sidecol h3.fp-for{margin:0;font:600 13px/1.4 var(--sans);letter-spacing:0}
+.fp-draftcard{scroll-margin-top:104px}
+.fp-draftcard p{margin:0;font-size:15px;line-height:22px;color:var(--ink-2)}
