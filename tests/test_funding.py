@@ -464,7 +464,7 @@ def test_prep_stage_tells_where_strong_applicants_are(db):
         return prep_stage(Opp, Opp.deadline - dt.timedelta(days=n))
 
     assert at(42)["step"] == 2 and at(42)["now"].startswith(
-        "With 42 days left, strong applicants are writing"
+        "With 42 days left, your fellow applicants may be writing"
     )
     assert [at(n)["step"] for n in (120, 90, 89, 60, 59, 30, 29, 10, 9, 1)] == [
         0,
