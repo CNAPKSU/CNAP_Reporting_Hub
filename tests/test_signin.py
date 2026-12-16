@@ -653,3 +653,98 @@ def test_view_only_administrators_cannot_send_set_password_links(client, center)
     mail.outbox.clear()
     assert client.post(f"/manage/people/{me.pk}/send-set-password/").status_code == 403
     assert not mail.outbox
+
+
+# ---------------------------------------------------------------- administrator access (MW 2026-12-15)
+
+
+def _level(person):
+    from apps.accounts import admin_access
+
+    person.refresh_from_db()
+    return admin_access.level_of(getattr(person, "user", None))
+
+
+def test_full_administrator_gives_view_only_access_to_someone_without_an_account(client, center):
+    p = Person.objects.create(first_name="Heather", last_name="Director")
+    PersonEmail.objects.create(person=p, email="hd@example.org", is_primary=True)
+    client.login(username="mwills", password="Demo-Password-2026")
+    page = client.get(f"/manage/people/{p.pk}/").content.decode()
+    assert "Administrator access" in page and "Can look but can’t change" in page
+    assert "Send a sign-in link" in page
+
+    r = client.post(f"/manage/people/{p.pk}/admin-access/", {"level": "view"}, follow=True)
+    assert "view-only administrator access" in r.content.decode()
+    assert _level(p) == "view"
+    u = User.objects.get(person=p)
+    assert not u.has_usable_password()
+    page = r.content.decode()
+    assert "Send a set-password link" in page and "Send a sign-in link" not in page
+    from apps.accounts import access
+
+    assert access.can_view_admin(u) and not access.can_manage(u)
+    assert not u.has_confidential_mentoring_access()  # the named grant is separate
+
+    client.post(f"/manage/people/{p.pk}/admin-access/", {"level": "full"})
+    u = User.objects.get(person=p)
+    assert _level(p) == "full" and access.can_manage(u)
+    client.post(f"/manage/people/{p.pk}/admin-access/", {"level": "none"})
+    assert _level(p) == "none"
+    from apps.audit.models import AuditLog
+
+    assert list(
+        AuditLog.objects.filter(entity_id=p.pk)
+        .exclude(new_value__administrator_access=None)
+        .order_by("pk")
+        .values_list("new_value__administrator_access", flat=True)
+    ) == ["view", "full", "none"]
+
+
+def test_admin_access_ends_an_open_link_session(client, center):
+    p = outside_person()
+    other = type(client)()
+    _link_session(other, p)
+    assert other.get("/tasks/").status_code == 200
+    client.login(username="mwills", password="Demo-Password-2026")
+    client.post(f"/manage/people/{p.pk}/admin-access/", {"level": "view"})
+    r = other.get("/tasks/")
+    assert r.status_code == 302 and "/accounts/login/" in r["Location"]
+
+
+def test_admin_access_guards(client, center):
+    me = User.objects.get(username="mwills")
+    client.login(username="mwills", password="Demo-Password-2026")
+    r = client.post(f"/manage/people/{me.person.pk}/admin-access/", {"level": "none"}, follow=True)
+    assert "can’t change your own" in r.content.decode()
+    assert _level(me.person) == "full"
+    nobody = Person.objects.create(first_name="No", last_name="Email")
+    r = client.post(f"/manage/people/{nobody.pk}/admin-access/", {"level": "view"}, follow=True)
+    assert "no email on file" in r.content.decode() and _level(nobody) == "none"
+    r = client.post(f"/manage/people/{nobody.pk}/admin-access/", {"level": "owner"}, follow=True)
+    assert "Choose None, View only, or Full" in r.content.decode()
+
+
+def test_the_last_full_administrator_stays(center):
+    from apps.accounts import admin_access
+    from apps.accounts.models import UserRole
+
+    full = list(admin_access._full_admins())
+    keep, by = full[0], None
+    for u in full[1:]:
+        UserRole.objects.filter(user=u, role__code="administrator").delete()
+    other_full = outside_person()
+    by = User.objects.create_user("by", "by@example.org", None, person=other_full)
+    changed, text = admin_access.set_level(keep.person, "none", by)
+    assert not changed and "at least one full Administrator" in text
+
+
+def test_view_only_administrators_cannot_change_access(client, center):
+    p = outside_person()
+    viewer = User.objects.filter(user_roles__role__code="center_leadership").first()
+    viewer.set_password("x-Password-2026!")
+    viewer.save()
+    client.login(username=viewer.username, password="x-Password-2026!")
+    page = client.get(f"/manage/people/{p.pk}/").content.decode()
+    assert 'name="level"' not in page
+    assert client.post(f"/manage/people/{p.pk}/admin-access/", {"level": "full"}).status_code == 403
+    assert _level(p) == "none"

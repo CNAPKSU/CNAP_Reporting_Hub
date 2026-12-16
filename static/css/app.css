@@ -2134,3 +2134,13 @@ dialog.fbk .fbk-proto{margin:0!important}
 /* Profile: photos you're in (MW 2026-12-15) */
 .phototag-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .phototag-list img{display:block;width:160px;height:110px;object-fit:cover;border-radius:8px}
+
+/* Administrator access on a person's page (MW 2026-12-15) */
+.adminaccess{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.adminaccess h3{margin:0 0 4px;font-size:15px}
+.aa-opts{border:0;margin:8px 0;padding:0;display:grid;gap:8px}
+.aa-opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.aa-opt:has(input:checked){border-color:var(--purple,#512888);background:var(--purple-tint,#f3eefa)}
+.aa-opt input{margin-top:3px}
+.aa-opt small{display:block;margin-top:2px;font-size:13px;line-height:19px;color:var(--muted,#5f5b66)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
