@@ -7,9 +7,11 @@ Your answers:
 {% endfor %}{% if r.poster == "yes" and not r.poster_title %}
 Please add your poster information by {{ poster_by }}.
 {% endif %}{% if r.attend != "no" %}
-{% if r.attend == "poster" %}The poster session{% else %}The program{% endif %}:
+The program:
 {% for d, t in program %}- {{ d }}: {{ t }}
-{% endfor %}
+{% endfor %}{% if presenting %}
+Poster setup: {{ poster_setup }}
+{% endif %}
 Rooms, directions, and parking are on the Site Visit page:
 {{ page_url }}
 {% endif %}

@@ -219,6 +219,9 @@ def test_poster_session_only(center, client):
         and "Parking: Needs parking" in body
         and "Hotel nights" not in body
     )
+    # the whole program, so they know what comes before, with their hour marked; setup time to come
+    assert "Tuesday, 6:00 to 9:00 p.m.: Keynote address and banquet" in body
+    assert "Poster session (your session)" in body and "Poster setup: To come" in body
     ics = mail.outbox[-1].attachments[0][1]
     assert ics.count("BEGIN:VEVENT") == 1 and "20270526T113000" in ics
     _login(client, "mwills")

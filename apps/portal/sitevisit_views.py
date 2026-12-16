@@ -24,6 +24,8 @@ CLOSES = date(2027, 3, 25)
 POSTER_BY = "Friday, April 23, 2027"
 # The poster session, as the email to a graduate student gives it (MW 2026-12-16). The 2027 room isn't set yet.
 POSTER_WHEN = ("Wednesday, May 26, 2027", "11:30 a.m. to 12:30 p.m.", "To come")
+# When presenters can hang their posters (MW 2026-12-16: to be added later). Blank shows "To come".
+POSTER_SETUP = ""
 PARTS = [
     (
         "tue-am",
@@ -312,9 +314,19 @@ def _confirm(r):
                 "url": settings.SITE_URL + reverse("portal:sitevisit_rsvp"),
                 "ics": r.attend != "no",
                 # MW 2026-12-16: the program, the Site Visit page, and the Hub itself, in the same email
+                # the whole program, so poster-only registrants see what comes before; their hour is marked
                 "program": [
-                    (d, t) for k, d, t in PARTS if r.attend != "poster" or k == "wed-posters"
+                    (
+                        d,
+                        t
+                        + (
+                            " (your session)" if r.attend == "poster" and k == "wed-posters" else ""
+                        ),
+                    )
+                    for k, d, t in PARTS
                 ],
+                "poster_setup": POSTER_SETUP or "To come",
+                "presenting": r.poster in ("yes", "done"),
                 "page_url": settings.SITE_URL + reverse("portal:hub_sitevisit"),
                 "profile_url": settings.SITE_URL + reverse("portal:profile"),
                 "home_url": settings.SITE_URL + "/",
