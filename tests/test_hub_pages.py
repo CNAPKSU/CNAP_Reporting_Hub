@@ -174,3 +174,14 @@ def test_thread_pages_load_the_thread_email_helpers(client, member):
         html = client.get("/" + PAGES[k]).content.decode()
         assert "hub/threadmail" in html, k
         assert html.index("hub/threadmail") < html.index("hubThreadMsg"), k
+
+
+@override_settings(**ON)
+def test_home_ask_box_opens_a_new_thread_on_threads(client, member):
+    """MW 2026-12-16: "Start a conversation thread" on Home reloaded Home. It goes to Threads, carrying the question."""
+    from apps.portal.hub_pages import PAGES
+
+    home = client.get("/").content.decode()
+    assert f'action="/{PAGES["threads"]}"' in home and 'name="ask"' in home
+    threads = client.get("/" + PAGES["threads"] + "?ask=Who+has+run+actigraphy%3F").content.decode()
+    assert "searchParams.get('ask')" in threads and "#cmc-t" in threads

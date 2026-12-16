@@ -159,6 +159,11 @@
   opts.forEach(function(li,i){li.addEventListener('click',function(){pick(li);});li.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();opts[Math.min(i+1,opts.length-1)].focus();}else if(e.key==='ArrowUp'){e.preventDefault();opts[Math.max(i-1,0)].focus();}else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(li);}else if(e.key==='Escape'){openM(false);sb.focus();}});});
   document.addEventListener('click',function(e){if(!sm.hidden&&!e.target.closest('.th-sort'))openM(false);});
   var dlg=document.querySelector('.cm-compose');document.querySelectorAll('[data-compose]').forEach(function(b){b.addEventListener('click',function(){try{dlg.showModal();}catch(e){dlg.setAttribute('open','')}dlg.querySelector('.cm-note').hidden=true;});});
+  /* From Home's "Start a conversation thread" (MW 2026-12-16): open the new-thread form with the question filled in */
+  (function(){var u=new URL(location.href),aq=u.searchParams.get('ask');if(aq===null)return;
+    try{dlg.showModal();}catch(e){dlg.setAttribute('open','')}dlg.querySelector('.cm-note').hidden=true;
+    var t=dlg.querySelector('#cmc-t');t.value=aq.trim();t.focus();
+    u.searchParams.delete('ask');history.replaceState(null,'',u.pathname+u.search+u.hash);})();
   dlg.querySelector('[data-post]').addEventListener('click',function(){
     var ti=dlg.querySelector('#cmc-t'),de=dlg.querySelector('#cmc-d'),v=(ti.value||'').trim();
     if(!v){ti.focus();ti.setAttribute('aria-invalid','true');var nt=dlg.querySelector('.cm-note');nt.textContent='Please write your question first.';nt.hidden=false;return;}
