@@ -34,13 +34,24 @@
     if (p === 'mine') return 'Follow this thread to see its new replies on your Home page. Your email setting is “Only my own questions,” so it won’t email you.';
     return 'Follow this thread to see its new replies on your Home page. Your email setting is “No emails.”';
   }
+  /* A thread you already follow says so, and how you'll hear about it (MW 2026-12-16) */
+  function followingWords(p) {
+    if (p === 'daily') return 'You follow this thread: one email a day when it has new replies. Click to unfollow.';
+    if (p === 'weekly') return 'You follow this thread: a weekly summary when it has new replies. Click to unfollow.';
+    if (p === 'mine') return 'You follow this thread. New replies show on your Home page. Your email setting is “Only my own questions,” so it won’t email you. Click to unfollow.';
+    return 'You follow this thread. New replies show on your Home page. Your email setting is “No emails.” Click to unfollow.';
+  }
   function syncFollow() {
-    var w = followWords(window.hubThreadPref());
+    var p = window.hubThreadPref();
     [].slice.call(document.querySelectorAll('.th-fol')).forEach(function (b) {
       b.removeAttribute('title');           /* bubbles.js shows data-bubble; set it directly so it is never stale */
-      b.setAttribute('data-bubble', w);
+      b.setAttribute('data-bubble', b.getAttribute('aria-pressed') === 'true' ? followingWords(p) : followWords(p));
     });
   }
+  /* after Follow or Unfollow, the words follow the button */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.th-fol')) setTimeout(syncFollow, 0);
+  });
 
   window.hubThreadPref = function (v) {
     var p;
