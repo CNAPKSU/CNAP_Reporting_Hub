@@ -97,6 +97,13 @@ def rsvp(request):
             errors.append(
                 "Please choose the nights you need a hotel room, or “I don’t need a hotel room.”"
             )
+        # Meals (MW 2026-12-16): the meals, or "Neither", for the caterers' headcount. Neither is stored as no meals.
+        if (
+            attend == "person"
+            and not any(k in p.getlist("meals") for k, _ in MEALS)
+            and "neither" not in p.getlist("meals")
+        ):
+            errors.append("Please choose the meals you plan to attend, or “Neither.”")
         # "Other" connection (MW 2026-12-16): they say what it is, stored as "Other: ..." in the same field
         conn = p.get("connection", "") if p.get("connection") in CONNECTIONS else ""
         conn_other = " ".join(p.get("connection_other", "").split())

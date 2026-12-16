@@ -45,7 +45,8 @@
         </div></fieldset>
         <fieldset><legend>Which meals do you plan to attend?</legend><div class="sv-ops">
           {% for k, l in meals %}<label class="sv-op"><input type="checkbox" name="meals" value="{{ k }}"{% if not r or k in r.meals %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
-        </div><p class="sv-hint">This gives the caterers a headcount. Breakfast needs no RSVP. Leave both unchecked for neither.</p></fieldset>
+          <label class="sv-op"><input type="checkbox" name="meals" value="neither" data-none{% if r and r.attend == "person" and not r.meals %} checked{% endif %}><span>Neither</span></label>
+        </div><p class="sv-hint">This gives the caterers a headcount. Breakfast needs no RSVP.</p></fieldset>
         <label class="sv-tx"><b>It is our pleasure to accommodate your dietary restrictions. Please describe your dietary restrictions, or leave this blank.</b><textarea name="diet" rows="2">{{ r.diet }}</textarea></label>
         <fieldset><legend>CNAP will have a photographer and videographer at the event. May we use photographs or videos that include your image in public materials, such as our website, presentation slides, social media, or promotional content?</legend><div class="sv-ops sv-row">
           <label class="sv-op"><input type="radio" name="photo_ok" value="yes"{% if r.photo_ok is True %} checked{% endif %}><span>Yes</span></label>
@@ -94,9 +95,9 @@ f.addEventListener('change',sync);sync();
 /* "Other" connection (MW 2026-12-16): a box to write it in */
 var cs=f.querySelector('[data-conn]'),co=f.querySelector('[data-conn-other]');if(cs&&co){var cot=co.querySelector('input');
   cs.addEventListener('change',function(){var o=cs.value==='Other';co.hidden=!o;if(o)cot.focus();});}
-/* Hotel (MW 2026-12-16): "I don't need a hotel room" and the nights exclude each other */
-f.addEventListener('change',function(e){var t=e.target;if(t.name!=='hotel_nights'||!t.checked)return;
-  f.querySelectorAll('input[name=hotel_nights]').forEach(function(x){if(x!==t&&(t.hasAttribute('data-none')||x.hasAttribute('data-none')))x.checked=false;});});
+/* Hotel and meals (MW 2026-12-16): "I don't need a hotel room" / "Neither" and the other choices exclude each other */
+f.addEventListener('change',function(e){var t=e.target;if((t.name!=='hotel_nights'&&t.name!=='meals')||!t.checked)return;
+  f.querySelectorAll('input[name='+t.name+']').forEach(function(x){if(x!==t&&(t.hasAttribute('data-none')||x.hasAttribute('data-none')))x.checked=false;});});
 var ab=f.querySelector('[data-wc]');if(ab){var out=ab.parentNode.querySelector('.sv-wc');function wc(){var n=ab.value.trim()?ab.value.trim().split(/\s+/).length:0;out.textContent=n+' of 150 words';out.classList.toggle('over',n>150);}ab.addEventListener('input',wc);wc();}})();
 </script>
 <script src="{% static 'js/dropclose.js' %}" defer></script>

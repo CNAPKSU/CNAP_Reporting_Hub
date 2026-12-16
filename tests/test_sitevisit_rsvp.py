@@ -137,3 +137,18 @@ def test_other_connection_has_a_box_to_write_in(center, client):
     client.post("/site-visit/rsvp/", BASE | {"connection": "Mentor", "connection_other": "ignored"})
     rsvp.refresh_from_db()
     assert rsvp.connection == "Mentor"
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_in_person_rsvp_answers_the_meals_question(center, client):
+    """MW 2026-12-16: "Neither" replaces "Leave both unchecked for neither", and the meals question needs an answer."""
+    u = _login(client, "okafor")
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert "<span>Neither</span>" in page and "Leave both unchecked" not in page
+    r = client.post("/site-visit/rsvp/", BASE | {"meals": []})
+    assert r.status_code == 200 and "or “Neither.”" in r.content.decode()
+    assert not SiteVisitRSVP.objects.filter(person=u.person).exists()
+    assert client.post("/site-visit/rsvp/", BASE | {"meals": ["neither"]}).status_code == 302
+    rsvp = SiteVisitRSVP.objects.get(person=u.person, year=2027)
+    assert rsvp.meals == []
+    assert 'value="neither" data-none checked' in client.get("/site-visit/rsvp/").content.decode()
