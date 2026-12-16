@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from apps.accounts import access
 from apps.common import prototype
 from apps.common.enums import COMPLETE_STATUSES, PeriodStatus
-from apps.people.models import CENTER_ROLES, Person, clean_center_roles
+from apps.people.models import CENTER_ROLES, RESEARCH_TOPICS, Person, clean_center_roles
 from apps.people.services import SENIOR_KEY_TYPES, is_external, normalize_orcid, update_person
 from apps.reporting.models import Assignment, File, ReportingPeriod
 from apps.reporting.services import responses as rs
@@ -507,6 +507,23 @@ def profile(request):
                 "Thanks. The Center evaluator has your request and will get in touch by email.",
             )
             return redirect(reverse("portal:profile") + "#commons")
+        if request.POST.get("action") == "interests":
+            from apps.people.models import clean_research_topics
+
+            topics = clean_research_topics(request.POST.getlist("research_topics"))
+            other = request.POST.get("research_topic_other", "").strip()[:200]
+            if "other" in topics and not other:
+                messages.error(request, "Write your topic in the box under Other, or untick Other.")
+                return redirect(reverse("portal:profile") + "#interests")
+            update_person(
+                request.user,
+                person,
+                research_interests=request.POST.get("research_interests", "")[:1500],
+                research_topics=topics,
+                research_topic_other=other if "other" in topics else "",
+            )
+            messages.success(request, "Thanks. The CNAP team will use these when picking for you.")
+            return redirect(reverse("portal:profile") + "#interests")
         if request.POST.get("action") == "role_change":
             from apps.reporting.services.roster_check import suggest_own
 
@@ -570,6 +587,7 @@ def profile(request):
             "on_roster": any(r.relationship_type.code == "cnap_member" for r in rels),
             "levels": LEVELS,
             "center_role_choices": CENTER_ROLES,
+            "research_topic_choices": RESEARCH_TOPICS,
             "is_trainee": any(
                 r.relationship_type.code in ("project_student", "student_trainee") for r in rels
             ),
