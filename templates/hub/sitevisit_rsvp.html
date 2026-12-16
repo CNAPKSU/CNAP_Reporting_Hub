@@ -46,7 +46,7 @@
         <fieldset><legend>Which meals do you plan to attend?</legend><div class="sv-ops">
           {% for k, l in meals %}<label class="sv-op"><input type="checkbox" name="meals" value="{{ k }}"{% if not r or k in r.meals %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
           <label class="sv-op"><input type="checkbox" name="meals" value="neither" data-none{% if r and r.attend == "person" and not r.meals %} checked{% endif %}><span>Neither</span></label>
-        </div><p class="sv-hint">This gives the caterers a headcount. Breakfast is served both mornings, Tuesday and Wednesday, for everyone attending in person, so there is no need to RSVP for it.</p></fieldset>
+        </div><p class="sv-hint">This gives the caterers a headcount. Breakfast is served at 8:40 a.m. both mornings, Tuesday and Wednesday, for everyone attending in person, so there is no need to RSVP for it. Location to come.</p></fieldset>
         <label class="sv-tx"><b>It is our pleasure to accommodate your dietary restrictions. Please describe your dietary restrictions, or leave this blank.</b><textarea name="diet" rows="2">{{ r.diet }}</textarea></label>
         <fieldset><legend>CNAP will have a photographer and videographer at the event. May we use photographs or videos that include your image in public materials, such as our website, presentation slides, social media, or promotional content?</legend><div class="sv-ops sv-row">
           <label class="sv-op"><input type="radio" name="photo_ok" value="yes"{% if r.photo_ok is True %} checked{% endif %}><span>Yes</span></label>
