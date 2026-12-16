@@ -1961,3 +1961,14 @@ html body .hdr .acct-menu::before{content:"";position:absolute;left:0;right:0;to
 html body .hdr .acct-menu a.acct-who{display:block;padding:6px 10px 10px;margin-bottom:6px;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;line-height:20px;color:var(--ink)}
 html body .hdr .acct-menu a.acct-who:hover{background:var(--band);text-decoration:underline}
 html body .hdr .acct-menu a.acct-who span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+
+/* Community numbers (MW 2026-12-16): the same space between every pair, the first flush left and the last flush
+   right. Four equal columns had their left edges evenly spaced, but the labels differ in length, so the gaps you see
+   between them did not match and the last label wrapped. Four across where the section is wide enough (a tablet, or a
+   wide screen), two by two where it sits in a narrow column beside the picture, and on phones as before. */
+@media (min-width:641px) and (max-width:980px),(min-width:1400px){
+  .cm-stats{grid-template-columns:repeat(4,max-content);justify-content:space-between}
+}
+@media (min-width:981px) and (max-width:1399px){
+  .cm-stats{grid-template-columns:repeat(2,max-content);justify-content:start;column-gap:56px}
+}
