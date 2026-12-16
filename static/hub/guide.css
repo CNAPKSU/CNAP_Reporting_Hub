@@ -3250,3 +3250,10 @@ a.pt-name:hover,a.pt-name:focus-visible{text-decoration:underline;outline:none}
   .guide .wrap>.rail .ask .pp-it + .pp-it:last-child{padding-top:0;border-top:0;padding-left:10px;border-left:1px solid var(--line)}
   .guide .wrap>.rail .ask .pp-p{top:calc(100% + 10px);left:0;right:auto}
 }
+
+/* Steps box (MW 2026-12-16: "fill the full height of the box"): when the box is stretched to match the column
+   beside it, the steps spread evenly down its full height instead of bunching at the top. */
+.open-g > .hs{display:flex;flex-direction:column}
+.open-g > .hs ol{flex:1;grid-auto-rows:1fr}
+.open-g > .hs li{display:flex}
+.open-g > .hs li > a{flex:1}
