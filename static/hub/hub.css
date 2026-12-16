@@ -1661,12 +1661,14 @@ p.ns-getmail a{color:var(--ink-2);text-decoration-thickness:1px;text-underline-o
   .foot .g > nav:first-of-type{grid-column:1 / span 3!important;grid-row:1;align-items:flex-start;text-align:left}
   .foot .g > nav:last-of-type{grid-column:10 / span 3!important;grid-row:1;align-items:flex-end;text-align:right}
 }
-/* Narrower windows, such as a browser snapped to half the screen (MW 2026-12-15): the description stays centered,
-   on its own line, with About on the left and Help on the right below it */
+/* Narrower windows, such as a browser snapped to half the screen (MW 2026-12-15, then 2026-12-16: "would it be
+   better if this was all aligned?"): everything on one center line. The description, then the four links in one
+   centered row under it, so nothing sits out at the edges. */
 @media (max-width:980px){
-  .foot .g > p{grid-column:1 / -1!important;grid-row:1;justify-self:center;max-width:62ch;text-align:center}
-  .foot .g > nav:first-of-type{grid-column:1 / span 6!important;grid-row:2;align-items:flex-start;text-align:left}
-  .foot .g > nav:last-of-type{grid-column:7 / span 6!important;grid-row:2;align-items:flex-end;text-align:right}
+  .foot .g{display:flex;flex-wrap:wrap;justify-content:center;column-gap:28px;row-gap:6px}
+  .foot .g > p{order:-1;flex:0 0 100%;max-width:none!important;box-sizing:border-box;padding-inline:max(0px,calc((100% - 62ch) / 2));margin:0 0 12px;text-align:center}
+  .foot .g > nav{flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:2px 28px;align-items:center!important;text-align:center!important}
+}
 }
 
 /* Footer a quarter smaller (MW 2026-11-24), held at 11px so it stays readable */
