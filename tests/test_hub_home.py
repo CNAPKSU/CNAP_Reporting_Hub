@@ -175,9 +175,10 @@ def test_funding_page_uses_the_hub_design_with_the_same_form_and_sections(client
         'name="url"',
         'name="deadline_text"',
         'name="why"',
-        'name="for_everyone"',
     ):
         assert field in html
+    # MW 2026-12-16: no "could help other CNAP members too" box; the reviewer chooses who sees it
+    assert 'name="for_everyone"' not in html
     assert 'aria-current="page">Funding' in html
 
 

@@ -676,6 +676,25 @@ p,li,dd,figcaption,blockquote{text-wrap:pretty}
 .fp-sh p{line-height:24px}
 .fp-sh p+p{margin-top:10px}
 
+/* Funding cards: where strong applicants are by now, and a suggested timeline (MW 2026-12-16) */
+.fp-prep{padding:14px 28px 16px;box-shadow:0 -1px 0 var(--line);background:var(--band,#f6f3f9)}
+.fp-prep-now{margin:0;font-size:15px;line-height:22px;color:var(--ink-2)}
+.fp-prep-k{display:block;margin-bottom:2px;font-size:13px;font-weight:600;color:var(--purple-ink,#3b1d63)}
+.fp-prep-tl{margin-top:8px}
+.fp-prep-tl summary{cursor:pointer;width:max-content;font-size:14px;font-weight:600;color:var(--purple,#512888);text-decoration:underline;text-underline-offset:3px}
+.fp-tl{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:tl}
+.fp-tl li{position:relative;padding:22px 10px 10px;border-radius:10px;background:var(--surface,#fff);border:1px solid var(--line);font-size:13px;line-height:18px;color:var(--ink-2);counter-increment:tl}
+.fp-tl li::before{content:counter(tl);position:absolute;top:-11px;left:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface,#fff);border:1px solid var(--line-2,#cfc7d8);color:var(--muted)}
+.fp-tl li.done{opacity:.6}
+.fp-tl li.done::before{content:"✓";background:var(--line,#e6e1ea)}
+.fp-tl li.here{border-color:var(--purple,#512888);box-shadow:0 0 0 1px var(--purple,#512888)}
+.fp-tl li.here::before{background:var(--purple,#512888);border-color:var(--purple,#512888);color:#fff}
+.fp-tl b{display:block;font-size:14px;color:var(--ink)}
+.fp-tl b em{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--purple,#512888);margin-left:4px}
+.fp-tl small{display:block;margin:2px 0 6px;color:var(--muted)}
+.fp-tl-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.fp-prep{padding:14px 18px}.fp-tl{grid-template-columns:minmax(0,1fr);gap:14px}}
+
 /* After an RSVP (MW 2026-12-16): what to do next in the Hub */
 .sv-next{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sv-next p{margin:0 0 10px}.sv-next p:last-child{margin:0;display:flex;flex-wrap:wrap;gap:8px}

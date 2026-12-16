@@ -449,3 +449,39 @@ def test_show_all_questions_keeps_them_open(center, client):
     details = re.findall(r"<details\b[^>]*>", card)
     assert len(details) == FundingQuestion.objects.active().count() > 0
     assert all("data-keep-open" in d for d in details)
+
+
+def test_prep_stage_tells_where_strong_applicants_are(db):
+    """MW 2026-12-16: each card with a deadline says where strong applicants usually are by now, with a timeline."""
+    import datetime as dt
+
+    from apps.outcomes.funding import prep_stage
+
+    class Opp:
+        deadline = dt.date(2027, 1, 27)
+
+    def at(n):
+        return prep_stage(Opp, Opp.deadline - dt.timedelta(days=n))
+
+    assert at(42)["step"] == 2 and at(42)["now"].startswith(
+        "With 42 days left, strong applicants are writing"
+    )
+    assert [at(n)["step"] for n in (120, 90, 89, 60, 59, 30, 29, 10, 9, 1)] == [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+    ]
+    assert "deadline day" in at(0)["now"] and at(-1) is None
+    steps = at(42)["steps"]
+    assert [s["here"] for s in steps] == [False, False, True, False, False]
+    assert [s["done"] for s in steps] == [True, True, False, False, False]
+    assert steps[1]["when"] == "60 to 89 days" and steps[4]["when"] == "0 to 9 days"
+    Opp.deadline = None
+    assert prep_stage(Opp) is None

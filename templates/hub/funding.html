@@ -214,14 +214,13 @@
           {% else %}<div class="fp-empty"><p>No messages yet.</p><p>A message from the CNAP team appears here after the team sends the message.</p></div>{% endif %}
         </section>
         <section class="fp-sec" id="s-suggest" aria-labelledby="s-suggest-h">
-          <div class="fp-sh"><h2 id="s-suggest-h">Suggest an opportunity</h2><p>Please send the CNAP team a funding opportunity worth a look.</p><p>The team reviews each suggestion before the opportunity appears on any page.</p></div>
+          <div class="fp-sh"><h2 id="s-suggest-h">Suggest an opportunity</h2><p>Please send the CNAP team a funding opportunity worth a look.</p><p>The team reviews each suggestion before publishing it to the CNAP Member Hub.</p></div>
           <form class="fp-form" method="post" action="{% url 'portal:funding_suggest' %}">{% csrf_token %}<input type="hidden" name="for" value="{{ owner.pk }}">
             <div class="fp-field"><label for="s-name">Opportunity name</label><input id="s-name" name="name" type="text" maxlength="300" required></div>
             <div class="fp-field"><label for="s-sponsor">Sponsor <span class="fp-opt">(optional)</span></label><input id="s-sponsor" name="sponsor" type="text" maxlength="300"></div>
             <div class="fp-field"><label for="s-url">Link to the announcement <span class="fp-opt">(optional)</span></label><p class="fp-help">Paste the full web address of the sponsor’s announcement.</p><input id="s-url" name="url" type="text" inputmode="url" maxlength="500"></div>
             <div class="fp-field"><label for="s-dl">Deadline <span class="fp-opt">(optional)</span></label><p class="fp-help">Please write the date out, such as March 1, 2027.</p><input id="s-dl" name="deadline_text" type="text" maxlength="200"></div>
             <div class="fp-field"><label for="s-why">Why the opportunity is worth a look <span class="fp-opt">(optional)</span></label><textarea id="s-why" name="why" rows="3"></textarea></div>
-            <label class="fp-choice" for="s-all"><input id="s-all" name="for_everyone" type="checkbox" value="1"><span>The opportunity could help other CNAP members too.</span></label>
             <div><button class="fp-btn" type="submit" title="Sends the suggestion to the CNAP team for review.">Send the suggestion</button></div>
           </form>
           {% if suggestions %}<h3 class="fp-sub">Suggestions sent</h3>
@@ -235,7 +234,7 @@
         {% if part == "opportunities" %}<aside class="fp-weighcard" aria-label="Before you apply"><p class="fp-for">Before you apply</p><p class="fp-wt">Weigh every opportunity with the {{ questions|length|numword }} questions.</p><a class="fp-btn" href="{% url 'portal:funding_resources' %}{% if acting_for_other %}?for={{ owner.pk }}{% endif %}#s-before" title="Opens the {{ questions|length|numword }} questions in Grant resources.">See the {{ questions|length|numword }} questions</a></aside>{% endif %}
         {% if part != "resources" %}<aside class="fp-consult" aria-label="Help with a proposal">
           <p class="fp-for">Writing a proposal?</p>
-          <p class="fp-ct">Talk through a funding opportunity, get feedback on draft specific aims, or plan support for writing a proposal and managing an award.</p>
+          <p class="fp-ct">Talk through a funding opportunity, get feedback on draft specific aims, or plan project management support for writing a proposal and managing an award.</p>
           <a class="fp-btn pri" href="mailto:{{ evaluator_email }}?subject=Proposal%20consultation%20request&amp;body=Name%3A%0ADepartment%3A%0A%0AProposal%20and%20funding%20agency%3A%0ADeadline%3A%0A%0AWhat%20I%20would%20like%20help%20with%3A%0A%0ATimes%20that%20work%20for%20me%3A%0A" title="Opens an email to the Assistant Director for Grants and Contracts, with lines to fill in.">Book a time</a>
         </aside>{% endif %}
 <aside class="fp-askcard" aria-labelledby="ask-h">
