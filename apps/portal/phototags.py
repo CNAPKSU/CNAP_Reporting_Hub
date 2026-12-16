@@ -6,6 +6,7 @@
 - Every tag added, moved or removed goes in the tagged person's audit log.
 """
 
+import functools
 import re
 
 from django.contrib.auth.decorators import login_required
@@ -25,15 +26,58 @@ def photo_exists(photo):
     return bool(PHOTO_RE.match(photo or "")) and bool(finders.find(f"hub/img/{photo}.jpg"))
 
 
+def _bare(name):
+    """A name for matching: no "Dr.", no extra spaces, any case."""
+    import re
+
+    return re.sub(
+        r"\s+", " ", re.sub(r"^(Dr\.?|Prof\.?)\s+", "", (name or "").strip(), flags=re.I)
+    ).lower()
+
+
+@functools.lru_cache(maxsize=1)
+def member_pages():
+    """Each Community profile page, by the bare name in its title: {"bethany plakke": "/community/members/pl/"}."""
+    import re
+
+    from django.conf import settings
+    from django.urls import NoReverseMatch, reverse
+
+    from .hub_pages import PAGES, url_name
+
+    out = {}
+    for key in PAGES:
+        if not key.startswith("member-"):
+            continue
+        for d in settings.TEMPLATES[0]["DIRS"]:
+            path = d / "hub" / "pages" / f"{key}.html"
+            if path.exists():
+                m = re.search(r"<title>(.*?)\s*·", path.read_text())
+                if m:
+                    try:
+                        out[_bare(m.group(1))] = reverse(f"portal:{url_name(key)}")
+                    except NoReverseMatch:
+                        pass
+                break
+    return out
+
+
 def tags_for_page(user):
-    """Every tag, by photograph, for the gallery page's script. For administrators each name carries a link to the
-    person's page in Administration (MW 2026-12-16); members' own pages come with the member directory."""
+    """Every tag, by photograph, for the gallery page's script. A name opens the person's Community profile when they
+    have one, for everyone (MW 2026-12-16); otherwise administrators get the person's page in Administration."""
     from django.urls import reverse
 
     me = user.person_id
     admin = access.can_view_admin(user)
+    profiles = member_pages()
     out = {}
     for t in PhotoTag.objects.select_related("person").order_by("photo", "x"):
+        profile = profiles.get(_bare(t.person.full_name), "")
+        url, kind = (
+            (profile, "profile")
+            if profile
+            else ((reverse("manage:person", args=[t.person_id]), "admin") if admin else ("", ""))
+        )
         out.setdefault(t.photo, []).append(
             {
                 "id": t.person_id,
@@ -41,7 +85,8 @@ def tags_for_page(user):
                 "x": round(t.x, 4),
                 "y": round(t.y, 4),
                 "mine": t.person_id == me,
-                "url": reverse("manage:person", args=[t.person_id]) if admin else "",
+                "url": url,
+                "kind": kind,
             }
         )
     return out
