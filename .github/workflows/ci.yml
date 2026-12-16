@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: public.ecr.aws/docker/library/postgres:16  # the official image, via the public AWS mirror (Docker Hub pulls failed 2026-12-16)
         env: { POSTGRES_USER: cnap, POSTGRES_PASSWORD: cnap, POSTGRES_DB: cnap }
         ports: ["5432:5432"]
         options: >-
