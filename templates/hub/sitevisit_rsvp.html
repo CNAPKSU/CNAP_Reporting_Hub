@@ -80,7 +80,7 @@
       <label class="sv-tx"><span>Your connection to CNAP</span><select name="connection" data-conn>{% for c in connections %}<option{% if c == conn_choice %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
       <label class="sv-tx" data-conn-other{% if conn_choice != "Other" %} hidden{% endif %}><span>Your connection, in a few words</span><input type="text" name="connection_other" maxlength="70" value="{{ conn_other }}" placeholder="For example: Former pilot project leader"></label>
       <label class="sv-tx"><b>Accessibility needs, or anything else we should know</b><textarea name="note" rows="2">{{ r.note }}</textarea></label>
-      {% if not closed %}<div class="sv-act"><button class="fp-btn pri" type="submit">{% if r %}Save my changes{% else %}Send my RSVP{% endif %}</button><span class="sv-hint">Questions go to Morgan Wills at mkwills@ksu.edu.</span></div>{% endif %}
+      {% if not closed %}<div class="sv-act"><button class="fp-btn pri" type="submit">{% if r %}Save my changes{% else %}Send my RSVP{% endif %}</button><span class="sv-hint">Please feel free to email questions to Morgan Wills at <a href="mailto:mkwills@ksu.edu">mkwills@ksu.edu</a>.</span></div>{% endif %}
     </form>
   </div></div>
 </main>

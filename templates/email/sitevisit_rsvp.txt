@@ -12,7 +12,7 @@ Please add your poster information by {{ poster_by }}.
 {% endif %}To change any answer, please return to your RSVP:
 {{ url }}
 
-Questions go to Morgan Wills at mkwills@ksu.edu.
+Please feel free to email questions to Morgan Wills at mkwills@ksu.edu.
 
 The CNAP team
 {% endautoescape %}
