@@ -66,6 +66,14 @@ def _words(text):
     return len(text.split())
 
 
+def _connection_parts(r):
+    """The connection as the form shows it: the choice, and for Other, what they wrote."""
+    c = getattr(r, "connection", "") or ""
+    if c.startswith("Other: "):
+        return {"conn_choice": "Other", "conn_other": c[len("Other: ") :]}
+    return {"conn_choice": c, "conn_other": ""}
+
+
 @login_required
 def rsvp(request):
     me = getattr(request.user, "person", None)
@@ -89,6 +97,13 @@ def rsvp(request):
             errors.append(
                 "Please choose the nights you need a hotel room, or “I don’t need a hotel room.”"
             )
+        # "Other" connection (MW 2026-12-16): they say what it is, stored as "Other: ..." in the same field
+        conn = p.get("connection", "") if p.get("connection") in CONNECTIONS else ""
+        conn_other = " ".join(p.get("connection_other", "").split())
+        if conn == "Other":
+            if not conn_other:
+                errors.append("Please write your connection to CNAP in the box under Other.")
+            conn = f"Other: {conn_other}"[:80]
         abstract = p.get("poster_abstract", "").strip()
         if _words(abstract) > 150:
             errors.append(
@@ -112,7 +127,7 @@ def rsvp(request):
                 poster_affiliation=p.get("poster_affiliation", "").strip()[:300],
                 poster_abstract=abstract,
                 name_tag=p.get("name_tag", "").strip()[:80] if attend != "no" else "",
-                connection=p.get("connection", "") if p.get("connection") in CONNECTIONS else "",
+                connection=conn,
                 note=p.get("note", "").strip(),
             )
             if data["poster"] not in ("yes", "done"):
@@ -155,6 +170,7 @@ def rsvp(request):
             "meals": MEALS,
             "nights": NIGHTS,
             "connections": CONNECTIONS,
+            **_connection_parts(existing),
         },
     )
 

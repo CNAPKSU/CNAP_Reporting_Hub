@@ -116,3 +116,24 @@ def test_in_person_rsvp_answers_the_hotel_question(center, client):
         client.post("/site-visit/rsvp/", BASE | {"attend": "zoom", "hotel_nights": []}).status_code
         == 302
     )
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_other_connection_has_a_box_to_write_in(center, client):
+    """MW 2026-12-16: choosing Other for "Your connection to CNAP" asks what it is."""
+    u = _login(client, "okafor")
+    assert 'name="connection_other"' in client.get("/site-visit/rsvp/").content.decode()
+    r = client.post("/site-visit/rsvp/", BASE | {"hotel_nights": ["none"], "connection": "Other"})
+    assert r.status_code == 200 and "in the box under Other" in r.content.decode()
+    assert not SiteVisitRSVP.objects.filter(person=u.person).exists()
+    client.post(
+        "/site-visit/rsvp/",
+        BASE | {"connection": "Other", "connection_other": "  Former   pilot leader "},
+    )
+    rsvp = SiteVisitRSVP.objects.get(person=u.person, year=2027)
+    assert rsvp.connection == "Other: Former pilot leader"
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert "<option selected>Other</option>" in page and 'value="Former pilot leader"' in page
+    client.post("/site-visit/rsvp/", BASE | {"connection": "Mentor", "connection_other": "ignored"})
+    rsvp.refresh_from_db()
+    assert rsvp.connection == "Mentor"

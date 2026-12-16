@@ -77,7 +77,8 @@
         </div>
         <label class="sv-tx"><span>A different first name for your name tag, if you’d like one</span><input type="text" name="name_tag" value="{{ r.name_tag }}" placeholder="For example, Mike instead of Michael" autocomplete="off"></label>
       </div>
-      <label class="sv-tx"><span>Your connection to CNAP</span><select name="connection">{% for c in connections %}<option{% if c == r.connection %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label class="sv-tx"><span>Your connection to CNAP</span><select name="connection" data-conn>{% for c in connections %}<option{% if c == conn_choice %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label class="sv-tx" data-conn-other{% if conn_choice != "Other" %} hidden{% endif %}><span>Your connection, in a few words</span><input type="text" name="connection_other" maxlength="70" value="{{ conn_other }}" placeholder="For example: Former pilot project leader"></label>
       <label class="sv-tx"><b>Accessibility needs, or anything else we should know</b><textarea name="note" rows="2">{{ r.note }}</textarea></label>
       {% if not closed %}<div class="sv-act"><button class="fp-btn pri" type="submit">{% if r %}Save my changes{% else %}Send my RSVP{% endif %}</button><span class="sv-hint">Questions go to Morgan Wills at mkwills@ksu.edu.</span></div>{% endif %}
     </form>
@@ -90,6 +91,9 @@ function sync(){var a=(f.querySelector('input[name=attend]:checked')||{}).value|
   f.querySelectorAll('[data-show]').forEach(function(el){el.hidden=el.dataset.show.split(' ').indexOf(a)<0;});
   var p=(f.querySelector('input[name=poster]:checked')||{}).value;var pf=f.querySelector('[data-show-poster]');if(pf)pf.hidden=!(p==='yes'||p==='done');}
 f.addEventListener('change',sync);sync();
+/* "Other" connection (MW 2026-12-16): a box to write it in */
+var cs=f.querySelector('[data-conn]'),co=f.querySelector('[data-conn-other]');if(cs&&co){var cot=co.querySelector('input');
+  cs.addEventListener('change',function(){var o=cs.value==='Other';co.hidden=!o;if(o)cot.focus();});}
 /* Hotel (MW 2026-12-16): "I don't need a hotel room" and the nights exclude each other */
 f.addEventListener('change',function(e){var t=e.target;if(t.name!=='hotel_nights'||!t.checked)return;
   f.querySelectorAll('input[name=hotel_nights]').forEach(function(x){if(x!==t&&(t.hasAttribute('data-none')||x.hasAttribute('data-none')))x.checked=false;});});
