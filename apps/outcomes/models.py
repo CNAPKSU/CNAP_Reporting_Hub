@@ -1028,6 +1028,10 @@ class SiteVisitRSVP(TimestampedModel):
     class Attend(models.TextChoices):
         PERSON = "person", "In person"
         ZOOM = "zoom", "On Zoom"
+        POSTER = (
+            "poster",
+            "Poster session only",
+        )  # MW 2026-12-16: Day 2's poster session, nothing else
         NO = "no", "Unable to attend"
 
     class Poster(models.TextChoices):

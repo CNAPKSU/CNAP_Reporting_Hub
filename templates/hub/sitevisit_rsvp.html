@@ -31,11 +31,14 @@
     {% if errors %}<div class="sv-errs" role="alert"><p><b>Please check your RSVP.</b></p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
     {% if closed %}<p class="sv-closed">The RSVP closed on {{ closes|date:"l, F j" }}. To change your RSVP, please email Morgan Wills at mkwills@ksu.edu.</p>{% endif %}
     {% if r %}<p class="sv-have">You RSVPed: <b>{{ r.get_attend_display }}</b>. Last changed {{ r.updated_at|date:"F j" }}.{% if not closed %} Change any answer below and save again.{% endif %}</p>{% endif %}
+    {% if r %}<div class="sv-next" id="done"><p><b>Next, if you’d like:</b> set up your Member Hub profile, so the Hub can suggest funding and colleagues that fit your research, or look around the Hub.</p>
+      <p><a class="fp-btn pri" href="{% url 'portal:profile' %}">Set up my profile</a> <a class="fp-btn" href="{% url 'home' %}">Explore the Member Hub</a> <a class="fp-btn" href="{% url 'portal:hub_sitevisit' %}">Back to the Site Visit page</a></p></div>{% endif %}
     <form method="post" class="sv-appform" novalidate{% if closed %} inert{% endif %}>{% csrf_token %}
       {% with a=attend_now %}
       <fieldset><legend>How will you attend?</legend><div class="sv-ops">
         <label class="sv-op"><input type="radio" name="attend" value="person"{% if a == "person" %} checked{% endif %}><span>I will attend in person</span></label>
         <label class="sv-op"><input type="radio" name="attend" value="zoom"{% if a == "zoom" %} checked{% endif %}><span>I will attend on Zoom</span></label>
+        <label class="sv-op"><input type="radio" name="attend" value="poster"{% if a == "poster" %} checked{% endif %}><span>I do not plan to attend the larger Site Visit. Rather, I would like to strictly register for the Day 2 Poster Session.</span></label>
         <label class="sv-op"><input type="radio" name="attend" value="no"{% if a == "no" %} checked{% endif %}><span>I am unable to attend</span></label>
       </div></fieldset>
       {% endwith %}
@@ -48,6 +51,8 @@
           <label class="sv-op"><input type="checkbox" name="meals" value="neither" data-none{% if r and r.attend == "person" and not r.meals %} checked{% endif %}><span>Neither</span></label>
         </div><p class="sv-hint">This gives the caterers a headcount. Breakfast is served at 8:40 a.m. both mornings, Tuesday and Wednesday, for everyone attending in person, so there is no need to RSVP for it. Location to come.</p></fieldset>
         <label class="sv-tx"><b>It is our pleasure to accommodate your dietary restrictions. Please describe your dietary restrictions, or leave this blank.</b><textarea name="diet" rows="2">{{ r.diet }}</textarea></label>
+      </div>
+      <div data-show="person poster">
         <fieldset><legend>CNAP will have a photographer and videographer at the event. May we use photographs or videos that include your image in public materials, such as our website, presentation slides, social media, or promotional content?</legend><div class="sv-ops sv-row">
           <label class="sv-op"><input type="radio" name="photo_ok" value="yes"{% if r.photo_ok is True %} checked{% endif %}><span>Yes</span></label>
           <label class="sv-op"><input type="radio" name="photo_ok" value="no"{% if r.photo_ok is False %} checked{% endif %}><span>No</span></label>
@@ -56,13 +61,15 @@
           <label class="sv-op"><input type="radio" name="parking" value="drive"{% if r.parking is True %} checked{% endif %}><span>I’ll drive and need parking</span></label>
           <label class="sv-op"><input type="radio" name="parking" value="nodrive"{% if r.parking is False %} checked{% endif %}><span>I won’t need parking</span></label>
         </div></fieldset>
+      </div>
+      <div data-show="person">
         <fieldset><legend>Traveling from out of town? Please select the nights you will need a hotel room.</legend><div class="sv-ops">
           {% for k, l in nights %}<label class="sv-op"><input type="checkbox" name="hotel_nights" value="{{ k }}"{% if k in r.hotel_nights %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
           <label class="sv-op"><input type="checkbox" name="hotel_nights" value="none" data-none{% if r and r.attend == "person" and not r.hotel_nights %} checked{% endif %}><span>I don’t need a hotel room</span></label>
         </div></fieldset>
       </div>
-      <div data-show="person zoom">
-        <fieldset><legend>Would you like to register for the poster session on Wednesday?</legend><div class="sv-ops">
+      <div data-show="person zoom poster">
+        <fieldset data-show="person zoom"><legend>Would you like to register for the poster session on Wednesday?</legend><div class="sv-ops">
           <label class="sv-op"><input type="radio" name="poster" value="yes"{% if r.poster == "yes" %} checked{% endif %}><span>Yes</span></label>
           <label class="sv-op"><input type="radio" name="poster" value="no"{% if r.poster == "no" %} checked{% endif %}><span>No</span></label>
           <label class="sv-op"><input type="radio" name="poster" value="done"{% if r.poster == "done" %} checked{% endif %}><span>I’ve already registered</span></label>
@@ -76,10 +83,10 @@
         </div>
         <div class="sv-pfields" data-show-poster>
           <p class="sv-hint">Please add your poster by {{ poster_by }}. You can leave these blank and come back.</p>
-          <label class="sv-tx"><span>Poster title</span><textarea name="poster_title" rows="2">{{ r.poster_title }}</textarea></label>
-          <label class="sv-tx"><span>Authors, first name followed by last name</span><input type="text" name="poster_authors" value="{{ r.poster_authors }}" autocomplete="off"></label>
-          <label class="sv-tx"><span>Affiliation, the university followed by the department</span><input type="text" name="poster_affiliation" value="{{ r.poster_affiliation }}" placeholder="Kansas State University, Department of Psychological Sciences" autocomplete="off"></label>
-          <label class="sv-tx"><span>Abstract, up to 150 words</span><textarea name="poster_abstract" rows="6" data-wc>{{ r.poster_abstract }}</textarea><small class="sv-wc" aria-live="polite"></small></label>
+          <label class="sv-tx"><span>Poster title</span><textarea name="poster_title" rows="2" placeholder="For example: Sleep spindles predict overnight gains in motor learning">{{ r.poster_title }}</textarea></label>
+          <label class="sv-tx"><span>Authors, first name followed by last name</span><input type="text" name="poster_authors" value="{{ r.poster_authors }}" placeholder="For example: Jordan Lee, Priya Raman, Maya Singh" autocomplete="off"></label>
+          <label class="sv-tx"><span>Affiliation, the university followed by the department</span><input type="text" name="poster_affiliation" value="{{ r.poster_affiliation }}" placeholder="For example: Kansas State University, Department of Psychological Sciences" autocomplete="off"></label>
+          <label class="sv-tx"><span>Abstract, up to 150 words</span><textarea name="poster_abstract" rows="6" data-wc placeholder="For example: one or two sentences each on the question, what you did, what you found, and why it matters.">{{ r.poster_abstract }}</textarea><small class="sv-wc" aria-live="polite"></small></label>
         </div>
         <label class="sv-tx"><span>A different first name for your name tag, if you’d like one</span><input type="text" name="name_tag" value="{{ r.name_tag }}" placeholder="For example, Mike instead of Michael" autocomplete="off"></label>
       </div>
@@ -95,8 +102,8 @@
 (function(){var f=document.querySelector('.sv-appform');if(!f)return;
 function sync(){var a=(f.querySelector('input[name=attend]:checked')||{}).value||'person';
   f.querySelectorAll('[data-show]').forEach(function(el){el.hidden=el.dataset.show.split(' ').indexOf(a)<0;});
-  var p=(f.querySelector('input[name=poster]:checked')||{}).value;var pf=f.querySelector('[data-show-poster]');if(pf)pf.hidden=!(p==='yes'||p==='done');
-  var ps=f.querySelector('[data-show-student]');if(ps)ps.hidden=p!=='student';}
+  var p=(f.querySelector('input[name=poster]:checked')||{}).value;var pf=f.querySelector('[data-show-poster]');if(pf)pf.hidden=!(p==='yes'||p==='done'||a==='poster');
+  var ps=f.querySelector('[data-show-student]');if(ps)ps.hidden=(p!=='student'||a==='poster');}
 f.addEventListener('change',sync);sync();
 /* "My graduate student will register" (MW 2026-12-16): choosing it opens the email to the student right away */
 f.addEventListener('change',function(e){if(e.target.name==='poster'&&e.target.value==='student'&&e.target.checked){var m=f.querySelector('[data-student-mail]');if(m)window.location.href=m.href;}});

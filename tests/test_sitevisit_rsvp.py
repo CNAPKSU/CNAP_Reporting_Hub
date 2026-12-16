@@ -181,3 +181,60 @@ def test_a_member_can_have_their_graduate_student_register_a_poster(center, clie
         rsvp.poster == "student" and rsvp.poster_title == ""
     )  # the student registers their own poster
     assert "Their graduate student will register" in mail.outbox[-1].body
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_poster_session_only(center, client):
+    """MW 2026-12-16: someone can register for Day 2's poster session without attending the rest of the Site Visit."""
+    u = _login(client, "okafor")
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert "strictly register for the Day 2 Poster Session" in page
+    r = client.post(
+        "/site-visit/rsvp/",
+        {
+            "attend": "poster",
+            "photo_ok": "yes",
+            "parking": "drive",
+            "meals": ["lunch"],  # hidden for poster-only, so ignored
+            "hotel_nights": ["mon"],
+            "poster_title": "A fictional poster",
+            "poster_authors": "Amara Okafor",
+            "poster_abstract": "Short abstract.",
+            "connection": "Graduate student",
+        },
+    )
+    assert r.status_code == 302  # no meals or hotel answer needed
+    rsvp = SiteVisitRSVP.objects.get(person=u.person, year=2027)
+    assert rsvp.attend == "poster" and rsvp.poster == "yes" and rsvp.parts == ["wed-posters"]
+    assert (
+        rsvp.meals == []
+        and rsvp.hotel_nights == []
+        and rsvp.parking is True
+        and rsvp.photo_ok is True
+    )
+    assert rsvp.poster_title == "A fictional poster"
+    body = mail.outbox[-1].body
+    assert (
+        "Poster session only" in body
+        and "Parking: Needs parking" in body
+        and "Hotel nights" not in body
+    )
+    ics = mail.outbox[-1].attachments[0][1]
+    assert ics.count("BEGIN:VEVENT") == 1 and "20270526T113000" in ics
+    _login(client, "mwills")
+    assert "poster session only" in client.get("/site-visit/rsvps/").content.decode()
+
+
+@override_settings(UI_PROTOTYPE=True, UI_PROTOTYPE_ONLY=True)
+def test_confirmation_carries_the_program_the_page_and_the_hub(center, client):
+    """MW 2026-12-16: the confirmation email has the answers, the program, a link back to the Site Visit page,
+    the calendar file, and an invitation to the Hub; the RSVP page offers the same next steps."""
+    _login(client, "okafor")
+    client.post("/site-visit/rsvp/", BASE)
+    body = mail.outbox[-1].body
+    assert "Your answers:" in body and "The program:" in body
+    assert "Wednesday, 11:30 a.m. to 12:30 p.m.: Poster session" in body
+    assert "http://testserver/site-visit/" in body or "/site-visit/\n" in body
+    assert "/profile/" in body and "adds both days" in body
+    page = client.get("/site-visit/rsvp/").content.decode()
+    assert "Set up my profile" in page and "Explore the Member Hub" in page

@@ -146,19 +146,28 @@ def rsvp(request):
             errors.append(
                 f"Please shorten the abstract to 150 words. It has {_words(abstract)} now."
             )
+        poster_only = attend == "poster"  # MW 2026-12-16: only Day 2's poster session
         if not errors:
             here = attend == "person"
             data = dict(
                 attend=attend,
-                parts=[k for k, _, _ in PARTS if here and k in p.getlist("parts")],
+                parts=["wed-posters"]
+                if poster_only
+                else [k for k, _, _ in PARTS if here and k in p.getlist("parts")],
                 meals=[k for k, _ in MEALS if here and k in p.getlist("meals")],
                 diet=p.get("diet", "").strip() if here else "",
-                photo_ok=_yesno(p.get("photo_ok")) if here else None,
-                parking={"drive": True, "nodrive": False}.get(p.get("parking")) if here else None,
+                photo_ok=_yesno(p.get("photo_ok")) if here or poster_only else None,
+                parking={"drive": True, "nodrive": False}.get(p.get("parking"))
+                if here or poster_only
+                else None,
                 hotel_nights=[k for k, _ in NIGHTS if here and k in p.getlist("hotel_nights")],
-                poster=p.get("poster", "")
-                if attend != "no" and p.get("poster") in SiteVisitRSVP.Poster.values
-                else "",
+                poster="yes"
+                if poster_only
+                else (
+                    p.get("poster", "")
+                    if attend != "no" and p.get("poster") in SiteVisitRSVP.Poster.values
+                    else ""
+                ),
                 poster_title=p.get("poster_title", "").strip(),
                 poster_authors=p.get("poster_authors", "").strip()[:500],
                 poster_affiliation=p.get("poster_affiliation", "").strip()[:300],
@@ -222,6 +231,7 @@ def _summary(r):
         )
         lines.append("Meals: " + (", ".join(dict(MEALS)[k] for k in r.meals) or "Neither"))
         lines.append("Dietary needs: " + (r.diet or "None"))
+    if r.attend in ("person", "poster"):
         lines.append(
             "Photographs: "
             + {
@@ -234,6 +244,7 @@ def _summary(r):
             "Parking: "
             + {True: "Needs parking", False: "No parking needed", None: "Not answered"}[r.parking]
         )
+    if r.attend == "person":
         lines.append(
             "Hotel nights: " + (", ".join(dict(NIGHTS)[k] for k in r.hotel_nights) or "None")
         )
@@ -264,7 +275,10 @@ def calendar_file(r):
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
     ]
-    for i, (start, end, title) in enumerate(ICS_DAYS, start=1):
+    days = list(enumerate(ICS_DAYS, start=1))
+    if r.attend == "poster":  # poster session only: just that hour on Day 2
+        days = [(2, ("20270526T113000", "20270526T123000", "2027 CNAP Site Visit poster session"))]
+    for i, (start, end, title) in days:
         lines += [
             "BEGIN:VEVENT",
             f"UID:cnap-site-visit-{r.year}-day{i}-person{r.person_id}@cnap.k-state.edu",
@@ -295,6 +309,13 @@ def _confirm(r):
                 "poster_by": POSTER_BY,
                 "url": settings.SITE_URL + reverse("portal:sitevisit_rsvp"),
                 "ics": r.attend != "no",
+                # MW 2026-12-16: the program, the Site Visit page, and the Hub itself, in the same email
+                "program": [
+                    (d, t) for k, d, t in PARTS if r.attend != "poster" or k == "wed-posters"
+                ],
+                "page_url": settings.SITE_URL + reverse("portal:hub_sitevisit"),
+                "profile_url": settings.SITE_URL + reverse("portal:profile"),
+                "home_url": settings.SITE_URL + "/",
             },
         ),
         to=[email],
@@ -360,6 +381,7 @@ def staff_list(request):
     counts = {
         "person": sum(r.attend == "person" for r in rs),
         "zoom": sum(r.attend == "zoom" for r in rs),
+        "poster_only": sum(r.attend == "poster" for r in rs),
         "no": sum(r.attend == "no" for r in rs),
         "lunch": sum("lunch" in r.meals for r in rs),
         "dinner": sum("dinner" in r.meals for r in rs),
