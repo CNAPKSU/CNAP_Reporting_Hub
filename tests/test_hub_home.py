@@ -244,3 +244,18 @@ def test_the_header_has_a_menu_button_for_narrow_windows(client, center):
         html = client.get(url).content.decode()
         assert 'class="hn-menu" aria-expanded="false" aria-controls="main-nav"' in html, url
         assert 'id="main-nav"' in html, url
+
+
+@override_settings(**ON)
+def test_home_grant_year_comes_from_the_date_not_session_labels(client, center):
+    """MW 2026-12-16: Home said "Grant Year 11" in December of Year 10 because it read the latest session's label.
+    The grant year starts June 1."""
+    from apps.outcomes import rppr
+
+    ReportingPeriod.objects.filter(pk=center.pk).update(grant_year=11)
+    _login(client, "okafor")
+    html = client.get("/").content.decode()
+    assert f"Grant Year {rppr.current_year()}" in html
+    assert rppr.current_year(timezone.datetime(2026, 12, 16).date()) == 10
+    assert rppr.current_year(timezone.datetime(2027, 5, 31).date()) == 10
+    assert rppr.current_year(timezone.datetime(2027, 6, 1).date()) == 11
