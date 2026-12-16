@@ -26,8 +26,12 @@ def photo_exists(photo):
 
 
 def tags_for_page(user):
-    """Every tag, by photograph, for the gallery page's script."""
+    """Every tag, by photograph, for the gallery page's script. For administrators each name carries a link to the
+    person's page in Administration (MW 2026-12-16); members' own pages come with the member directory."""
+    from django.urls import reverse
+
     me = user.person_id
+    admin = access.can_view_admin(user)
     out = {}
     for t in PhotoTag.objects.select_related("person").order_by("photo", "x"):
         out.setdefault(t.photo, []).append(
@@ -37,6 +41,7 @@ def tags_for_page(user):
                 "x": round(t.x, 4),
                 "y": round(t.y, 4),
                 "mine": t.person_id == me,
+                "url": reverse("manage:person", args=[t.person_id]) if admin else "",
             }
         )
     return out

@@ -3171,10 +3171,14 @@ dialog.fbk .fbk-proto{margin:0!important}
 .pt-stage{position:relative;display:inline-block;line-height:0;max-width:100%}
 .pt-stage img{display:block;max-height:calc(100vh - 230px)!important}
 .pt-stage.pt-picking{cursor:crosshair;outline:2px dashed rgba(255,255,255,.7);outline-offset:4px}
-.pv .pt-dot{position:absolute;width:18px!important;height:18px!important;margin:0!important;padding:0;transform:translate(-50%,-50%);border:2px solid #fff!important;border-radius:50%;background:rgba(81,40,136,.75)!important;box-shadow:0 0 0 2px rgba(0,0,0,.35);cursor:default}
-.pv .pt-dot.pt-mine{background:rgba(10,102,112,.85)!important}
-.pt-name{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:#fff;color:#1d1726;font:600 13px/18px var(--sans,system-ui);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
-.pt-dot:hover .pt-name,.pt-dot:focus-visible .pt-name,.pt-all .pt-name{opacity:1}
+.pt-tag{position:absolute;width:0;height:0}
+.pv .pt-dot{position:absolute;left:0;top:0;width:18px!important;height:18px!important;margin:0!important;padding:0;transform:translate(-50%,-50%);border:2px solid #fff!important;border-radius:50%;background:rgba(81,40,136,.75)!important;box-shadow:0 0 0 2px rgba(0,0,0,.35);cursor:default}
+.pv .pt-mine .pt-dot{background:rgba(10,102,112,.85)!important}
+.pt-name{position:absolute;left:0;top:15px;transform:translateX(-50%);padding:3px 8px;border-radius:6px;background:#fff;color:#1d1726!important;font:600 13px/18px var(--sans,system-ui);white-space:nowrap;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .12s}
+.pt-name::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}  /* keeps the name open while the pointer moves down to it */
+a.pt-name:hover,a.pt-name:focus-visible{text-decoration:underline;outline:none}
+.pt-tag:hover .pt-name,.pt-tag:focus-within .pt-name,.pt-all .pt-name{opacity:1;pointer-events:auto}
+.pt-tag:hover,.pt-tag:focus-within{z-index:2}
 .pt-panel{width:min(100%,760px);display:grid;gap:6px;font:400 14.5px/21px var(--sans,system-ui);color:#e9e5ee;text-align:center}
 .pt-panel p{margin:0}
 .pt-in b{font-weight:600;color:#fff}
