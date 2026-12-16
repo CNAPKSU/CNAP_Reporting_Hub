@@ -1963,3 +1963,16 @@ html body .hdr .acct-menu::before{content:"";position:absolute;left:0;right:0;to
 html body .hdr .acct-menu a.acct-who{display:block;padding:6px 10px 10px;margin-bottom:6px;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;line-height:20px;color:var(--ink)}
 html body .hdr .acct-menu a.acct-who:hover{background:var(--band);text-decoration:underline}
 html body .hdr .acct-menu a.acct-who span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+
+/* Community numbers (MW 2026-12-16, redesigned): four tiles in a row, each centered, with a thin line between
+   them, so the spacing reads as intentional whatever the length of each label. Labels may wrap inside their tile.
+   Two by two, with the lines between columns, wherever the row is narrow. */
+.cm-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:22px}
+.cm-stats li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px 12px;text-align:center;text-wrap:balance}
+.cm-stats li + li{border-left:1px solid var(--line)}
+.cm-stats b{margin-bottom:8px}
+@media (min-width:981px) and (max-width:1399px),(max-width:640px){
+  .cm-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .cm-stats li + li{border-left:0}
+  .cm-stats li:nth-child(2n){border-left:1px solid var(--line)}
+}
