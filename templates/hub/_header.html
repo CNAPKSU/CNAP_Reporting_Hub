@@ -35,7 +35,7 @@
     </nav>
     <div class="tools">
       <button type="button" class="hn-menu" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14"/></svg>Menu</button>
-      {% if is_admin %}<a class="mywork" href="{% url 'manage:home' %}" style="border-style:dashed">Administration</a>{% endif %}
+      {% if is_admin %}<a class="mywork mw-admin" href="{% url 'manage:home' %}" style="border-style:dashed">Administration</a>{% endif %}
       <a class="mywork" href="{% url 'portal:tasks' %}">My reporting{% if rep %} <span class="count"{% if not rep.todo %} style="background:var(--green)"{% endif %}>{{ rep.todo }}</span>{% endif %}</a>
       <div class="acct">
         <button type="button" class="avatar" aria-expanded="false" aria-controls="acct-menu" aria-label="Signed in as {{ person.full_name }}: profile and log out">{{ initials }}</button>

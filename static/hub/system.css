@@ -144,3 +144,13 @@
 /* Site Visit menu: a line above the photographs link, like the line above On this page */
 .hdr .hn-app .rb-secs .rb-top2{position:relative;margin-top:17px}
 .hdr .hn-app .rb-secs .rb-top2::before{content:"";position:absolute;left:12px;right:12px;top:-9px;border-top:1px solid var(--line)}
+/* Header fit (MW 2026-12-16): from 1024 to 1360px the menu, Administration, My reporting and the initials ran past
+   the right edge, so the page scrolled sideways. The menu items sit a little closer there, and below 1360px
+   Administration leaves the bar; it stays in the menu under the initials. */
+@media (min-width:1024px) and (max-width:1360px){
+  .hdr .wrap{gap:14px!important}
+  .hdr .hn-app .rb-b,.hdr .hn-app > a{padding:0 7px!important}
+  .hdr .hn-app .rb-b::after,.hdr .hn-app > a::after{left:7px;right:7px}
+  .hdr .mywork{padding:0 7px!important}
+  .hdr .tools .mw-admin{display:none}
+}
