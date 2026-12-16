@@ -21,7 +21,7 @@ from django.utils import timezone
 
 from apps.accounts import access
 from apps.common.templatetags.cnap import duration
-from apps.outcomes import funding
+from apps.outcomes import funding, rppr
 from apps.people.models import Core, PersonRelationship
 from apps.reporting.models import Assignment, ReportingPeriod, SpeakerTalk
 
@@ -492,7 +492,9 @@ def build(request):
     picked = _funding_rows(person, today)
     ns = neurosync()
     cal = calendar(person, today, funding.picked_for(person, today))
-    year_period = ReportingPeriod.objects.exclude(status="draft").order_by("-display_order").first()
+    # The grant year from the date (MW 2026-12-16): it starts June 1, as everywhere else in the Hub. Reporting
+    # session labels can run ahead (a session set up for next year), so Home no longer reads the year from them.
+    grant_year = rppr.current_year(today)
     is_admin = access.can_view_admin(user)
     roles = role_lines(person, rels)
     if not roles and is_admin:
@@ -514,8 +516,7 @@ def build(request):
         else "Good afternoon"
         if now.hour < 17
         else "Good evening",
-        "date_line": f"{now:%A}, {now:%B} {now.day}"
-        + (f" · Grant Year {year_period.grant_year}" if year_period else ""),
+        "date_line": f"{now:%A}, {now:%B} {now.day} · Grant Year {grant_year}",
         "initials": (person.first_name[:1] + person.last_name[:1]).upper(),
         "roles": roles,
         "rep": rep,

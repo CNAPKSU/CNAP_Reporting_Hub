@@ -23,6 +23,9 @@ HEADER = re.compile(
 # Selectors that must never be copied, even though they mention a header class
 SKIP = re.compile(r"\[data-look|\.otp|\.hn(?![\w-])|\.hn-(?!app)|\.fp-|\.spine|\.sv-|\.cm-|\.greet|\.guide|body\.|html")
 
+# Rules already scoped to the header with the extra weight they need on the reporting pages
+OWN = re.compile(r"html body \.hdr(?![\w-])")
+
 
 def blocks(css):
     """Yield (prelude, body) for each top-level block; body is the text inside the braces."""
@@ -68,7 +71,13 @@ def pick(css):
             if [s for s in sels if s.strip() == ":root"] and len(sels) == 1:
                 out.append(".hdr{" + body + "}")
                 continue
-            keep = [scope(s) for s in sels if HEADER.search(s) and not SKIP.search(s)]
+            # Rules written as "html body .hdr ..." are header-only by construction (the account menu, the Menu
+            # button): copy them as they are. Skipping them dropped the Menu button's styles (MW 2026-12-16).
+            keep = [
+                s.strip() if OWN.match(s.strip()) else scope(s)
+                for s in sels
+                if OWN.match(s.strip()) or (HEADER.search(s) and not SKIP.search(s))
+            ]
             if keep:
                 out.append(",".join(keep) + "{" + body + "}")
     return out
