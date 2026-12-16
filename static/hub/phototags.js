@@ -1,7 +1,8 @@
 /* Tags on the Site Visit photographs (MW 2026-12-15). Works inside the photo viewer (photoview.js), which calls
    PhotoTags.show(link) each time a photograph opens.
-   - Each tagged person is a small dot on the photograph. Hover or focus a dot to see the name. On a phone, a tap on
-     the photograph shows every name at once.
+   - Each tagged person is a small dot on the photograph. Hover or focus a dot to see the name. "Show all names", or a
+     tap on the photograph (phones have no hover), shows every name at once. For administrators, a name opens that
+     person's page.
    - Under the photograph: "In this photo: …", for screen readers and anyone who doesn't hover.
    - "Tag myself" (or "Move my tag"): click where you are. "Remove my tag" takes it off.
    - A full Administrator can also tag anyone, and remove anyone's tag. */
@@ -56,15 +57,19 @@
 
   function draw() {
     if (!state.stage) return;
-    [].slice.call(state.stage.querySelectorAll(".pt-dot")).forEach(function (d) { d.remove(); });
+    [].slice.call(state.stage.querySelectorAll(".pt-tag")).forEach(function (d) { d.remove(); });
     tags().forEach(function (t) {
-      var b = el("button", "pt-dot" + (t.mine ? " pt-mine" : ""));
-      b.type = "button";
-      b.style.left = (t.x * 100) + "%"; b.style.top = (t.y * 100) + "%";
-      b.setAttribute("aria-label", t.name);
-      b.appendChild(el("span", "pt-name", t.name));
-      b.addEventListener("click", function (e) { e.stopPropagation(); });
-      state.stage.appendChild(b);
+      /* a dot, and the name under it. The name opens the person's page where there is one to open (MW 2026-12-16):
+         administrators get the person's page in Administration; members' own pages come with the directory. */
+      var w = el("span", "pt-tag" + (t.mine ? " pt-mine" : ""));
+      w.style.left = (t.x * 100) + "%"; w.style.top = (t.y * 100) + "%";
+      var b = el("button", "pt-dot"); b.type = "button"; b.setAttribute("aria-label", t.name);
+      var n;
+      if (t.url) { n = el("a", "pt-name", t.name); n.href = t.url; n.title = "Opens " + t.name + "’s page."; }
+      else { n = el("span", "pt-name", t.name); }
+      w.addEventListener("click", function (e) { e.stopPropagation(); });
+      w.appendChild(b); w.appendChild(n);
+      state.stage.appendChild(w);
     });
 
     var p = state.panel; p.innerHTML = "";
@@ -89,6 +94,12 @@
     p.appendChild(list);
 
     var acts = el("p", "pt-acts"), me = mine();
+    if (tags().length) {  /* every name at once, for a group photograph (MW 2026-12-16) */
+      var all = el("button", "pt-btn pt-ghost", state.showAll ? "Hide names" : "Show all names");
+      all.type = "button"; all.setAttribute("aria-pressed", String(!!state.showAll));
+      all.onclick = function () { state.showAll = !state.showAll; state.stage.classList.toggle("pt-all", state.showAll); draw(); };
+      acts.appendChild(all);
+    }
     var tagBtn = el("button", "pt-btn", me ? "Move my tag" : "Tag myself");
     tagBtn.type = "button";
     tagBtn.title = "Then click or tap where you are in the photograph. Your name shows to people signed in to the Hub.";
@@ -129,7 +140,8 @@
       post(URLS.tag, body);
       return;
     }
-    state.stage.classList.toggle("pt-all");  // a tap shows every name (phones have no hover)
+    state.showAll = !state.showAll;  // a tap shows every name (phones have no hover)
+    state.stage.classList.toggle("pt-all", state.showAll); draw();
   }
 
   window.PhotoTags = {
@@ -149,7 +161,7 @@
     show: function (link) {
       stopPicking();
       state.photo = keyFor(link);
-      if (state.stage) state.stage.classList.remove("pt-all");
+      if (state.stage) state.stage.classList.toggle("pt-all", !!state.showAll);  /* "Show all names" stays on from photo to photo */
       draw();
     },
     /* Escape cancels placing a tag before it closes the viewer */
