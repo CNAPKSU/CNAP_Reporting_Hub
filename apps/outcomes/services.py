@@ -83,7 +83,9 @@ def is_prompted(person, on=None):
     )
 
 
-def on_roster(person, on=None):
+def has_current_role(person, on=None):
+    """True when the person holds any current CNAP role (not only membership). Renamed from on_roster, which read
+    as CNAP membership (MW 2026-12-16)."""
     on = on or timezone.localdate()
     return (
         PersonRelationship.objects.filter(person=person, effective_from__lte=on)
@@ -96,7 +98,7 @@ def owners_for(person):
     """People this person can enter for: themselves (if an awardee or already has records) and anyone who delegated to them."""
     out = []
     if (
-        on_roster(person)
+        has_current_role(person)
         or Publication.objects.filter(people__person=person).exists()
         or GrantSubmission.objects.filter(people__person=person).exists()
     ):

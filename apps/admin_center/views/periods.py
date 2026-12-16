@@ -464,7 +464,7 @@ def roster_from_launch(request, pk, person_pk):
     person = get_object_or_404(Person, pk=person_pk)
     try:
         add_to_roster(request.user, person)
-        messages.success(request, f"{person} is now on the CNAP roster.")
+        messages.success(request, f"{person} is now an active CNAP member.")
     except RelationshipError as exc:
         messages.error(request, str(exc))
     return redirect("manage:launch", pk)

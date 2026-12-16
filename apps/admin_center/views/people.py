@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts import access, admin_access, signin, viewas
+from apps.accounts.models import User
 from apps.audit.models import AuditLog, record_event
 from apps.people import services
 from apps.people.models import Core, Person, PersonEmail, PersonRelationship, Project
@@ -38,9 +39,24 @@ def _current_rels_prefetch():
 
 @admin_view
 def people(request):
+    """One list of everyone, with filters that combine (MW 2026-12-16: "one list with different filters"):
+    CNAP membership, institution, sign-in, and whether the person holds any current role."""
+    today = timezone.localdate()
     q = request.GET.get("q", "").strip()
-    show = request.GET.get("show", "all")
-    qs = Person.objects.active().prefetch_related(_current_rels_prefetch(), "emails")
+    f = {k: request.GET.get(k, "") for k in ("member", "inst", "signin", "roles")}
+    # Old single "Show" links keep working.
+    show = request.GET.get("show", "")
+    if show == "roster":
+        f["member"] = "active"
+    elif show == "external":
+        f["inst"] = "outside"
+    elif show == "none":
+        f["roles"] = "none"
+    qs = (
+        Person.objects.active()
+        .select_related("user")
+        .prefetch_related(_current_rels_prefetch(), "emails")
+    )
     if q:
         qs = qs.filter(
             Q(first_name__icontains=q)
@@ -48,15 +64,51 @@ def people(request):
             | Q(emails__email__icontains=q)
             | Q(institution__icontains=q)
         ).distinct()
+    ever_member = set(
+        PersonRelationship.objects.filter(
+            relationship_type__code="cnap_member", effective_from__lte=today
+        ).values_list("person_id", flat=True)
+    )
+    member_until = dict(
+        PersonRelationship.objects.filter(
+            relationship_type__code="cnap_member", effective_to__lt=today
+        )
+        .order_by("effective_to")
+        .values_list("person_id", "effective_to")
+    )
+    off_since = {}
+    for uid, at in (
+        AuditLog.objects.filter(entity_type="accounts.User", new_value__is_enabled=False)
+        .order_by("at")
+        .values_list("entity_id", "at")
+    ):
+        off_since[uid] = timezone.localtime(at).date()
     rows = []
     for p in qs:
         codes = {r.relationship_type.code for r in p.current_rels}
         external = services.is_external(p)
-        if show == "roster" and "cnap_member" not in codes:
+        member = (
+            "active" if "cnap_member" in codes else ("former" if p.pk in ever_member else "never")
+        )
+        try:
+            user = p.user
+        except User.DoesNotExist:
+            user = None
+        if user is None:
+            signin = "none"
+        elif user.is_enabled and p.is_active:
+            signin = "on"
+        else:
+            signin = "off"
+        if f["member"] and member != f["member"]:
             continue
-        if show == "external" and not external:
+        if f["inst"] == "outside" and not external or f["inst"] == "kstate" and external:
             continue
-        if show == "none" and codes:
+        if f["signin"] and signin != f["signin"]:
+            continue
+        if f["roles"] == "none" and codes - {"cnap_member"}:
+            continue
+        if f["roles"] == "some" and not codes - {"cnap_member"}:
             continue
         # one column per kind of relationship, so each can be sorted (MW 2026-11-03)
         kinds = {
@@ -82,12 +134,23 @@ def people(request):
                 "person": p,
                 "roles": [r for r in p.current_rels if r.relationship_type.code != "cnap_member"],
                 "cols": cols,
-                "on_roster": "cnap_member" in codes,
+                "member": member,
+                "member_until": member_until.get(p.pk),
+                "on_roster": member == "active",
                 "external": external,
+                "signin": signin,
+                "last_login": timezone.localtime(user.last_login).date()
+                if user and user.last_login
+                else None,
+                "off_since": off_since.get(user.pk) if user else None,
                 "email": next((e.email for e in p.emails.all() if e.is_primary), ""),
             }
         )
-    return render(request, "manage/people.html", {"rows": rows, "q": q, "show": show})
+    return render(
+        request,
+        "manage/people.html",
+        {"rows": rows, "q": q, "f": f, "filtered": any(f.values()) or bool(q)},
+    )
 
 
 @manage_page
@@ -148,6 +211,9 @@ def person(request, pk):
         "sso_enabled": settings.SSO_ENABLED,
         "just_added": request.GET.get("added") == "1" and access.can_manage(request.user),
         "on_roster": services.is_on_roster(p),
+        "ask_signin_off": request.GET.get("ended") == "1"
+        and not services.is_on_roster(p)
+        and User.objects.filter(person=p, is_enabled=True).exists(),
         "link_refusal": signin.link_refusal(p),
         "admin_level": admin_access.level_of(getattr(p, "user", None)),
         "user_account": getattr(p, "user", None),
@@ -404,10 +470,15 @@ def person_roster(request, pk):
     try:
         if request.POST.get("action") == "remove":
             services.remove_from_roster(request.user, p)
-            messages.success(request, f"{p} is no longer on the CNAP roster.")
+            messages.success(
+                request, f"{p}’s CNAP membership has ended. Their records and other roles stay."
+            )
+            user = User.objects.filter(person=p).first()
+            if user and user.is_enabled and user != request.user:
+                return redirect(reverse("manage:person", args=[pk]) + "?ended=1")
         else:
             services.add_to_roster(request.user, p)
-            messages.success(request, f"{p} is now on the CNAP roster.")
+            messages.success(request, f"{p} is now an active CNAP member.")
             _caught_up(request, p)
     except services.RelationshipError as exc:
         messages.error(request, str(exc))
@@ -635,6 +706,8 @@ def person_account(request, pk):
         enable = request.POST.get("enable") == "1"
         user.is_enabled = enable
         user.save(update_fields=["is_enabled"])
+        if not enable:
+            signin.cancel_unused(p)
         record_event(request.user, AuditLog.Action.UPDATE, user, new={"is_enabled": enable})
         messages.success(request, f"Sign-in turned {'back on' if enable else 'off'} for {p}.")
     return redirect("manage:person", pk)
