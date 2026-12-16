@@ -233,3 +233,13 @@ def test_account_menu_shows_the_name_linked_to_profile_on_every_page(client, cen
         assert html.count("am.classList.toggle('open'") == 1, (
             url
         )  # wired once, so a click isn't undone
+
+
+@override_settings(**ON)
+def test_the_header_has_a_menu_button_for_narrow_windows(client, center):
+    """MW 2026-12-16: below 1024px the main menu hides; a Menu button opens it. Hub and Administration pages."""
+    _login(client, "mwills")
+    for url in ("/", "/manage/"):
+        html = client.get(url).content.decode()
+        assert 'class="hn-menu" aria-expanded="false" aria-controls="main-nav"' in html, url
+        assert 'id="main-nav"' in html, url
