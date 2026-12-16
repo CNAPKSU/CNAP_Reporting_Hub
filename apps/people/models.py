@@ -32,6 +32,25 @@ CENTER_ROLES = [
 ]
 
 
+# Quick-pick research topics on Profile (MW 2026-12-16). The CNAP team reads them, with the person's own words,
+# when picking funding and speakers. Codes are stored; labels can be reworded without a migration.
+RESEARCH_TOPICS = [
+    ("learning_memory", "Learning and memory"),
+    ("sleep", "Sleep"),
+    ("addiction_reward", "Addiction and reward"),
+    ("development_aging", "Neurodevelopment and aging"),
+    ("motor", "Motor learning and control"),
+    ("imaging_eeg", "Imaging and EEG"),
+    ("computational", "Computational and data science"),
+]
+
+
+def clean_research_topics(codes):
+    """Keep known topic codes only, once each, in list order."""
+    chosen = set(codes or [])
+    return [code for code, _ in RESEARCH_TOPICS if code in chosen]
+
+
 def clean_center_roles(codes):
     """Keep known role codes only, once each, in list order."""
     chosen = set(codes or [])
@@ -57,6 +76,17 @@ class Person(ArchivableModel):
         max_length=200,
         blank=True,
         help_text="Filled in when the role is Other.",
+    )
+    research_interests = models.TextField(
+        "Research interests",
+        blank=True,
+        help_text="In the person's own words. The CNAP team reads it when picking funding and speakers.",
+    )
+    research_topics = models.JSONField(
+        "Research topics",
+        default=list,
+        blank=True,
+        help_text="Any of RESEARCH_TOPICS, picked on Profile.",
     )
     is_active = models.BooleanField(default=True)
     rich_profile_override = models.BooleanField(
@@ -143,6 +173,18 @@ class Person(ArchivableModel):
     @property
     def center_role_label(self):
         return ", ".join(self.center_role_labels)
+
+    @property
+    def research_topic_labels(self):
+        names = dict(RESEARCH_TOPICS)
+        chosen = set(self.research_topics or [])
+        return [names[c] for c, _ in RESEARCH_TOPICS if c in chosen]
+
+    @property
+    def research_summary(self):
+        """Topics, then the person's own words, as one line for the CNAP team. Empty when nothing is shared."""
+        parts = [", ".join(self.research_topic_labels), (self.research_interests or "").strip()]
+        return ". ".join(p for p in parts if p)
 
     @property
     def full_name(self):

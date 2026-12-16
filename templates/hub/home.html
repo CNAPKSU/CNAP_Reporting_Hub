@@ -85,9 +85,11 @@
           <div class="act"><a class="btn" href="{% url 'portal:hub_mentee' %}#first-month">Open your checklist</a></div>
         <script>try{var c=0;for(var i=1;i<=6;i++)if(localStorage.getItem("ff"+i)==="1")c++;document.querySelector("[data-ff-home]").textContent=c;}catch(e){}</script></article>{% elif k == "interests" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>Help us pick for you</span>
-          <h3><a href="{% url 'portal:profile' %}">Check your research interests</a></h3>
+          {% if person.research_summary %}<h3><a href="{% url 'portal:profile' %}#interests">Check your research interests</a></h3>
+          <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. Update them whenever your work changes.</p></div>
+          <div class="act"><a class="btn" href="{% url 'portal:profile' %}#interests">Update your interests</a></div>{% else %}<h3><a href="{% url 'portal:profile' %}#interests">Share your research interests</a></h3>
           <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. It takes two minutes.</p></div>
-          <div class="act"><a class="btn" href="{% url 'portal:profile' %}">Open your profile</a></div>
+          <div class="act"><a class="btn" href="{% url 'portal:profile' %}#interests">Add your interests</a></div>{% endif %}
         </article>{% endif %}{% endfor %}
       </div>
     </div>

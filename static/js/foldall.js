@@ -83,6 +83,11 @@ document.addEventListener("DOMContentLoaded", function () {
     secs[0].parentNode.insertBefore(bar, secs[0]);
     // Pages that open rolled up, so the reader sees the big ideas first (MW 2026-11-04).
     if (root.dataset.start === "closed") secs.forEach(function (sec) { set(sec, false); });
+    // A link to something inside a closed section (Home's "Check your research interests", the "Not on file yet"
+    // links) opens that section and brings it into view (MW 2026-12-16).
+    var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var owner = target && secs.find(function (sec) { return sec === target || sec.contains(target); });
+    if (owner) { set(owner, true); setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 0); }
   });
 });
 
