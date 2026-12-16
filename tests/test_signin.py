@@ -268,18 +268,26 @@ def test_preview_and_opt_out_need_the_code_too(client, center):
 
 
 def _open_mentoring(person, period):
-    """A confidential mentoring form this person can still change."""
-    from apps.reporting.services import responses as rs
+    """A confidential mentoring form this person can still change. The fictional seed fills in forms at random
+    (a fixed seed, but its results shift whenever the number of forms changes), so set one up rather than hope
+    one is still open: no answers yet, not started."""
+    from apps.reporting.models import Response
 
-    return next(
-        x
-        for x in Assignment.objects.filter(
+    a = (
+        Assignment.objects.filter(
             person=person,
             form_definition__confidentiality_class="mentoring",
             reporting_period=period,
         )
-        if rs.is_editable(x, person.user)
+        .order_by("pk")
+        .first()
     )
+    Response.objects.filter(assignment=a).delete()
+    Assignment.objects.filter(pk=a.pk).update(
+        status="not_started", started_at=None, submitted_at=None
+    )
+    a.refresh_from_db()
+    return a
 
 
 def _enter_code(client, a):
@@ -302,9 +310,9 @@ def test_every_confidential_form_address_needs_the_code(client, center):
         .exclude(pk=a.pk)
         .first()
     )
-    Assignment.objects.filter(pk=done.pk).update(status="submitted")
     _link_session(client, santos)
     before = (a.responses.count(), a.status, a.updated_at)
+    done_before = (done.responses.count(), done.status, done.updated_at)
 
     r = client.post(f"/tasks/{a.pk}/autosave/", {"q-item_01": "agree"})
     assert r.status_code == 403 and r.json() == {"ok": False, "reason": "code"}
@@ -312,7 +320,7 @@ def test_every_confidential_form_address_needs_the_code(client, center):
     assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
     r = client.post(f"/tasks/{a.pk}/", {"action": "submit"})
     assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
-    r = client.post(f"/tasks/{done.pk}/edit/", {})  # reopening a submitted form changes it
+    r = client.post(f"/tasks/{done.pk}/edit/", {})  # Edit again would reopen a submitted form
     assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
     r = client.get(f"/tasks/{a.pk}/sheet/anything/")
     assert r.status_code == 302 and r["Location"].startswith("/accounts/code/")
@@ -322,7 +330,7 @@ def test_every_confidential_form_address_needs_the_code(client, center):
     a.refresh_from_db()
     done.refresh_from_db()
     assert (a.responses.count(), a.status, a.updated_at) == before
-    assert done.status == "submitted"
+    assert (done.responses.count(), done.status, done.updated_at) == done_before
 
     _enter_code(client, a)
     r = client.post(f"/tasks/{a.pk}/autosave/", {})
@@ -331,15 +339,18 @@ def test_every_confidential_form_address_needs_the_code(client, center):
 
 def test_code_check_leaves_other_forms_and_password_sessions_alone(client, center):
     """The check is only for confidential mentoring forms opened from a link session."""
-    santos = User.objects.get(username="santos")
-    from apps.reporting.services import responses as rs
+    from apps.reporting.models import Response
 
-    other = next(
-        x
-        for x in Assignment.objects.filter(person=santos.person, reporting_period=center).exclude(
-            form_definition__confidentiality_class="mentoring"
-        )
-        if rs.is_editable(x, santos)
+    santos = User.objects.get(username="santos")
+    other = (
+        Assignment.objects.filter(person=santos.person, reporting_period=center)
+        .exclude(form_definition__confidentiality_class="mentoring")
+        .order_by("pk")
+        .first()
+    )
+    Response.objects.filter(assignment=other).delete()  # an open form, whatever the seed did
+    Assignment.objects.filter(pk=other.pk).update(
+        status="not_started", started_at=None, submitted_at=None
     )
     _link_session(client, santos.person)
     r = client.post(f"/tasks/{other.pk}/autosave/", {})
