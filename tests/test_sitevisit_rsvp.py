@@ -99,7 +99,7 @@ def test_in_person_rsvp_answers_the_hotel_question(center, client):
     u = _login(client, "okafor")
     page = client.get("/site-visit/rsvp/").content.decode()
     assert "I don’t need a hotel room" in page and "Please leave both unchecked" not in page
-    assert "CNAP will book the room on your behalf" in page and "Roxana" not in page
+    assert "Please select the nights you will need a hotel room." in page and "Roxana" not in page
 
     r = client.post("/site-visit/rsvp/", BASE | {"hotel_nights": []})
     assert r.status_code == 200 and "I don’t need a hotel room" in r.content.decode()

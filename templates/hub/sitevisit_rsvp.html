@@ -55,7 +55,7 @@
           <label class="sv-op"><input type="radio" name="parking" value="drive"{% if r.parking is True %} checked{% endif %}><span>I’ll drive and need parking</span></label>
           <label class="sv-op"><input type="radio" name="parking" value="nodrive"{% if r.parking is False %} checked{% endif %}><span>I won’t need parking</span></label>
         </div></fieldset>
-        <fieldset><legend>Traveling from out of town? Please select the nights that will require a hotel room. CNAP will book the room on your behalf and provide you with the confirmation and details.</legend><div class="sv-ops">
+        <fieldset><legend>Traveling from out of town? Please select the nights you will need a hotel room.</legend><div class="sv-ops">
           {% for k, l in nights %}<label class="sv-op"><input type="checkbox" name="hotel_nights" value="{{ k }}"{% if k in r.hotel_nights %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
           <label class="sv-op"><input type="checkbox" name="hotel_nights" value="none" data-none{% if r and r.attend == "person" and not r.hotel_nights %} checked{% endif %}><span>I don’t need a hotel room</span></label>
         </div></fieldset>
