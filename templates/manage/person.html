@@ -68,7 +68,7 @@
         <button class="btn small ghost" type="submit">Save</button></form>
       <p class="muted">Use calendar months for 12-month appointments, or academic and summer months for 9-month ones. Saving with all three blank removes that year.<br>The Commons ID, ORCID iD, degrees, foreign organization, and career level are under Edit details.</p>{% endif %}
     </div>
-    <div class="panel rollsec small">
+    <div class="panel rollsec small" id="signin">
       <h2 class="sectionhead">Sign-in</h2>
       <p class="rollsum">{% if user_account %}{% if user_account.is_enabled %}Can sign in{% else %}Sign-in turned off{% endif %}{% else %}No sign-in account yet{% endif %}</p>
       {% if user_account %}<p>Account: {{ user_account.username }}{% if not user_account.is_enabled %} <span class="gap">(disabled: can’t sign in)</span>{% endif %}</p>
@@ -79,6 +79,19 @@
       {% if can_manage %}{% if link_refusal %}{% if link_refusal == "password" %}<p class="muted">Administrators sign in with a password, never a link.{% if user_account %} {% if user_account.has_usable_password %}{{ p.first_name }} has a password.{% else %}{{ p.first_name }} has no password yet.{% endif %}{% endif %}</p>
       {% if user_account and user_account != request.user and emails %}<form method="post" action="{% url 'manage:person_send_set_password' p.pk %}">{% csrf_token %}<button class="btn small" type="submit" title="Emails {{ p.first_name }} a link to choose their own password. It works once and lasts 24 hours. You never see the password.">{% if user_account.has_usable_password %}Send a link to reset their password{% else %}Send a set-password link{% endif %}</button></form>{% endif %}{% endif %}
       {% elif emails %}<form method="post" action="{% url 'manage:person_send_link' p.pk %}">{% csrf_token %}<button class="btn small" type="submit" title="Emails {{ p.first_name }} a sign-in link at their main address. It works once and lasts 7 days.">Send a sign-in link</button></form>{% endif %}{% endif %}
+      {% if can_manage or admin_level != "none" %}<div class="adminaccess">
+        <h3>Administrator access</h3>
+        <p class="small muted">What {{ p.first_name }} can do in the Administration screens. {% if admin_level == "none" %}Now: none.{% elif admin_level == "view" %}Now: view only.{% else %}Now: full.{% endif %}</p>
+        {% if can_manage and user_account != request.user %}<form method="post" action="{% url 'manage:person_admin_access' p.pk %}">{% csrf_token %}
+        <fieldset class="aa-opts"><legend class="sr-only">Administrator access for {{ p }}</legend>
+          <label class="aa-opt"><input type="radio" name="level" value="none"{% if admin_level == "none" %} checked{% endif %}><span><b>None</b> (a member)<small>Sees their own surveys and reports, their history, and the Member Hub, like any member. No Administration screens. Signs in with an emailed link.</small></span></label>
+          <label class="aa-opt"><input type="radio" name="level" value="view"{% if admin_level == "view" %} checked{% endif %}><span><b>View only</b> (for the Director and Associate Director)<small>Everything a member has, plus every Administration screen: people, reporting sessions and their dashboard, results, outcomes, and data checks. Can look but can’t change, add, send, or delete anything. Signs in with a password, never a link.</small></span></label>
+          <label class="aa-opt"><input type="radio" name="level" value="full"{% if admin_level == "full" %} checked{% endif %}><span><b>Full</b> (runs the Hub)<small>Everything View only has, plus making changes: add and edit people and their roles, open reporting sessions, send emails and sign-in links, “View as” a member, and give or remove administrator access. Signs in with a password, never a link.</small></span></label>
+        </fieldset>
+        <p class="small muted">{{ "Neither level opens confidential mentoring answers or survey responses with names. Those need a separate permission, given to one person at a time."|stack }}</p>
+        <button class="btn small" type="submit" data-confirm="Change {{ p }}’s administrator access?">Save access</button></form>
+        {% elif user_account == request.user %}<p class="small muted">You can’t change your own access. Another full Administrator can.</p>{% endif %}
+      </div>{% endif %}
     </div>
   </div>
 

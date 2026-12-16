@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.accounts import access, signin, viewas
+from apps.accounts import access, admin_access, signin, viewas
 from apps.audit.models import AuditLog, record_event
 from apps.people import services
 from apps.people.models import Core, Person, PersonEmail, PersonRelationship, Project
@@ -149,6 +149,7 @@ def person(request, pk):
         "just_added": request.GET.get("added") == "1" and access.can_manage(request.user),
         "on_roster": services.is_on_roster(p),
         "link_refusal": signin.link_refusal(p),
+        "admin_level": admin_access.level_of(getattr(p, "user", None)),
         "user_account": getattr(p, "user", None),
         "can_view_as": bool(getattr(p, "user", None)) and viewas.may_view_as(request.user, p.user),
         "assignments": p.assignments.select_related(
@@ -655,6 +656,15 @@ def person_send_set_password(request, pk):
     sent, text = signin.send_set_password_for(p, request.user)
     (messages.success if sent else messages.error)(request, text)
     return redirect("manage:person", pk)
+
+
+@manage_action
+def person_admin_access(request, pk):
+    """None, view only, or full administrator access (MW 2026-12-15)."""
+    p = get_object_or_404(Person, pk=pk)
+    changed, text = admin_access.set_level(p, request.POST.get("level", ""), request.user)
+    (messages.success if changed else messages.error)(request, text)
+    return redirect(reverse("manage:person", args=[pk]) + "#signin")
 
 
 PERSON_DOC_TYPES = (".pdf", ".docx", ".doc")
