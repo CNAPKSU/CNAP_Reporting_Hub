@@ -177,28 +177,5 @@
 .hdr .brand b,.hdr .brand strong{white-space:nowrap}
 .hdr .hn-app .rb-secs .rb-top2{position:relative;margin-top:17px}
 .hdr .hn-app .rb-secs .rb-top2::before{content:"";position:absolute;left:12px;right:12px;top:-9px;border-top:1px solid var(--line)}
+@media (min-width:1024px) and (max-width:1360px){.hdr .wrap{gap:14px!important}.hdr .hn-app .rb-b,.hdr .hn-app > a{padding:0 7px!important}.hdr .hn-app .rb-b::after,.hdr .hn-app > a::after{left:7px;right:7px}.hdr .mywork{padding:0 7px!important}.hdr .tools .mw-admin{display:none}}
 html body .hdr .brand{padding:0!important;margin:0;border:0!important;font:inherit!important;letter-spacing:normal!important;color:inherit}html body .hdr .brand small{margin:0!important;font-family:inherit!important;font-weight:400!important;opacity:1}html body .hdr .avatar{width:34px!important;height:34px!important;padding:1px 6px!important;font:600 12px/12px var(--sans)!important;letter-spacing:.24px!important}
-
-/* Account menu (MW 2026-12-15): hovering the initials opens it, with the full name (a link to Profile) and Log out.
-   A click or Enter opens it too, for touch screens and keyboards. The initials sit in the exact middle: no side
-   padding or letter spacing to push them off center. */
-html body .hdr .avatar{padding:0!important;letter-spacing:0!important;line-height:1!important;text-align:center}
-@media (hover:hover){html body .hdr .acct:hover .acct-menu{display:block}}
-html body .hdr .acct-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-html body .hdr .acct-menu a.acct-who{display:block;padding:6px 10px 10px;margin-bottom:6px;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;line-height:20px;color:var(--ink)}
-html body .hdr .acct-menu a.acct-who:hover{background:var(--band);text-decoration:underline}
-html body .hdr .acct-menu a.acct-who span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-
-/* Menu button (MW 2026-12-16: "we lose the horizontal tab options" in a half-screen window). Below 1024px the
-   main menu is hidden to make room; a Menu button opens it as a panel under the header, each section's links
-   listed in place. */
-html body .hdr .hn-menu{display:none}
-@media (max-width:1023px){
-  html body .hdr .hn-menu{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0;padding:0 14px;border:1px solid var(--line-2,#d8d2de);border-radius:999px;background:var(--surface,#fff);font:inherit;font-size:14px;font-weight:600;color:var(--ink,#1d1726);cursor:pointer}
-  html body .hdr .hn-menu svg{width:14px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-  html body .hdr .hn-menu:focus-visible{outline:2px solid var(--purple,#512888);outline-offset:2px}
-  html body .hdr.nav-open .nav{display:flex!important;position:absolute;left:0;right:0;top:100%;z-index:55;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px max(20px,var(--side,20px)) 18px;background:var(--paper,#faf9f7);border-bottom:1px solid var(--line,#e6e1ea);box-shadow:0 16px 28px -18px rgba(40,20,70,.35);max-height:calc(100vh - 80px);overflow:auto}
-  html body .hdr.nav-open .nav > a,html body .hdr.nav-open .nav .rb-b{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 4px;border-bottom:1px solid var(--line,#e6e1ea);box-shadow:none!important;font-size:16px}
-  html body .hdr.nav-open .nav .rb-it{display:flex;flex-direction:column}
-  html body .hdr.nav-open .nav .rb-p{position:static;min-width:0;margin:0;padding:4px 0 10px 12px;border:0;border-radius:0;background:none;box-shadow:none}
-}
