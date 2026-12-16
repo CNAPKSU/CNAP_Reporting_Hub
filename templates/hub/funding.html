@@ -97,12 +97,6 @@
               <div class="fp-qcols"><ol class="fp-qs">{% for q in questions|slice:":4" %}<li><details data-keep-open><summary><span class="fp-n" aria-hidden="true">{{ forloop.counter }}</span><span class="fp-qt">{{ q.title }}</span></summary><p>{{ q.text|linebreaksbr }}</p></details></li>{% endfor %}</ol><ol class="fp-qs" start="5">{% for q in questions|slice:"4:" %}<li><details data-keep-open><summary><span class="fp-n" aria-hidden="true">{{ forloop.counter|add:4 }}</span><span class="fp-qt">{{ q.title }}</span></summary><p>{{ q.text|linebreaksbr }}</p></details></li>{% endfor %}</ol></div>
               <button type="button" class="fp-qall" data-qall aria-expanded="false">Show all questions</button>
             </div>
-            <aside class="fp-help-card" id="s-consult" aria-labelledby="s-consult-h">
-              <h3 id="s-consult-h">Talk through a draft</h3>
-              <p>Unsure about one of the questions? The Assistant Director for Grants and Contracts meets one on one with CNAP members about proposals.</p>
-              <p>Optional: you’re welcome to bring a specific aims page, a budget question, or an opportunity you are still weighing.</p>
-              <a class="fp-btn pri" href="mailto:{{ evaluator_email }}?subject=Proposal%20consultation%20request&amp;body=Name%3A%0ADepartment%3A%0A%0AProposal%20and%20funding%20agency%3A%0ADeadline%3A%0A%0AWhat%20I%20would%20like%20help%20with%3A%0A%0ATimes%20that%20work%20for%20me%3A%0A" title="Opens an email to the Assistant Director for Grants and Contracts, with lines to fill in.">Book a time</a>
-            </aside>
           </div>
         </section>
         <section class="fp-sec" id="s-milestones" aria-labelledby="s-milestones-h">
@@ -246,6 +240,12 @@
             <li><a href="{% url 'portal:hub_threads' %}?start=student" data-thread="student">Post a graduate student position</a></li>
           </ul>
         </aside>
+        {% if part == "resources" %}<aside class="fp-consult fp-draftcard" id="s-consult" aria-labelledby="s-consult-h">
+          <h3 class="fp-for" id="s-consult-h">Talk through a draft</h3>
+          <p>Unsure about one of the questions? The Assistant Director for Grants and Contracts meets one on one with CNAP members about proposals.</p>
+          <p>Optional: you’re welcome to bring a specific aims page, a budget question, or an opportunity you are still weighing.</p>
+          <a class="fp-btn pri" href="mailto:{{ evaluator_email }}?subject=Proposal%20consultation%20request&amp;body=Name%3A%0ADepartment%3A%0A%0AProposal%20and%20funding%20agency%3A%0ADeadline%3A%0A%0AWhat%20I%20would%20like%20help%20with%3A%0A%0ATimes%20that%20work%20for%20me%3A%0A" title="Opens an email to the Assistant Director for Grants and Contracts, with lines to fill in.">Book a time</a>
+        </aside>{% endif %}
 
       </div>
     </div>
