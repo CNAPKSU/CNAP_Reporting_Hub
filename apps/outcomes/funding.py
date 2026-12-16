@@ -270,9 +270,9 @@ def prep_stage(o, today=None):
     i = next(k for k, (start, _, _) in enumerate(PREP_STEPS) if n >= start)
     days = f"{n} day{'' if n == 1 else 's'}"
     now = (
-        "It’s the deadline day. Strong applicants have submitted, or are checking their submission went through."
+        "It’s the deadline day. Your fellow applicants may have submitted already, or may be checking that their submission went through."
         if n == 0
-        else f"With {days} left, strong applicants are {PREP_STEPS[i][2]}."
+        else f"With {days} left, your fellow applicants may be {PREP_STEPS[i][2]}."
     )
     return {
         "now": now,

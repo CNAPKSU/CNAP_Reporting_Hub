@@ -17,7 +17,7 @@
   </div>
   {% if r.prep %}{# Where strong applicants usually are by now, and a suggested timeline (MW 2026-12-16) #}
   <div class="fp-prep">
-    <p class="fp-prep-now"><span class="fp-prep-k">Where applicants are now</span>{{ r.prep.now }}</p>
+    <p class="fp-prep-now"><span class="fp-prep-k">Where your fellow applicants may be</span>{{ r.prep.now }}</p>
     <details class="fp-prep-tl"><summary>See the suggested timeline</summary>
       <ol class="fp-tl">{% for s in r.prep.steps %}<li class="{% if s.here %}here{% elif s.done %}done{% endif %}"><b>{{ s.name }}{% if s.here %} <em>now</em>{% endif %}</b><small>{{ s.when }} before the deadline</small><span>{{ s.doing }}</span></li>{% endfor %}</ol>
       <p class="fp-tl-note">A general guide for a federal research grant. Please check the announcement for its own steps, and your grants office for its internal deadline.</p>
