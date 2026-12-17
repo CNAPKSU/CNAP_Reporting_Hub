@@ -343,6 +343,8 @@ def use_link(token, ip=None):
     link = find_link(token)
     if not link:
         return None
+    if link_refusal(link.person) == "off":  # turned off after the link was sent (MW 2026-12-16)
+        return None
     updated = SignInLink.objects.filter(pk=link.pk, used_at__isnull=True).update(
         used_at=timezone.now(), used_ip=ip
     )
@@ -469,3 +471,15 @@ def client_ip(request):
         if ip:
             return ip
     return _valid_ip(request.META.get("REMOTE_ADDR"))
+
+
+def cancel_unused(person):
+    """End every sign-in link and code this person hasn't used yet (when their sign-in is turned off)."""
+    now = timezone.now()
+    n = SignInLink.objects.filter(person=person, used_at__isnull=True, expires_at__gt=now).update(
+        expires_at=now
+    )
+    SignInCode.objects.filter(person=person, used_at__isnull=True, expires_at__gt=now).update(
+        expires_at=now
+    )
+    return n

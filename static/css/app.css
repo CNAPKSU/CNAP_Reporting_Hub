@@ -2160,3 +2160,6 @@ body:not(.proto) .px-menu { display: none; }
   body:not(.proto) .side.px-open nav { display: flex; flex-direction: column; margin-top: 12px; }
   body:not(.proto) .side.px-open .foot { display: block; margin-top: 12px; }
 }
+/* After a membership ends: offer to turn off sign-in too (MW 2026-12-16) */
+.rosterbox.ask-off { max-width: 420px; background: #fff8e8; border-color: #ecd9a8; }
+.rosterbox.ask-off form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
