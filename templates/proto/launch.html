@@ -80,7 +80,7 @@ roster check replies, check the flags, check the totals, check each person, then
             <button type="button" class="fchipbtn" aria-pressed="false" data-lorder="fixed" title="Forms stay in the usual order and people are listed by name.">Usual order</button>
           </div>
           <dl class="lch-key2" aria-label="What the marks in each grid mean">
-            <div><dt><span class="lch-dot" aria-hidden="true"></span><span class="sr">Dark dot</span></dt><dd>The person receives this form because everyone on the roster receives it.</dd></div>
+            <div><dt><span class="lch-dot" aria-hidden="true"></span><span class="sr">Dark dot</span></dt><dd>The person receives this form because every active CNAP member receives it.</dd></div>
             <div><dt><span class="lch-dot role" aria-hidden="true"></span><span class="sr">Purple dot</span></dt><dd>The person receives this form because of the person’s own role. Point to the dot to see the role.</dd></div>
             <div><dt><span class="lch-dot diff" aria-hidden="true"></span><span class="sr">Amber square</span></dt><dd>A shaded square differs from most of the group.<br>The person receives a form most others don’t, or doesn’t receive one most others do.</dd></div>
           </dl>
@@ -96,7 +96,7 @@ roster check replies, check the flags, check the totals, check each person, then
                 <th scope="row" class="lch-who">
                   <a href="{% url 'manage:person' r.person.pk %}" title="Opens {{ r.person }}’s page, to change a role or an email.">{{ r.person }}</a>
                   <span class="lch-n">{{ r.chips|length }} form{{ r.chips|length|pluralize }}</span>
-                  {% if r.external %}<span class="lch-sub">Outside K-State: {{ r.person.institution }}. {% if r.on_roster %}On the roster.{% else %}Not on the roster.{% endif %}</span>{% endif %}
+                  {% if r.external %}<span class="lch-sub">Outside K-State: {{ r.person.institution }}. {% if r.on_roster %}Active CNAP member.{% else %}Not an active CNAP member.{% endif %}</span>{% endif %}
                   {% if r.also_other %}<span class="lch-sub">Also in: {{ r.also_other|join:", " }}</span>{% endif %}
                   {% if r.skips %}<span class="lch-sub"><b>Not sent:</b> {% for s in r.skips %}{{ s }}{% if not forloop.last %}; {% endif %}{% endfor %}.</span>{% endif %}
                   {% if can_manage and r.external and not r.on_roster %}<form method="post" action="{% url 'manage:roster_from_launch' p.pk r.person.pk %}">{% csrf_token %}<button class="px-link lch-add" type="submit" data-confirm="Put {{ r.person }} on the CNAP roster? The all-member surveys then go to this person too.">Add to roster</button></form>{% endif %}
