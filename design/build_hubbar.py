@@ -83,7 +83,8 @@ def pick(css):
     return out
 
 
-def main():
+def build():
+    """The header stylesheet as text. tests/test_static_integrity.py checks the committed file matches it."""
     parts = [
         "/* Built by design/build_hubbar.py from static/hub/hub.css and static/hub/system.css. Do not edit by hand.\n"
         "   The Member Hub header on the reporting and Administration pages (MW 2026-11-29). */\n",
@@ -106,7 +107,11 @@ def main():
         "html body .hdr .brand small{margin:0!important;font-family:inherit!important;font-weight:400!important;opacity:1}"
         "html body .hdr .avatar{width:34px!important;height:34px!important;padding:1px 6px!important;font:600 12px/12px var(--sans)!important;letter-spacing:.24px!important}\n"
     )
-    OUT.write_text("".join(parts))
+    return "".join(parts)
+
+
+def main():
+    OUT.write_text(build())
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")
 
 

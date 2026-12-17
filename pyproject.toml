@@ -22,6 +22,7 @@ dev = [
     "pytest-django==4.11.1",
     "factory-boy==3.3.3",
     "ruff==0.16.9",
+    "playwright==1.63.0",  # tests/test_layout.py opens key pages in Chromium at several widths
 ]
 
 # The Hub is a Django project, not a library: nothing to package. An editable install only pulls in the
