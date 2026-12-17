@@ -33,7 +33,7 @@
       </div>{% endif %}
       {% if welcome %}<form class="welcome" method="post" action="{% url 'portal:welcome_done' %}" aria-labelledby="welcome-h">{% csrf_token %}
         <p class="welcome-h" id="welcome-h">Welcome to the CNAP Member Hub.</p>
-        <p class="welcome-t">Take two minutes to check your details: your title and department{% if ids_missing %}, your research interests, and your {{ ids_missing|join:" and " }}{% else %} and your research interests{% endif %}. The CNAP team uses them for NIH reporting and to pick funding and speakers for you.</p>
+        <p class="welcome-t">Take two minutes to check your details: your title and department{% if ids_missing %}, your research interests, and your {{ ids_missing|join:" and " }}{% else %} and your research interests{% endif %}. The CNAP team uses them for NIH reporting and to seek out funding opportunities for you.</p>
         <p class="welcome-acts"><button class="welcome-go" type="submit" name="go" value="profile">Check my details</button><button class="welcome-later" type="submit" name="go" value="later">Not now</button></p>
       </form>{% endif %}
     </div>
