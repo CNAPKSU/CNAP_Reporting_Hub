@@ -64,20 +64,12 @@ def member_pages():
 
 def tags_for_page(user):
     """Every tag, by photograph, for the gallery page's script. A name opens the person's Community profile when they
-    have one, for everyone (MW 2026-12-16); otherwise administrators get the person's page in Administration."""
-    from django.urls import reverse
-
+    have one (MW 2026-12-16); otherwise it shows a short note that the profile page isn't built yet."""
     me = user.person_id
-    admin = access.can_view_admin(user)
     profiles = member_pages()
     out = {}
     for t in PhotoTag.objects.select_related("person").order_by("photo", "x"):
-        profile = profiles.get(_bare(t.person.full_name), "")
-        url, kind = (
-            (profile, "profile")
-            if profile
-            else ((reverse("manage:person", args=[t.person_id]), "admin") if admin else ("", ""))
-        )
+        url = profiles.get(_bare(t.person.full_name), "")
         out.setdefault(t.photo, []).append(
             {
                 "id": t.person_id,
@@ -86,7 +78,6 @@ def tags_for_page(user):
                 "y": round(t.y, 4),
                 "mine": t.person_id == me,
                 "url": url,
-                "kind": kind,
             }
         )
     return out

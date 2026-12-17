@@ -55,9 +55,24 @@
                            : "Click or tap where " + who.name + " is. Press Escape to cancel.");
   }
 
-  function tip(t) {
-    return t.kind === "profile" ? "Opens " + t.name + "’s Community profile."
-                                : "Opens " + t.name + "’s page in Administration.";
+  /* A name opens the person's Community profile. Without one, a short note says so (MW 2026-12-16). */
+  function nameEl(t, cls) {
+    if (t.url) {
+      var a = el("a", cls, t.name); a.href = t.url; a.title = "Opens " + t.name + "’s Community profile."; return a;
+    }
+    var b = el("button", cls + " pt-noprof", t.name); b.type = "button";
+    b.setAttribute("aria-describedby", "pt-noprof-note");
+    b.onclick = function (e) { e.stopPropagation(); note(b); };
+    return b;
+  }
+  function note(anchor) {
+    var n = document.getElementById("pt-noprof-note");
+    if (!n) { n = el("span", "pt-note", "Profile page not built yet."); n.id = "pt-noprof-note"; n.setAttribute("role", "status"); document.body.appendChild(n); }
+    var r = anchor.getBoundingClientRect();
+    n.style.left = (r.left + r.width / 2 + window.scrollX) + "px";
+    n.style.top = (r.bottom + 8 + window.scrollY) + "px";
+    n.classList.add("on");
+    clearTimeout(n._t); n._t = setTimeout(function () { n.classList.remove("on"); }, 2200);
   }
 
   function draw() {
@@ -70,8 +85,7 @@
       w.style.left = (t.x * 100) + "%"; w.style.top = (t.y * 100) + "%";
       var b = el("button", "pt-dot"); b.type = "button"; b.setAttribute("aria-label", t.name);
       var n;
-      if (t.url) { n = el("a", "pt-name", t.name); n.href = t.url; n.title = tip(t); }
-      else { n = el("span", "pt-name", t.name); }
+      n = nameEl(t, "pt-name");
       w.addEventListener("click", function (e) { e.stopPropagation(); });
       w.appendChild(b); w.appendChild(n);
       state.stage.appendChild(w);
@@ -84,8 +98,7 @@
       tags().forEach(function (t, k) {
         if (k) list.appendChild(document.createTextNode(", "));
         var nm;  /* the names under the photograph open the same page as the name on it (MW 2026-12-16) */
-        if (t.url) { nm = el("a", "pt-inlink", t.name); nm.href = t.url; nm.title = tip(t); }
-        else { nm = el("b", null, t.name); }
+        nm = nameEl(t, "pt-inlink");
         list.appendChild(nm);
         if (D.admin && !t.mine) {
           var rm = el("button", "pt-link", "remove");
