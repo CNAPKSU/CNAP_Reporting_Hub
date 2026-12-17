@@ -31,6 +31,11 @@
       {% if rep and rep.todo %}<div class="rcue">
         <a class="rcue-btn" href="{% url 'portal:tasks' %}"><span class="rcue-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="rcue-p" cx="18" cy="18" r="15" pathLength="{{ rep.total }}" style="stroke-dasharray:{{ rep.done_n }} {{ rep.total }}"/></svg><span class="num">{{ rep.done_n }}/{{ rep.total }}</span></span><span class="rcue-t"><b>Continue your {{ rep.name }}</b><span>{{ rep.left_sentence }}{% if rep.time %}, totaling {{ rep.time }}{% endif %}. Reporting closes {{ rep.due_words }}.</span></span><span class="rcue-go" aria-hidden="true"></span></a>
       </div>{% endif %}
+      {% if welcome %}<form class="welcome" method="post" action="{% url 'portal:welcome_done' %}" aria-labelledby="welcome-h">{% csrf_token %}
+        <p class="welcome-h" id="welcome-h">Welcome to the CNAP Member Hub.</p>
+        <p class="welcome-t">Take two minutes to check your details: your title and department{% if ids_missing %}, your research interests, and your {{ ids_missing|join:" and " }}{% else %} and your research interests{% endif %}. The CNAP team uses them for NIH reporting and to pick funding and speakers for you.</p>
+        <p class="welcome-acts"><button class="welcome-go" type="submit" name="go" value="profile">Check my details</button><button class="welcome-later" type="submit" name="go" value="later">Not now</button></p>
+      </form>{% endif %}
     </div>
   </section>
 
@@ -83,7 +88,12 @@
           <h3><a href="{% url 'portal:hub_mentee' %}#first-month">Six conversations to have this month</a></h3>
           <div class="body"><p>Your onboarding meeting, your mentor, the CNAP office, and the cores. <span data-ff-home>0</span> of 6 done.</p></div>
           <div class="act"><a class="btn" href="{% url 'portal:hub_mentee' %}#first-month">Open your checklist</a></div>
-        <script>try{var c=0;for(var i=1;i<=6;i++)if(localStorage.getItem("ff"+i)==="1")c++;document.querySelector("[data-ff-home]").textContent=c;}catch(e){}</script></article>{% elif k == "interests" %}<article class="bi" role="listitem">
+        <script>try{var c=0;for(var i=1;i<=6;i++)if(localStorage.getItem("ff"+i)==="1")c++;document.querySelector("[data-ff-home]").textContent=c;}catch(e){}</script></article>{% elif k == "ids" %}<article class="bi" role="listitem">
+          <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="10" height="8" rx="1.5"/><path d="M4.5 6h5M4.5 8.5h3"/></svg>For NIH reporting</span>
+          <h3><a href="{% url 'portal:profile' %}#commons">Add your {{ ids_missing|join:" and " }}</a></h3>
+          <div class="body"><p>Your CNAP role is reported to NIH, and the report needs {% if ids_missing|length == 1 %}this ID{% else %}these IDs{% endif %}. It takes a minute.</p></div>
+          <div class="act"><a class="btn" href="{% url 'portal:profile' %}#commons">Open your profile</a></div>
+        </article>{% elif k == "interests" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>Help us pick for you</span>
           {% if person.research_summary %}<h3><a href="{% url 'portal:profile' %}#interests">Check your research interests</a></h3>
           <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. Update them whenever your work changes.</p></div>

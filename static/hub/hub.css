@@ -2011,3 +2011,17 @@ body .eyebrow{font:600 11px/16px var(--sans);letter-spacing:.08em;text-transform
   .feat h3,.feat h3.long{font-size:25px;line-height:32px}
   .pfy h3,#prop-h,#news-h,#pw-h,#meet-h,.ach > h3,.talk > h3,#list-h,#lu-h,#cx-h{font-size:20px!important;line-height:26px!important}
 }
+
+/* One-time welcome for new people (MW 2026-12-16): under the greeting, never in the way of a task */
+.greet .welcome{position:relative;z-index:3;margin-top:28px;max-width:620px;padding:18px 20px;border-radius:12px;background:color-mix(in srgb,var(--surface,#fff) 92%,transparent);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(29,27,33,.35);color:var(--ink)}
+.greet .welcome-h{margin:0;font:500 19px/26px var(--serif);color:var(--ink)}
+.greet .welcome-t{margin:6px 0 0;font-size:15px;line-height:23px;color:var(--ink-2)}
+.greet .welcome-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.greet .welcome-go,.greet .welcome-later{min-height:40px;padding:0 16px;border-radius:8px;font:500 15px/1 var(--sans);cursor:pointer}
+.greet .welcome-go{border:1px solid var(--purple);background:var(--purple);color:#fff}
+.greet .welcome-go:hover{background:var(--purple-ink)}
+.greet .welcome-later{border:1px solid var(--line-2);background:transparent;color:var(--ink-2)}
+.greet .welcome-later:hover{background:var(--band)}
+/* Phones: the Pause motion button sits at the top right of the greeting. A later rule's bottom:14px also applied,
+   stretching it down the whole greeting with its icon floating mid-way, over the welcome card (MW 2026-12-16). */
+@media (max-width:640px){.greet .motion{bottom:auto;height:28px}}

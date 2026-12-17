@@ -406,7 +406,7 @@ def guide_year(today):
     }
 
 
-def your_week(today, rep, center, picked, ns, cal, first_month=None):
+def your_week(today, rep, center, picked, ns, cal, first_month=None, ids_missing=None):
     """The "Your week" cards on Home, most urgent first (MW 2026-12-01, as in the Member Hub design).
 
     Each card gets an order: the number of days until it is due or happens, so the soonest comes first, left to
@@ -464,6 +464,9 @@ def your_week(today, rep, center, picked, ns, cal, first_month=None):
                 title = title.split(":", 1)[1].strip()
             due_next = {"title": title, "url": row[5], "day_words": _wmd(day)}
             order["due"] = (day - today).days
+    # IDs NIH reporting needs and the Hub doesn't have (MW 2026-12-16): a card until they're on Profile.
+    if ids_missing:
+        order["ids"] = 400
     if len(order) < 3:
         order["interests"] = 1000
     # ties keep the listed order; the intro column always comes first (the template draws it before these)
@@ -505,8 +508,16 @@ def build(request):
         if r.relationship_type.code in LED_CODES and 0 <= (today - r.effective_from).days <= 120
     ]
     first_month = (today - max(starts)).days if starts else None
+    ids_missing = missing_ids(person, rels)
     week = your_week(
-        today, rep, center_reporting() if is_admin else None, picked, ns, cal, first_month
+        today,
+        rep,
+        center_reporting() if is_admin else None,
+        picked,
+        ns,
+        cal,
+        first_month,
+        ids_missing,
     )
     return {
         **week,
@@ -531,7 +542,23 @@ def build(request):
         "is_admin": is_admin,
         "mentors_others": any(r.relationship_type.code in MENTOR_CODES for r in rels),
         "leads_project": any(r.relationship_type.code in LED_CODES for r in rels),
+        "ids_missing": ids_missing,
+        # One-time welcome for new people (MW 2026-12-16): never while an administrator views as someone.
+        "welcome": person.welcomed_at is None and not getattr(request, "viewing_as", None),
     }
+
+
+def missing_ids(person, rels):
+    """The NIH IDs this person's roles call for and the Hub doesn't have yet, as their names."""
+    from apps.people.services import SENIOR_KEY_TYPES
+
+    codes = {r.relationship_type.code for r in rels}
+    out = []
+    if codes & set(rppr.D1_CATEGORY) and not person.era_commons_id:
+        out.append("eRA Commons ID")
+    if codes & set(SENIOR_KEY_TYPES) and not person.orcid:
+        out.append("ORCID iD")
+    return out
 
 
 def chrome(request):

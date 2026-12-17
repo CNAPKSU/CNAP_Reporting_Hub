@@ -706,3 +706,19 @@ def core_report(request, pk):
         prototype.template(request, "core_report", "portal/core_report.html"),
         {"report": report, "c": content, "data": data, "core": report.form_definition.about_core},
     )
+
+
+@login_required
+@require_POST
+def welcome_done(request):
+    """Home's one-time welcome answered (MW 2026-12-16): "Check my details" opens Profile, "Not now" stays on Home.
+    Either way it doesn't show again."""
+    from django.utils import timezone as _tz
+
+    person = request.user.person
+    if person.welcomed_at is None and not getattr(request, "viewing_as", None):
+        person.welcomed_at = _tz.now()
+        person.save(update_fields=["welcomed_at"])
+    if request.POST.get("go") == "profile":
+        return redirect(reverse("portal:profile") + "#details")
+    return redirect("home")

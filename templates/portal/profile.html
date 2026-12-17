@@ -15,7 +15,7 @@
 </header>
 <p class="small muted profnote">Open a section to check or update it.</p>
 <div class="rollup profsecs" data-start="closed">
-  <div class="panel rollsec">
+  <div class="panel rollsec" id="details">
     <h2 class="sectionhead" title="Your department, title, role in the Center, eRA Commons ID, ORCID iD, and effort on CNAP work. The Center uses these details in its NIH reports. Click to check or update them.">Your details</h2>
     <form method="post">{% csrf_token %}
       <div class="field"><label>Department<input type="text" name="department" value="{{ person.department }}"></label></div>
