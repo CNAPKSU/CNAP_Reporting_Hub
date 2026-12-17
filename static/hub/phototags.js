@@ -55,6 +55,11 @@
                            : "Click or tap where " + who.name + " is. Press Escape to cancel.");
   }
 
+  function tip(t) {
+    return t.kind === "profile" ? "Opens " + t.name + "’s Community profile."
+                                : "Opens " + t.name + "’s page in Administration.";
+  }
+
   function draw() {
     if (!state.stage) return;
     [].slice.call(state.stage.querySelectorAll(".pt-tag")).forEach(function (d) { d.remove(); });
@@ -65,7 +70,7 @@
       w.style.left = (t.x * 100) + "%"; w.style.top = (t.y * 100) + "%";
       var b = el("button", "pt-dot"); b.type = "button"; b.setAttribute("aria-label", t.name);
       var n;
-      if (t.url) { n = el("a", "pt-name", t.name); n.href = t.url; n.title = "Opens " + t.name + "’s page."; }
+      if (t.url) { n = el("a", "pt-name", t.name); n.href = t.url; n.title = tip(t); }
       else { n = el("span", "pt-name", t.name); }
       w.addEventListener("click", function (e) { e.stopPropagation(); });
       w.appendChild(b); w.appendChild(n);
@@ -78,7 +83,10 @@
       list.appendChild(document.createTextNode("In this photo: "));
       tags().forEach(function (t, k) {
         if (k) list.appendChild(document.createTextNode(", "));
-        list.appendChild(el("b", null, t.name));
+        var nm;  /* the names under the photograph open the same page as the name on it (MW 2026-12-16) */
+        if (t.url) { nm = el("a", "pt-inlink", t.name); nm.href = t.url; nm.title = tip(t); }
+        else { nm = el("b", null, t.name); }
+        list.appendChild(nm);
         if (D.admin && !t.mine) {
           var rm = el("button", "pt-link", "remove");
           rm.type = "button"; rm.title = "Removes " + t.name + "’s tag from this photograph.";

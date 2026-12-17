@@ -3251,6 +3251,9 @@ a.pt-name:hover,a.pt-name:focus-visible{text-decoration:underline;outline:none}
   .guide .wrap>.rail .ask .pp-it + .pp-it:last-child{padding-top:0;border-top:0;padding-left:10px;border-left:1px solid var(--line)}
   .guide .wrap>.rail .ask .pp-p{top:calc(100% + 10px);left:0;right:auto}
 }
+/* Names under the photograph open the same page as the name on it (MW 2026-12-16) */
+.pt-in a.pt-inlink{font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+.pt-in a.pt-inlink:hover,.pt-in a.pt-inlink:focus-visible{text-decoration-color:#fff}
 
 /* Steps box (MW 2026-12-16: "fill the full height of the box"): when the box is stretched to match the column
    beside it, the steps spread evenly down its full height instead of bunching at the top. */

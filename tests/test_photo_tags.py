@@ -64,6 +64,7 @@ def test_a_member_tags_moves_and_removes_themselves(client, member):
             "y": 0.5,
             "mine": True,
             "url": "",
+            "kind": "",
         }
     ]
     tag(client, x="0.7", y="0.2")  # move, not a second tag
@@ -169,3 +170,19 @@ def test_names_link_to_the_person_page_for_administrators_only(client, evaluator
         html.split('id="photo-tags" type="application/json">')[1].split("</script>")[0]
     )
     assert data["tags"][PHOTO][0]["url"] == reverse("manage:person", args=[member.person_id])
+
+
+def test_names_open_the_community_profile_when_there_is_one(client, member):
+    """MW 2026-12-16: a tagged person with a Community profile page links there, for everyone."""
+    from .conftest import make_person, make_user
+
+    bp = make_user(make_person("Bethany", "Plakke"), username="bplakke")
+    client.force_login(bp)
+    data = tag(client).json()["tags"][0]
+    assert data["url"] == reverse("portal:hub_member_pl") and data["kind"] == "profile"
+    client.force_login(member)  # another member sees the same link
+    html = client.get(reverse("portal:hub_sitevisit_2026")).content.decode()
+    tags = json.loads(
+        html.split('id="photo-tags" type="application/json">')[1].split("</script>")[0]
+    )
+    assert tags["tags"][PHOTO][0]["url"] == reverse("portal:hub_member_pl")
