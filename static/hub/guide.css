@@ -3261,3 +3261,10 @@ a.pt-name:hover,a.pt-name:focus-visible{text-decoration:underline;outline:none}
 .open-g > .hs ol{flex:1;grid-auto-rows:1fr}
 .open-g > .hs li{display:flex}
 .open-g > .hs li > a{flex:1}
+/* A tagged name without a profile page: a short note instead of a link (MW 2026-12-16) */
+.pv button.pt-name.pt-noprof{width:auto;height:auto;margin:0;border:0;border-radius:6px;padding:3px 8px;background:#fff;font:600 13px/18px var(--sans,system-ui);cursor:pointer}
+.pv button.pt-name.pt-noprof:hover,.pv button.pt-name.pt-noprof:focus-visible{background:#fff;text-decoration:underline dotted}
+.pv .pt-in button.pt-inlink{width:auto;height:auto;margin:0;border-radius:0;padding:0;border:0;background:none;font:inherit;font-weight:600;color:#fff;cursor:pointer;text-decoration:underline dotted;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+.pv .pt-in button.pt-inlink:hover,.pv .pt-in button.pt-inlink:focus-visible{background:none;text-decoration-color:#fff}
+.pt-note{position:absolute;z-index:9999;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#1d1726;color:#fff;font:500 13px/18px var(--sans,system-ui);white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .15s}
+.pt-note.on{opacity:1}

@@ -64,7 +64,6 @@ def test_a_member_tags_moves_and_removes_themselves(client, member):
             "y": 0.5,
             "mine": True,
             "url": "",
-            "kind": "",
         }
     ]
     tag(client, x="0.7", y="0.2")  # move, not a second tag
@@ -158,18 +157,23 @@ def test_profile_lists_the_photos_you_are_in(client, member):
     assert "Photos you’re in" in html and "#photo-sv-03" in html and "sv2026/sv-03" in html
 
 
-def test_names_link_to_the_person_page_for_administrators_only(client, evaluator, member):
-    """MW 2026-12-16: a tag's name opens the person's page. Administrators get the page in Administration;
-    members have no page of each other's yet, so their names stay plain."""
+def test_names_without_a_profile_page_carry_no_link_for_anyone(client, evaluator, member):
+    """MW 2026-12-16: no automatic profile pages. A name without a Community profile carries no link, for members
+    and administrators alike; the page shows "Profile page not built yet." when it's clicked."""
     client.force_login(member)
-    tag(client)
     assert tag(client).json()["tags"][0]["url"] == ""
     client.force_login(evaluator)
     html = client.get(reverse("portal:hub_sitevisit_2026")).content.decode()
     data = json.loads(
         html.split('id="photo-tags" type="application/json">')[1].split("</script>")[0]
     )
-    assert data["tags"][PHOTO][0]["url"] == reverse("manage:person", args=[member.person_id])
+    assert data["tags"][PHOTO][0]["url"] == ""
+    from pathlib import Path
+
+    from django.conf import settings
+
+    js = (Path(settings.BASE_DIR) / "static/hub/phototags.js").read_text()
+    assert "Profile page not built yet." in js
 
 
 def test_names_open_the_community_profile_when_there_is_one(client, member):
@@ -179,7 +183,7 @@ def test_names_open_the_community_profile_when_there_is_one(client, member):
     bp = make_user(make_person("Bethany", "Plakke"), username="bplakke")
     client.force_login(bp)
     data = tag(client).json()["tags"][0]
-    assert data["url"] == reverse("portal:hub_member_pl") and data["kind"] == "profile"
+    assert data["url"] == reverse("portal:hub_member_pl")
     client.force_login(member)  # another member sees the same link
     html = client.get(reverse("portal:hub_sitevisit_2026")).content.decode()
     tags = json.loads(
