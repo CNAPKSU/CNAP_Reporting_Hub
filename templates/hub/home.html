@@ -33,7 +33,7 @@
       </div>{% endif %}
       {% if welcome %}<form class="welcome" method="post" action="{% url 'portal:welcome_done' %}" aria-labelledby="welcome-h">{% csrf_token %}
         <p class="welcome-h" id="welcome-h">Welcome to the CNAP Member Hub.</p>
-        <p class="welcome-t">Take two minutes to check your details: your title and department{% if ids_missing %}, your research interests, and your {{ ids_missing|join:" and " }}{% else %} and your research interests{% endif %}. The CNAP team uses them for NIH reporting and to seek out funding opportunities for you.</p>
+        <p class="welcome-t">Take two minutes to check your details: your title and department{% if ids_missing %}, your research interests, and your {{ ids_missing|join:" and " }}{% else %} and your research interests{% endif %}. The CNAP team uses them for NIH reporting, to seek out funding opportunities for you, and to help facilitate connections and collaborations.</p>
         <p class="welcome-acts"><button class="welcome-go" type="submit" name="go" value="profile">Check my details</button><button class="welcome-later" type="submit" name="go" value="later">Not now</button></p>
       </form>{% endif %}
     </div>
@@ -96,9 +96,9 @@
         </article>{% elif k == "interests" %}<article class="bi" role="listitem">
           <span class="kind" style="color:var(--teal)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.5"/></svg>Help us pick for you</span>
           {% if person.research_summary %}<h3><a href="{% url 'portal:profile' %}#interests">Check your research interests</a></h3>
-          <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. Update them whenever your work changes.</p></div>
+          <div class="body"><p>The CNAP team uses your interests to seek out funding opportunities for you and to help facilitate connections and collaborations. Update them whenever your work changes.</p></div>
           <div class="act"><a class="btn" href="{% url 'portal:profile' %}#interests">Update your interests</a></div>{% else %}<h3><a href="{% url 'portal:profile' %}#interests">Share your research interests</a></h3>
-          <div class="body"><p>The CNAP team uses your interests to pick funding and speakers for you. It takes two minutes.</p></div>
+          <div class="body"><p>The CNAP team uses your interests to seek out funding opportunities for you and to help facilitate connections and collaborations. It takes two minutes.</p></div>
           <div class="act"><a class="btn" href="{% url 'portal:profile' %}#interests">Add your interests</a></div>{% endif %}
         </article>{% endif %}{% endfor %}
       </div>
