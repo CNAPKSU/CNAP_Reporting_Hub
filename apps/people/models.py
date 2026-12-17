@@ -95,6 +95,12 @@ class Person(ArchivableModel):
         blank=True,
         help_text="Filled in when the topic is Other.",
     )
+    welcomed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="When the person answered Home's one-time welcome (Check my details, or Not now). Empty: Home "
+        "still shows it.",
+    )
     is_active = models.BooleanField(default=True)
     rich_profile_override = models.BooleanField(
         null=True,

@@ -38,6 +38,7 @@ urlpatterns = [
     path("core-reports/", views.core_reports, name="core_reports"),
     path("core-reports/<int:pk>/", views.core_report, name="core_report"),
     path("profile/", views.profile, name="profile"),
+    path("welcome/done/", views.welcome_done, name="welcome_done"),
     path("profile/documents/<int:pk>/", views.my_document, name="my_document"),
     path("files/<int:file_pk>/", views.download, name="download"),
     # publications and grants (self-entry)
